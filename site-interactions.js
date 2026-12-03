@@ -90,7 +90,7 @@
     const step=now=>{const progress=Math.min(1,(now-begin)/duration);window.scrollTo(0,start+change*ease(progress));if(progress<1)scrollFrame=requestAnimationFrame(step);};
     scrollFrame=requestAnimationFrame(step);
   };
-  const scrollToAnchor=(id,updateHash=true)=>{const target=document.getElementById(id);if(!target)return;const splash=$('#splash');if(splash){splash.classList.add('dismissed');document.body.classList.remove('splash-open');}if(updateHash&&history.replaceState)history.replaceState(null,'','#'+encodeURIComponent(id));requestAnimationFrame(()=>requestAnimationFrame(()=>{const header=$('.site-header');const headerH=header?.getBoundingClientRect().height||0;const usableH=Math.max(220,window.innerHeight-headerH);const targetH=target.getBoundingClientRect().height;const top=target.getBoundingClientRect().top+window.scrollY-(headerH+(usableH-targetH)/2);smoothScrollTo(top,1120);highlightTarget(target);}));};
+  const scrollToAnchor=(id,updateHash=true)=>{const target=document.getElementById(id);if(!target)return;const splash=$('#splash');if(splash){splash.classList.add('dismissed');document.body.classList.remove('splash-open');}if(updateHash&&history.replaceState)history.replaceState(null,'','#'+encodeURIComponent(id));requestAnimationFrame(()=>requestAnimationFrame(()=>{const header=$('.site-header');const headerH=header?.getBoundingClientRect().height||0;const targetRect=target.getBoundingClientRect();const targetH=targetRect.height;const availableH=Math.max(220,window.innerHeight-headerH);const top=targetH>availableH?targetRect.top+window.scrollY-headerH-14:targetRect.top+window.scrollY-(headerH+(availableH-targetH)/2);smoothScrollTo(top,900);highlightTarget(target);}));};
   const highlightSecret=()=>scrollToAnchor('secret-menu-button',false);
   if(location.hash && location.hash!=='#top'){const id=decodeURIComponent(location.hash.slice(1));window.setTimeout(()=>scrollToAnchor(id,false),180);}
   document.addEventListener('click',e=>{const a=e.target.closest('.top-nav a[href*="#"]');if(!a)return;const u=new URL(a.href,location.href);if(u.pathname!==location.pathname)return;const id=decodeURIComponent(u.hash.slice(1));if(!id)return;e.preventDefault();scrollToAnchor(id,true);});
@@ -354,10 +354,9 @@
 /* V45 — copy the Interac destination reliably; do not assume a bank-app deep link. */
 (() => {
   const button=document.getElementById('copy-etransfer-email');
-  const email=document.getElementById('etransfer-email');
   const status=document.getElementById('etransfer-copy-status');
-  if(!button||!email||!status)return;
-  const value=(email.textContent||'').trim();
+  if(!button||!status)return;
+  const value='Griffen.transfers@hotmail.com';
   const fallbackCopy=()=>{
     const field=document.createElement('textarea');
     field.value=value;field.setAttribute('readonly','');
