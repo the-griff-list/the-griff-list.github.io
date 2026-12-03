@@ -3601,3 +3601,21 @@ body.theme-night .payment-etransfer .payment-copy-button:focus-visible{
 .site-header .top-nav>a:focus:not(:focus-visible){outline:none!important}
 body.request-song-focus .site-header{position:relative!important;top:auto!important}
 body.request-song-focus #request{scroll-margin-top:0!important}
+
+
+/* V70 — Request a Song heading clearance, section-bound soft highlight, compact taxi return. */
+body.request-song-focus #request{scroll-margin-top:18px!important}
+#request.request-focus-highlight{position:relative!important;isolation:isolate!important}
+#request.request-focus-highlight::after{
+ content:""!important;position:absolute!important;inset:0!important;z-index:20!important;
+ border:2px solid rgba(255,174,91,.62)!important;border-radius:14px!important;
+ background:rgba(255,142,61,.055)!important;box-shadow:0 0 0 1px rgba(255,174,91,.10)!important;
+ pointer-events:none!important;opacity:1!important;
+}
+.site-header .taxi-return-home{
+ width:min(100%,900px)!important;max-width:900px!important;
+ height:42px!important;min-height:42px!important;max-height:42px!important;
+ padding:5px 10px!important;margin:7px auto 0!important;
+ line-height:1!important;box-sizing:border-box!important;flex:0 1 900px!important;
+}
+@media(max-width:760px){.site-header .taxi-return-home{width:100%!important;height:42px!important;min-height:42px!important;max-height:42px!important;margin:7px 0 0!important}}
