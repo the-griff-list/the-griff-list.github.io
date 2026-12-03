@@ -3327,3 +3327,47 @@ body.theme-neon #off-list-heading span{color:#ff48cf!important;-webkit-text-fill
   max-width:900px!important;box-sizing:border-box!important;text-align:center!important;
   margin:0 auto!important;
 }
+
+
+/* V58 — unified focus, off-list spacing, and consistent payment actions. */
+#off-list-request.off-list-section{padding-bottom:76px!important;margin-bottom:0!important}
+#tip-options.tip-options-section{padding-top:72px!important}
+#off-list-heading,#off-list-heading *{color:var(--hot)!important;-webkit-text-fill-color:var(--hot)!important;text-shadow:none!important}
+#off-list-heading .heading-tone-first,#off-list-heading .heading-tone-rest{color:var(--hot)!important;-webkit-text-fill-color:var(--hot)!important}
+.payment-method-banner .payment-copy-button{
+  appearance:none!important;background:#383838!important;border:1px solid #686868!important;
+  border-radius:6px!important;color:#fff!important;font-family:Inter,system-ui,sans-serif!important;
+  font-size:.75rem!important;font-weight:800!important;letter-spacing:0!important;
+  line-height:1.2!important;text-transform:none!important;text-shadow:none!important;
+  box-shadow:0 2px 0 #202020!important;min-height:34px!important;padding:7px 11px!important;
+}
+.payment-method-banner .payment-copy-button:hover{background:#454545!important;border-color:#8a8a8a!important}
+#section-focus-overlay{
+  border:2px solid #ffad63!important;border-radius:9px!important;
+  box-shadow:0 0 0 2px rgba(255,173,99,.28)!important;
+  transition:left .12s cubic-bezier(.22,1,.36,1),top .12s cubic-bezier(.22,1,.36,1),width .12s cubic-bezier(.22,1,.36,1),height .12s cubic-bezier(.22,1,.36,1)!important;
+}
+.section.section-highlight{
+  outline:2px solid #ffad63!important;outline-offset:4px!important;
+  box-shadow:0 0 0 2px rgba(255,173,99,.28)!important;
+  animation:none!important;
+}
+.section.section-highlight .section-heading h2,
+.section.section-highlight .section-heading p,
+.section.section-highlight label,.section.section-highlight p,
+.section.section-highlight h3,.section.section-highlight h4,
+.section.section-highlight a,.section.section-highlight .request-form,
+.section.section-highlight .tip-card,.section.section-highlight .rock-meter-card,
+.section.section-highlight .encore-card,.section.section-highlight .contact-actions,
+.section.section-highlight .support-grid,.section.section-highlight input,
+.section.section-highlight textarea,.section.section-highlight select,
+.section.section-highlight button{animation:none!important;filter:none!important;text-shadow:none!important}
+.payment-method-banner.payment-highlight{animation:none!important}
+@media(max-width:700px){
+ #off-list-request.off-list-section{padding-bottom:54px!important}
+ #tip-options.tip-options-section{padding-top:52px!important}
+ .payment-method-banner .payment-copy-button{font-size:.7rem!important}
+}
+@media(prefers-reduced-motion:reduce){
+ #section-focus-overlay{transition:none!important}
+}
