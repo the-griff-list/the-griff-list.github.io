@@ -3029,3 +3029,82 @@ body.theme-day .contact-section > div > h2 span{
 }
 /* Taxi return action sits one normal toolbar gap below the six navigation buttons. */
 .site-header .taxi-return-home{margin:0 auto!important}
+
+
+/* V51 — compact readable toolbar, stronger top-layer section focus and consistent motion. */
+html{scroll-behavior:auto!important}
+.site-header .top-nav{gap:7px!important}
+.site-header .top-nav>a{
+  min-height:58px!important;
+  padding:7px 5px!important;
+}
+.site-header .top-nav>a .nav-label{
+  font-size:clamp(.86rem,3vw,.98rem)!important;
+  line-height:1.02!important;
+}
+@media(max-width:760px){
+ .site-header .top-nav{gap:7px!important;grid-template-rows:repeat(2,minmax(58px,auto))!important}
+ .site-header .top-nav>a{min-height:58px!important;padding:7px 4px!important}
+ .site-header .top-nav>a .nav-label{font-size:clamp(.84rem,3.1vw,.96rem)!important}
+}
+/* Party / Dance / Upbeat stays vivid yellow in every appearance mode. */
+.song-vibe.vibe-dot-yellow{
+ color:#493400!important;
+ background:#ffe000!important;
+ border:1px solid #e5bd00!important;
+ font-weight:900!important;
+ box-shadow:0 0 7px rgba(255,224,0,.32)!important;
+}
+.song-vibe.vibe-dot-yellow:before{background:#493400!important}
+/* Exactly two lines for the off-list prompt; the supporting sentence is slightly smaller. */
+#off-list-heading{
+ display:flex!important;
+ flex-direction:column!important;
+ align-items:center!important;
+ justify-content:center!important;
+ gap:2px!important;
+ width:100%!important;
+ text-align:center!important;
+ font-size:clamp(1.75rem,6.4vw,2.45rem)!important;
+ line-height:1.02!important;
+}
+#off-list-heading span{display:block!important;white-space:nowrap!important;text-align:center!important}
+.off-list-card>div>p:last-child{
+ font-size:clamp(.94rem,3.7vw,1.12rem)!important;
+ line-height:1.42!important;
+}
+@media(max-width:380px){#off-list-heading{font-size:clamp(1.52rem,6.1vw,1.85rem)!important}}
+/* Eliminate the remaining gap between the off-list form and Send a Tip. */
+#catalog{padding-bottom:0!important;margin-bottom:0!important}
+#off-list-request.off-list-section{padding:0!important;margin:0!important}
+#off-list-request .off-list-card{margin-bottom:0!important}
+#tip-options.tip-options-section{padding-top:0!important;margin-top:0!important}
+#tip-options.tip-options-section .section-heading{margin-top:0!important}
+/* Day-mode Booking Contact: every part of the title uses the same orange as Sober Drive. */
+body.theme-day #contact h2,
+body.theme-day #contact h2 *,
+body.theme-day .contact-section>div>h2,
+body.theme-day .contact-section>div>h2 *{
+ color:#c84b20!important;
+ -webkit-text-fill-color:#c84b20!important;
+ text-shadow:none!important;
+}
+/* Put the temporary section highlight above neighbouring cards and backgrounds. */
+.section.section-highlight{
+ position:relative!important;
+ z-index:9999!important;
+ isolation:isolate!important;
+ outline:3px solid #ffb45f!important;
+ outline-offset:2px!important;
+ box-shadow:0 0 0 2px rgba(255,150,65,.55),0 0 24px 8px rgba(255,95,35,.42),0 0 48px 12px rgba(255,190,80,.22)!important;
+}
+.section.section-highlight::after{
+ content:""!important;
+ position:absolute!important;
+ inset:-5px!important;
+ z-index:10000!important;
+ pointer-events:none!important;
+ border:2px solid rgba(255,193,112,.95)!important;
+ border-radius:inherit!important;
+ box-shadow:0 0 20px 7px rgba(255,112,45,.45),inset 0 0 14px rgba(255,190,100,.18)!important;
+}
