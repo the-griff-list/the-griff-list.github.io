@@ -3274,3 +3274,56 @@ body.theme-day #off-list-heading span{
 .kari-feature h2{display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:9px!important;text-align:left!important}
 .kari-feature h2 .kari-car{order:-1!important;display:inline-block!important}
 .kari-feature-copy>p:not(.kari-eyebrow){max-width:34rem!important}
+
+
+/* V57 — off-list heading, payment uniformity, toolbar cleanup and game-mode focus. */
+#off-list-heading{
+  font-size:clamp(2.05rem,7.2vw,3.05rem)!important;
+  line-height:1.02!important;
+  color:var(--hot)!important;
+  -webkit-text-fill-color:var(--hot)!important;
+  text-shadow:none!important;
+}
+body.theme-day #off-list-heading,
+body.theme-day #off-list-heading span{color:#c84b20!important;-webkit-text-fill-color:#c84b20!important}
+body.theme-eighties #off-list-heading,
+body.theme-eighties #off-list-heading span{color:#ff9a32!important;-webkit-text-fill-color:#ff9a32!important;text-shadow:0 0 8px #ff4f9360!important}
+body.theme-neon #off-list-heading,
+body.theme-neon #off-list-heading span{color:#ff48cf!important;-webkit-text-fill-color:#ff48cf!important}
+@media(max-width:380px){#off-list-heading{font-size:clamp(1.7rem,7vw,2.15rem)!important}}
+
+/* Restore a proper section-to-section breathing space after the off-list form. */
+#catalog{padding-bottom:0!important;margin-bottom:0!important}
+#off-list-request.off-list-section{padding:0 0 48px!important;margin:0!important}
+#off-list-request .off-list-card{margin-bottom:0!important}
+#tip-options.tip-options-section{padding-top:48px!important;margin-top:0!important}
+#tip-options.tip-options-section .section-heading{margin-top:0!important}
+@media(max-width:700px){
+ #off-list-request.off-list-section{padding-bottom:34px!important}
+ #tip-options.tip-options-section{padding-top:34px!important}
+}
+
+/* Interac uses the same three-column card layout as PayPal; keep the address copyable but not displayed. */
+.payment-etransfer{display:grid!important;grid-template-columns:40px minmax(0,1fr) auto!important;align-items:center!important;gap:12px!important;flex-wrap:unset!important}
+.payment-etransfer #etransfer-email{display:none!important}
+.payment-etransfer .payment-copy-button{
+  background:var(--hot)!important;color:#fff!important;border:1px solid var(--hot)!important;
+  box-shadow:0 4px 0 #7c2818!important;border-radius:6px!important;
+  font:inherit!important;font-size:.75rem!important;font-weight:800!important;
+  min-height:34px!important;padding:7px 11px!important;white-space:nowrap!important;
+}
+.payment-etransfer .payment-copy-button:hover,
+.payment-etransfer .payment-copy-button:focus-visible{background:var(--hot)!important;filter:brightness(1.08);border-color:var(--hot)!important}
+.payment-copy-status{grid-column:2/-1!important;width:auto!important;flex-basis:auto!important}
+@media(max-width:480px){
+ .payment-etransfer{grid-template-columns:34px minmax(0,1fr) auto!important;gap:9px!important;padding:10px!important}
+ .payment-etransfer .payment-copy-button{min-height:32px!important;padding:6px 8px!important;font-size:.7rem!important}
+}
+
+/* Remove the thin dark bar below the toolbar and keep taxi return aligned to nav width. */
+.site-header{border-bottom:0!important}
+.site-header .taxi-return-home{
+  display:block!important;flex:0 1 900px!important;width:min(100%,900px)!important;
+  max-width:900px!important;box-sizing:border-box!important;text-align:center!important;
+  margin:0 auto!important;
+}
