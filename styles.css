@@ -3174,3 +3174,35 @@ body.theme-day #contact h2 .heading-tone-rest{
  box-shadow:0 0 0 2px rgba(255,145,55,.82),0 0 24px 9px rgba(255,85,35,.58),0 0 52px 15px rgba(255,190,80,.34),inset 0 0 20px rgba(255,175,95,.2)!important;
  transition:left .04s linear,top .04s linear,width .04s linear,height .04s linear!important;
 }
+
+
+/* V53 — make Interac Copy Email exactly match the Send a Tip payment action. */
+.payment-method-banner .payment-copy-button{
+ background:#21180f!important;
+ border:1px solid #765a39!important;
+ color:#ffe0a6!important;
+ font-family:inherit!important;
+ font-size:.75rem!important;
+ font-weight:800!important;
+ line-height:1.2!important;
+ letter-spacing:normal!important;
+ text-shadow:none!important;
+ box-shadow:none!important;
+}
+.payment-method-banner .payment-copy-button:hover,
+.payment-method-banner .payment-copy-button:focus-visible{
+ background:#382515!important;
+ border-color:var(--gold)!important;
+}
+@media(max-width:480px){
+ .payment-method-banner .payment-copy-button{font-size:.7rem!important}
+}
+/* Exact Day Mode match: Booking Contact and Sober Drive share #c84b20. */
+body.theme-day #contact h2,
+body.theme-day #contact h2 *,
+body.theme-day #contact h2 .heading-tone-first,
+body.theme-day #contact h2 .heading-tone-rest{
+ color:#c84b20!important;
+ -webkit-text-fill-color:#c84b20!important;
+ text-shadow:none!important;
+}
