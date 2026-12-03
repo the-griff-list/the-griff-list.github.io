@@ -32,7 +32,7 @@ const songs = [
   { title: "Bed of Roses", artist: "Bon Jovi", year: 1992, vibe: "purple"},
   { title: "Wanted Dead or Alive", artist: "Bon Jovi", year: 1986, vibe: "red"},
   { title: "Diana", artist: "Bryan Adams", year: 1985, vibe: "red"},
-  { title: "Everything I Do (I Do It for You)", artist: "Bryan Adams", year: 1991, vibe: "red"},
+  { title: "Everything I Do (I Do It for You)", artist: "Bryan Adams", year: 1991, vibe: "purple"},
   { title: "Heaven", artist: "Bryan Adams", year: 1984, vibe: "purple"},
   { title: "One Night Love Affair", artist: "Bryan Adams", year: 1984, vibe: "purple"},
   { title: "Run to You", artist: "Bryan Adams", year: 1984, vibe: "red"},
