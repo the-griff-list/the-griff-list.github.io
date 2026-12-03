@@ -2507,3 +2507,17 @@ body.theme-neon #off-list-heading{color:#ff48cf!important}
 body.theme-day .song-reveal>summary,
 body.theme-day .song-reveal>summary *,
 body.theme-day .song-reveal>summary .song-reveal-label{color:#fff!important}
+
+
+/* V46: Day Mode reveal labels stay white; only the plus and close glyphs stay black. */
+body.theme-day .song-reveal>summary,
+body.theme-day .song-reveal>summary .song-reveal-label{color:#fff!important}
+body.theme-day .song-reveal>summary>span:last-child{color:#17110d!important}
+/* V46: make Party, Dance & Upbeat unmistakably vibrant yellow in Day Mode. */
+body.theme-day .song-vibe.vibe-dot-yellow{
+  color:#4b3500!important;
+  background:#ffe000!important;
+  border:1px solid #e0b900!important;
+  font-weight:900!important;
+}
+body.theme-day .song-vibe.vibe-dot-yellow:before{background:#4b3500!important}
