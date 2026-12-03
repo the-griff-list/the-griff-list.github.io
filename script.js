@@ -204,7 +204,7 @@ function filteredSongs(){const q=normalizeSearchText(searchEl.value);return song
  .filter(s=>artistEl.value==="All"||s.artist===artistEl.value)
  .filter(s=>!q||normalizeSearchText(`${s.title} ${s.artist} ${s.displayGenre} ${s.decade} ${s.year||""}`).includes(q))
  .sort(artistCompare);}
-function renderSongs(){const visible=filteredSongs();countEl.textContent=`${visible.length} / ${songs.length} SONGS`;listEl.replaceChildren();emptyEl.hidden=visible.length>0;
+function renderSongs(){const visible=filteredSongs();countEl.textContent=`${songs.length} SONGS`;listEl.replaceChildren();emptyEl.hidden=visible.length>0;
  visible.forEach(song=>{const row=document.createElement("button");row.type="button";row.className="song-row vibe-"+song.vibe;
   const title=document.createElement("span");title.className="song-title";title.textContent=song.title;
   const artist=document.createElement("span");artist.className="song-artist";artist.textContent=song.artist;
