@@ -2473,3 +2473,21 @@ body.theme-day .rock-meter-card,body.theme-day .rock-meter-art-wrap{border-color
  .off-list-card{grid-template-columns:1fr;gap:16px;padding:16px}
 }
 @media(max-width:360px){.song-row{padding:7px}.song-title{font-size:.72rem}.song-vibe{font-size:.53rem}}
+
+
+/* V43: concise song count, contained catalog heading, and aligned off-list action. */
+.catalog-title{min-width:0;gap:10px}
+.catalog-title>div{min-width:0;flex:1 1 auto}
+.catalog-title h2{min-width:0;overflow-wrap:normal}
+.track-counter{flex:0 1 auto;min-width:0;max-width:42%;padding:6px 9px;font-size:clamp(.62rem,1.7vw,.82rem);letter-spacing:.07em;text-align:center;white-space:nowrap}
+.off-list-form .button{display:flex;width:fit-content;max-width:100%;margin:10px auto 0;background:linear-gradient(135deg,#ff7438,#e63e25);border:1px solid #ffad6b;color:#fff;box-shadow:0 4px 0 #7b2818,0 0 24px #ff542e20}
+@media(max-width:700px){
+ .catalog-title{align-items:center;gap:7px}
+ .catalog-title h2{font-size:clamp(1.75rem,8vw,2.1rem)}
+ .track-counter{max-width:40%;padding:6px 7px;font-size:.66rem;letter-spacing:.045em}
+ .off-list-form .button{width:100%;justify-content:center}
+}
+@media(max-width:360px){
+ .catalog-title h2{font-size:1.65rem}
+ .track-counter{max-width:43%;font-size:.6rem;padding:5px}
+}
