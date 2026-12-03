@@ -54,6 +54,14 @@
     focusOverlay.style.width=Math.max(0,Math.min(window.innerWidth-r.left+5,r.width+10))+'px';
     focusOverlay.style.height=Math.max(0,Math.min(window.innerHeight-r.top+5,r.height+10))+'px';
   };
+  const clearSectionHighlight=()=>{
+    if(focusOverlayTimer)window.clearTimeout(focusOverlayTimer);
+    focusOverlayTimer=0;
+    if(focusOverlayTarget)focusOverlayTarget.classList.remove('section-highlight','secret-highlight');
+    focusOverlay?.remove();focusOverlay=null;focusOverlayTarget=null;
+    window.removeEventListener('scroll',updateFocusOverlay);
+    window.removeEventListener('resize',updateFocusOverlay);
+  };
   const highlightTarget=(el)=>{
     if(!el)return;
     el.classList.remove('section-highlight','secret-highlight');
@@ -215,6 +223,7 @@
       resumeHomeMenuOnClose=false;
     };
     const reveal=()=>{
+      clearSectionHighlight();
       document.body.classList.remove('secret-glitch-boot');overlay.hidden=false;document.body.classList.add('secret-stage-open');
       overlay.querySelector('.secret-close')?.focus();homeMenuAudio?.pause();
       // Let the full boot track finish; its ended event starts the looping ambience.
