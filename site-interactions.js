@@ -43,7 +43,35 @@
   }
   let savedTheme='night'; try{savedTheme=localStorage.getItem('grifflistTheme.v1')||'night';}catch(_){} applyTheme(savedTheme);
   // Stable anchor navigation: dismiss the title layer first, then scroll once layout is ready.
-  const highlightTarget=(el)=>{if(!el)return;el.classList.remove('section-highlight','secret-highlight');void el.offsetWidth;el.classList.add(el.id==='secret-menu-button'?'secret-highlight':'section-highlight');window.setTimeout(()=>el.classList.remove('section-highlight','secret-highlight'),3200);};
+  let focusOverlayTimer=0;
+  let focusOverlayTarget=null;
+  let focusOverlay=null;
+  const updateFocusOverlay=()=>{
+    if(!focusOverlay||!focusOverlayTarget?.isConnected)return;
+    const r=focusOverlayTarget.getBoundingClientRect();
+    focusOverlay.style.left=Math.max(0,r.left-5)+'px';
+    focusOverlay.style.top=Math.max(0,r.top-5)+'px';
+    focusOverlay.style.width=Math.max(0,Math.min(window.innerWidth-r.left+5,r.width+10))+'px';
+    focusOverlay.style.height=Math.max(0,Math.min(window.innerHeight-r.top+5,r.height+10))+'px';
+  };
+  const highlightTarget=(el)=>{
+    if(!el)return;
+    el.classList.remove('section-highlight','secret-highlight');
+    void el.offsetWidth;
+    el.classList.add(el.id==='secret-menu-button'?'secret-highlight':'section-highlight');
+    focusOverlayTarget=el;
+    if(!focusOverlay){focusOverlay=document.createElement('div');focusOverlay.id='section-focus-overlay';focusOverlay.setAttribute('aria-hidden','true');document.body.append(focusOverlay);}
+    updateFocusOverlay();
+    window.addEventListener('scroll',updateFocusOverlay,{passive:true});
+    window.addEventListener('resize',updateFocusOverlay,{passive:true});
+    window.clearTimeout(focusOverlayTimer);
+    focusOverlayTimer=window.setTimeout(()=>{
+      el.classList.remove('section-highlight','secret-highlight');
+      focusOverlay?.remove();focusOverlay=null;focusOverlayTarget=null;
+      window.removeEventListener('scroll',updateFocusOverlay);
+      window.removeEventListener('resize',updateFocusOverlay);
+    },3200);
+  };
   let scrollFrame=0;
   const smoothScrollTo=(top,duration=1120)=>{
     const destination=Math.max(0,top);
