@@ -3108,3 +3108,69 @@ body.theme-day .contact-section>div>h2 *{
  border-radius:inherit!important;
  box-shadow:0 0 20px 7px rgba(255,112,45,.45),inset 0 0 14px rgba(255,190,100,.18)!important;
 }
+
+
+/* V52 — final visual consistency pass. */
+.payment-method-banner .payment-copy-button{
+  background:linear-gradient(110deg,#ff7438,#ff3f72)!important;
+  border:1px solid rgba(255,255,255,.24)!important;
+  color:#fff!important;
+  min-height:34px!important;
+  padding:7px 12px!important;
+  border-radius:6px!important;
+  font-family:inherit!important;
+  font-size:.75rem!important;
+  font-weight:900!important;
+  line-height:1.2!important;
+  letter-spacing:normal!important;
+  text-shadow:0 1px 2px rgba(70,20,20,.45)!important;
+  box-shadow:inset 0 1px rgba(255,255,255,.2),0 2px 0 rgba(75,26,53,.45)!important;
+}
+.payment-method-banner .payment-copy-button:hover,
+.payment-method-banner .payment-copy-button:focus-visible{
+  background:linear-gradient(110deg,#ff8547,#ff5281)!important;
+  border-color:#ffc09a!important;
+}
+@media(max-width:480px){
+ .payment-method-banner .payment-copy-button{min-height:32px!important;padding:6px 9px!important;font-size:.7rem!important}
+}
+/* Keep the prompt on two centered lines with exact wording and punctuation. */
+#off-list-heading{
+ display:flex!important;flex-direction:column!important;
+ align-items:center!important;justify-content:center!important;
+ width:100%!important;text-align:center!important;
+}
+#off-list-heading span{display:block!important;width:100%!important;text-align:center!important;white-space:normal!important}
+.off-list-card>div{text-align:center!important}
+.off-list-card>div>p:last-child{margin-inline:auto!important;text-align:center!important}
+/* Day-mode Booking Contact uses the same warm orange token as other section headings. */
+body.theme-day #contact h2,
+body.theme-day #contact h2 *,
+body.theme-day #contact h2 .heading-tone-first,
+body.theme-day #contact h2 .heading-tone-rest{
+ color:#ed5b24!important;
+ -webkit-text-fill-color:#ed5b24!important;
+ text-shadow:none!important;
+}
+/* Slightly smaller toolbar tiles everywhere, without shrinking their readable labels. */
+.site-header .top-nav>a{min-height:54px!important;padding:6px 5px!important}
+.site-header .top-nav>a .nav-label{font-size:clamp(.88rem,3vw,1rem)!important}
+@media(max-width:760px){
+ .site-header .top-nav{grid-template-rows:repeat(2,minmax(54px,auto))!important;gap:7px!important}
+ .site-header .top-nav>a{min-height:54px!important;padding:6px 4px!important}
+ .site-header .top-nav>a .nav-label{font-size:clamp(.86rem,3.1vw,.98rem)!important}
+}
+/* Pure yellow, not yellow-green, in every theme. */
+.song-vibe.vibe-dot-yellow{
+ color:#4a3500!important;background:#ffdf00!important;
+ border-color:#f0c900!important;
+}
+.song-vibe.vibe-dot-yellow:before{background:#4a3500!important}
+/* A viewport-fixed focus frame guarantees the selected section is above every stacking context. */
+#section-focus-overlay{
+ position:fixed!important;z-index:2147483647!important;
+ display:block!important;pointer-events:none!important;
+ border:3px solid #ffd18a!important;border-radius:18px!important;
+ box-shadow:0 0 0 2px rgba(255,145,55,.82),0 0 24px 9px rgba(255,85,35,.58),0 0 52px 15px rgba(255,190,80,.34),inset 0 0 20px rgba(255,175,95,.2)!important;
+ transition:left .04s linear,top .04s linear,width .04s linear,height .04s linear!important;
+}
