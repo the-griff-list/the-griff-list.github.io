@@ -3502,3 +3502,20 @@ body.theme-neon #off-list-heading span{color:var(--hot)!important;-webkit-text-f
 #off-list-heading,#off-list-heading span{color:var(--hot)!important;-webkit-text-fill-color:var(--hot)!important;text-shadow:none!important}
 body.theme-day #off-list-heading,body.theme-day #off-list-heading span{color:#c84b20!important;-webkit-text-fill-color:#c84b20!important}
 body.theme-eighties #off-list-heading,body.theme-eighties #off-list-heading span{color:#ff9a32!important;-webkit-text-fill-color:#ff9a32!important;text-shadow:none!important}
+
+
+/* V63 — match off-list heading to the site's actual two-tone header palette. */
+#off-list-heading,#off-list-heading span{color:#ff642e!important;-webkit-text-fill-color:#ff642e!important;text-shadow:none!important}
+body.theme-day #off-list-heading,body.theme-day #off-list-heading span{color:#a92f20!important;-webkit-text-fill-color:#a92f20!important}
+body.theme-eighties #off-list-heading,body.theme-eighties #off-list-heading span{color:#ff9a32!important;-webkit-text-fill-color:#ff9a32!important;text-shadow:none!important}
+body.theme-neon #off-list-heading,body.theme-neon #off-list-heading span{color:#ff48cf!important;-webkit-text-fill-color:#ff48cf!important;text-shadow:none!important}
+body.theme-night #off-list-heading,body.theme-night #off-list-heading span{color:#ff642e!important;-webkit-text-fill-color:#ff642e!important}
+#off-list-request.off-list-section{padding-bottom:18px!important}
+#tip-options.tip-options-section{padding-top:18px!important}
+@media(max-width:700px){#off-list-request.off-list-section{padding-bottom:14px!important}#tip-options.tip-options-section{padding-top:14px!important}}
+.payment-etransfer .payment-copy-button{
+ background:#21180f!important;border:1px solid #765a39!important;color:#ffe0a6!important;
+ box-shadow:none!important;text-shadow:none!important;filter:none!important;
+}
+.payment-etransfer .payment-copy-button:hover,
+.payment-etransfer .payment-copy-button:focus-visible{background:#21180f!important;border-color:#765a39!important;filter:none!important}
