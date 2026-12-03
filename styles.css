@@ -2425,3 +2425,233 @@ body.theme-day .rock-meter-card,body.theme-day .rock-meter-art-wrap{border-color
 /* V40: discreet administrator entry below the Secret Menu control. */
 .secret-admin-link{display:inline-block;margin:7px auto 0;padding:3px 8px;color:var(--muted);font-size:.68rem;font-weight:600;letter-spacing:.08em;text-decoration:none;opacity:.72;border:0;background:transparent}
 .secret-admin-link:hover,.secret-admin-link:focus-visible{color:var(--hot);opacity:1;text-decoration:underline}
+
+
+/* V42 redesign: compact, always-two-column song cards with clear metadata. */
+.catalog-controls{grid-template-columns:minmax(0,1fr) minmax(150px,.55fr) minmax(190px,.8fr);align-items:end}
+.song-list-heading{display:none!important}
+.song-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;border:0;background:transparent;min-width:0}
+.song-row{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"title title" "artist year" "vibe vibe";align-content:start;gap:5px 8px;min-width:0;max-width:100%;padding:11px;border:1px solid #383238;border-radius:5px;background:#121014;white-space:normal;overflow-wrap:anywhere;text-align:left;cursor:pointer}
+.song-row:nth-child(even){background:#151216}
+.song-title{grid-area:title;min-width:0;font-size:.86rem;line-height:1.2;overflow-wrap:anywhere}
+.song-artist{grid-area:artist;min-width:0;font-size:.7rem;color:var(--muted);overflow-wrap:anywhere}
+.song-year{grid-area:year;font-size:.7rem;color:var(--muted);text-align:right}
+.song-vibe{grid-area:vibe;display:inline-flex;align-items:center;gap:6px;width:fit-content;max-width:100%;font-size:.63rem;font-weight:800;line-height:1.25;padding:3px 6px;border-radius:3px;overflow-wrap:anywhere}
+.song-vibe:before{content:"";width:7px;height:7px;flex:0 0 7px;border-radius:50%;background:currentColor}
+.vibe-dot-red{color:#E53935;background:#E5393518}
+.vibe-dot-blue{color:#2196F3;background:#2196F318}
+.vibe-dot-purple{color:#9C27B0;background:#9C27B018}
+.vibe-dot-orange{color:#F57C00;background:#F57C0018}
+.vibe-dot-green{color:#43A047;background:#43A04718}
+.vibe-dot-yellow{color:#B88700;background:#FBC02D22}
+.off-list-section{padding:0 0 48px}
+.off-list-card{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:24px;padding:22px;border:1px solid #4b3b31;border-radius:7px;background:linear-gradient(135deg,#1a1513,#101014)}
+.off-list-eyebrow{font-size:.68rem;letter-spacing:.14em;font-weight:900;color:var(--gold);margin:0 0 8px}
+.off-list-card h3{font:900 clamp(1.7rem,4vw,2.5rem)/1.05 'Barlow Condensed',Impact,sans-serif;text-transform:uppercase;margin:0 0 10px}
+.off-list-card>div>p:last-child{color:var(--muted);margin:0}
+.off-list-form label{margin:0 0 10px}
+.off-list-form .button{margin-top:8px}
+.theme-day .song-row{background:#fff;color:#171717;border-color:#d4d0c8}
+.theme-day .song-artist,.theme-day .song-year{color:#4f4a45}
+.theme-day #song-reveal summary,.theme-day .song-list-heading{color:#fff!important}
+.theme-day .off-list-card{background:#f5f1e8;color:#171717;border-color:#d8cdbd}
+.theme-day .off-list-card>div>p:last-child{color:#514b43}
+.theme-day #contact h2{color:#c84b20!important}
+.theme-eighties #song-reveal summary,.theme-eighties .song-list-heading{color:#ff4ef5!important;text-shadow:0 0 9px #ff4ef5}
+.theme-eighties .song-row{background:linear-gradient(135deg,#100b24,#170d2e);border-color:#6436a8;box-shadow:inset 0 0 0 1px #24e8ff22}
+.theme-eighties .song-title{color:#fff}
+.theme-eighties .song-vibe{filter:saturate(1.2)}
+.theme-eighties .off-list-card{background:linear-gradient(135deg,#160d2a,#071b31);border-color:#9d4ee8;box-shadow:0 0 22px #8d37ff22}
+@media(max-width:700px){
+ .catalog-controls{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+ .catalog-controls .search-label{grid-column:1/-1}
+ .song-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+ .song-row{padding:9px;min-height:0;gap:4px 6px}
+ .song-title{font-size:.78rem}
+ .song-artist,.song-year{font-size:.64rem}
+ .song-vibe{font-size:.57rem}
+ .off-list-card{grid-template-columns:1fr;gap:16px;padding:16px}
+}
+@media(max-width:360px){.song-row{padding:7px}.song-title{font-size:.72rem}.song-vibe{font-size:.53rem}}
+
+
+/* V43: concise song count, contained catalog heading, and aligned off-list action. */
+.catalog-title{min-width:0;gap:10px}
+.catalog-title>div{min-width:0;flex:1 1 auto}
+.catalog-title h2{min-width:0;overflow-wrap:normal}
+.track-counter{flex:0 1 auto;min-width:0;max-width:42%;padding:6px 9px;font-size:clamp(.62rem,1.7vw,.82rem);letter-spacing:.07em;text-align:center;white-space:nowrap}
+.off-list-form .button{display:flex;width:fit-content;max-width:100%;margin:10px auto 0;background:linear-gradient(135deg,#ff7438,#e63e25);border:1px solid #ffad6b;color:#fff;box-shadow:0 4px 0 #7b2818,0 0 24px #ff542e20}
+@media(max-width:700px){
+ .catalog-title{align-items:center;gap:7px}
+ .catalog-title h2{font-size:clamp(1.75rem,8vw,2.1rem)}
+ .track-counter{max-width:40%;padding:6px 7px;font-size:.66rem;letter-spacing:.045em}
+ .off-list-form .button{width:100%;justify-content:center}
+}
+@media(max-width:360px){
+ .catalog-title h2{font-size:1.65rem}
+ .track-counter{max-width:43%;font-size:.6rem;padding:5px}
+}
+
+
+/* V44: place off-list requests after the catalogue and match its orange heading. */
+#off-list-heading{display:grid;gap:2px;color:var(--hot)}
+#off-list-heading span{display:block;color:inherit}
+
+
+/* V45: match the off-list heading to Request a Song in every display theme. */
+#off-list-heading{color:var(--hot)!important}
+body.theme-day #off-list-heading{color:#c84b20!important}
+body.theme-eighties #off-list-heading{color:#ff9a32!important;text-shadow:0 0 8px #ff4f9360}
+body.theme-neon #off-list-heading{color:#ff48cf!important}
+/* Day mode: keep both closed and open song-reveal labels white. */
+body.theme-day .song-reveal>summary,
+body.theme-day .song-reveal>summary *,
+body.theme-day .song-reveal>summary .song-reveal-label{color:#fff!important}
+
+
+/* V46: Day Mode reveal labels stay white; only the plus and close glyphs stay black. */
+body.theme-day .song-reveal>summary,
+body.theme-day .song-reveal>summary .song-reveal-label{color:#fff!important}
+body.theme-day .song-reveal>summary>span:last-child{color:#17110d!important}
+/* V46: make Party, Dance & Upbeat unmistakably vibrant yellow in Day Mode. */
+body.theme-day .song-vibe.vibe-dot-yellow{
+  color:#4b3500!important;
+  background:#ffe000!important;
+  border:1px solid #e0b900!important;
+  font-weight:900!important;
+}
+body.theme-day .song-vibe.vibe-dot-yellow:before{background:#4b3500!important}
+
+
+/* V47: strengthen the Hard Rock & Guitar Anthems tag in Day Mode. */
+body.theme-day .song-vibe.vibe-dot-orange{
+  color:#542000!important;
+  background:#ffb15c!important;
+  border:1px solid #df7620!important;
+  font-weight:900!important;
+}
+body.theme-day .song-vibe.vibe-dot-orange:before{background:#542000!important}
+
+
+/* V48: restore the song-request and close-list prompts while the catalogue is open. */
+#song-request-tip.is-visible,
+#close-song-list.is-visible{
+  opacity:1!important;
+  visibility:visible!important;
+  pointer-events:auto!important;
+  transform:translateY(0)!important;
+}
+
+
+/* V49: make Party, Dance & Upbeat pop in Eighties Mode. */
+body.theme-eighties .song-vibe.vibe-dot-yellow{
+  color:#241600!important;
+  background:#ffe600!important;
+  border:1px solid #fff36a!important;
+  font-weight:900!important;
+  box-shadow:0 0 8px #ffe60088,0 0 16px #ffcf0080!important;
+  filter:none!important;
+}
+body.theme-eighties .song-vibe.vibe-dot-yellow:before{
+  background:#241600!important;
+  box-shadow:0 0 5px #241600!important;
+}
+
+/* V52: center the Lost Cassette announcement beneath the cassette artwork. */
+.cassette-flip .secret-note{text-align:center;max-width:34rem;margin:0 auto;}
+
+
+/* Draft refinement: consistent six-action toolbar and clearer off-list request panel. */
+.top-nav {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  width:min(100%,900px);
+  max-width:900px;
+  gap:7px;
+}
+.top-nav a {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  min-width:0;
+  min-height:46px;
+  padding:9px 7px;
+  text-align:center;
+  line-height:1.2;
+}
+.off-list-section {
+  margin-top:20px;
+}
+.off-list-card h3 span {
+  display:block;
+  white-space:nowrap;
+}
+body.theme-night .off-list-form .button-hot {
+  background:linear-gradient(110deg,#ff7a31,#ff3f70);
+  border:1px solid #ff7a50;
+  color:#fff;
+  box-shadow:0 4px 0 #7c2a36;
+}
+@media(max-width:440px) {
+  .top-nav {
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:6px;
+  }
+  .top-nav a {
+    min-height:48px;
+    padding:8px 4px;
+    font-size:.76rem;
+  }
+}
+
+
+/* 80s mode catalog reveal: keep the closed control and every revealed song
+   inside the same neon arcade visual system, including mobile browsers. */
+body.theme-eighties #song-reveal {
+  background:linear-gradient(135deg,#211033 0%,#17102d 52%,#102b3b 100%) !important;
+  border:1px solid #ff4db8 !important;
+  box-shadow:0 0 0 1px rgba(69,244,240,.18),0 0 22px rgba(255,62,170,.18) !important;
+}
+body.theme-eighties #song-reveal > summary,
+body.theme-eighties #song-reveal[open] > summary {
+  background:linear-gradient(100deg,#ff702f 0%,#ff329d 52%,#743cff 100%) !important;
+  color:#fff !important;
+  border:0 !important;
+  border-bottom:1px solid #45f4f0 !important;
+  text-shadow:0 1px 8px rgba(20,5,35,.45) !important;
+}
+body.theme-eighties #song-reveal > summary span {
+  color:#fff !important;
+}
+body.theme-eighties #song-reveal .song-reveal-content {
+  background:linear-gradient(145deg,#160b29 0%,#10152d 58%,#0b2635 100%) !important;
+  color:#fff4ff !important;
+}
+body.theme-eighties #song-reveal .song-list-heading {
+  background:linear-gradient(90deg,#ff702f 0%,#ff329d 52%,#45f4f0 100%) !important;
+  color:#17091f !important;
+  border-color:#45f4f0 !important;
+  text-shadow:none !important;
+}
+body.theme-eighties #song-reveal .song-row {
+  background:linear-gradient(120deg,#25103d 0%,#17132f 58%,#102b3b 100%) !important;
+  color:#fff4ff !important;
+  border:1px solid #7540a4 !important;
+  box-shadow:inset 0 0 0 1px rgba(69,244,240,.10),0 3px 10px rgba(0,0,0,.22) !important;
+}
+body.theme-eighties #song-reveal .song-title,
+body.theme-eighties #song-reveal .song-artist,
+body.theme-eighties #song-reveal .song-year {
+  color:#fff4ff !important;
+}
+body.theme-eighties #song-reveal .song-vibe {
+  filter:saturate(1.45) brightness(1.12);
+}
+
+
+/* Day mode: Booking Contact header uses the exact Sober Drive heading color. */
+body.theme-day #contact h2,
+body.theme-day .contact-section > div > h2 {
+  color:#c84b20 !important;
+}

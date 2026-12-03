@@ -6,6 +6,13 @@
 /* The Grifflist - bonus experiences. Lightweight, dependency-free enhancements. */
 (() => {
   'use strict';
+  // One-time global reset: clear each visitor's old Guitar Pick Panic personal best.
+  try {
+    if (localStorage.getItem('grifflistArcadeReset.v1') !== 'done') {
+      localStorage.removeItem('grifflistArcadeBest');
+      localStorage.setItem('grifflistArcadeReset.v1', 'done');
+    }
+  } catch (_) {}
   const $ = (s, root=document) => root.querySelector(s);
   const $$ = (s, root=document) => [...root.querySelectorAll(s)];
   const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -92,11 +99,11 @@
 
   // Secret Stage: deliberately discreet amp button at the footer, no code required.
   if (footer) {
-    const secret=footer.querySelector('.secret-stage-trigger') || document.createElement('button');secret.type='button';secret.className='secret-stage-trigger';secret.setAttribute('aria-label','Open Secret Menu');secret.title='Open the PS2-inspired Secret Menu';secret.innerHTML='♬ <span>Secret Menu</span>';if(!secret.isConnected)footer.insertBefore(secret,footer.querySelector('.footer-bottom-row'));
+    const secret=footer.querySelector('.secret-stage-trigger') || document.createElement('button');secret.type='button';secret.className='secret-stage-trigger';secret.setAttribute('aria-label','Open Game Menu');secret.title='Open the PS2-inspired Game Menu';secret.innerHTML='♬ <span>Game Menu</span>';if(!secret.isConnected)footer.insertBefore(secret,footer.querySelector('.footer-bottom-row'));
     const overlay=document.createElement('div');overlay.className='secret-stage-overlay';overlay.id='secret-stage-overlay';overlay.hidden=true;
-    overlay.innerHTML=`<div class="secret-stage-panel" role="dialog" aria-modal="true" aria-labelledby="secret-stage-title"><div class="secret-stage-heading-row"><h2 id="secret-stage-title">SECRET MENU</h2><button type="button" class="secret-close" aria-label="Return to home screen" title="Home">⌂</button></div><div class="secret-stage-grid"><button type="button" class="secret-tile" id="high-score-open"><span class="arcade-icon" aria-hidden="true">★<br>HI-SCORE</span><strong>BACKSTAGE ARCADE</strong></button><button type="button" class="secret-tile" id="lost-cassette"><span class="cassette-art" aria-hidden="true"><i></i><b></b></span><strong>THE LOST CASSETTE</strong></button><button type="button" class="secret-tile" id="secret-message-open"><span class="secret-sparkle" aria-hidden="true">✦</span><strong>THE HIDDEN NOTE</strong></button></div><div id="secret-content" class="secret-content" aria-live="polite"></div></div>`;
+    overlay.innerHTML=`<div class="secret-stage-panel" role="dialog" aria-modal="true" aria-labelledby="secret-stage-title"><div class="secret-stage-heading-row"><h2 id="secret-stage-title">GAME MENU</h2><button type="button" class="secret-close" aria-label="Return to home screen" title="Home">⌂</button></div><div class="secret-stage-grid"><button type="button" class="secret-tile" id="high-score-open"><span class="arcade-icon" aria-hidden="true">★<br>HI-SCORE</span><strong>BACKSTAGE ARCADE</strong></button><button type="button" class="secret-tile" id="lost-cassette"><span class="cassette-art" aria-hidden="true"><i></i><b></b></span><strong>THE LOST CASSETTE</strong></button><button type="button" class="secret-tile" id="secret-message-open"><span class="secret-sparkle" aria-hidden="true">✦</span><strong>THE HIDDEN NOTE</strong></button></div><div id="secret-content" class="secret-content" aria-live="polite"></div></div>`;
     document.body.append(overlay);
-    // PS2 effects are isolated to the Secret Menu; homepage menu audio pauses while it is open.
+    // PS2 effects are isolated to the Game Menu; homepage menu audio pauses while it is open.
     const homeMenuAudio=document.getElementById('menu-screen-audio');
     let resumeHomeMenuOnClose=false;
     const secretBootAudio=new Audio('secret-stage-boot.mp3');
@@ -187,7 +194,7 @@
     $('#lost-cassette',overlay).addEventListener('click',()=>{content.innerHTML='<div class="cassette-flip"><div class="cassette-art large"><i></i><b></b></div><h3>SIDE B: THE LOST TRACK</h3><p class="secret-note">Original music is on the way. Stay tuned for new sounds from The Grifflist.</p></div>';content.scrollIntoView({behavior:reducedMotion()?'auto':'smooth',block:'start'});});
     $('#secret-message-open',overlay).addEventListener('click',()=>{content.innerHTML='<h3>YOU FOUND IT. 🤘</h3><p>Thanks for taking the time to explore The Grifflist. The best things in rock and roll are often hidden just offstage.</p><p class="secret-note">- Griff</p>';content.scrollIntoView({behavior:reducedMotion()?'auto':'smooth',block:'start'});});
     $('#high-score-open',overlay).addEventListener('click',()=>{
-      content.innerHTML='<div class="mini-arcade"><h3>GUITAR PICK PANIC</h3><p class="arcade-instructions">TAP THE PICKS — 15 SECONDS!</p><div class="arcade-score">Score: <strong id="arcade-score">0</strong> · Time: <strong id="arcade-time">15</strong></div><div id="arcade-board" class="arcade-board"><div id="arcade-countdown" class="arcade-countdown" aria-live="assertive" hidden></div><button type="button" class="arcade-pick" aria-label="Catch guitar pick"><img class="arcade-pick-art" src="arcade-pick-treynor.png" alt="" aria-hidden="true" draggable="false"></button></div><button type="button" class="button button-hot" id="arcade-start">START GAME</button><p id="arcade-status" role="status" aria-live="polite"></p><section class="arcade-leaderboard" aria-labelledby="arcade-leaderboard-title"><h4 id="arcade-leaderboard-title">HIGH SCORES</h4><ol id="arcade-leaderboard-list"><li>Loading scores…</li></ol></section></div>';
+      content.innerHTML='<div class="mini-arcade"><h3>GUITAR PICK PANIC</h3><p class="arcade-instructions">TAP THE PICKS ⚡ 15 SECONDS!</p><div class="arcade-score">Score: <strong id="arcade-score">0</strong> · Time: <strong id="arcade-time">15</strong></div><div id="arcade-board" class="arcade-board"><div id="arcade-countdown" class="arcade-countdown" aria-live="assertive" hidden></div><button type="button" class="arcade-pick" aria-label="Catch guitar pick"><img class="arcade-pick-art" src="arcade-pick-treynor.png" alt="" aria-hidden="true" draggable="false"></button></div><button type="button" class="button button-hot" id="arcade-start">START GAME</button><p id="arcade-status" role="status" aria-live="polite"></p><section class="arcade-leaderboard" aria-labelledby="arcade-leaderboard-title"><h4 id="arcade-leaderboard-title">HIGH SCORES</h4><ol id="arcade-leaderboard-list"><li>Loading scores…</li></ol></section></div>';
       const board=$('#arcade-board'),start=$('#arcade-start'),scoreEl=$('#arcade-score'),timeEl=$('#arcade-time'),status=$('#arcade-status'),leaderboard=$('#arcade-leaderboard-list');let score=0,time=15,timer=null;
       const loadLeaderboard=async()=>{
         const client=window.supabaseClient;
@@ -257,7 +264,7 @@
     }
   }
 
-  // PS2 sounds are the single default for Secret Menu; no redundant sound-mode dropdown.
+  // PS2 sounds are the single default for Game Menu; no redundant sound-mode dropdown.
 
   if('serviceWorker' in navigator && location.protocol.startsWith('http')) window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 })();

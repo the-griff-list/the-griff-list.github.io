@@ -1,113 +1,167 @@
 const songs = [
-  { title: "Take It Easy", artist: "Eagles", year: 1972, decade: "70s", genre: "", difficulty: "", key: "", capo: "", tuning: "", notes: "", audio: "" },
-  { title: "Take Me Home, Country Roads", artist: "John Denver", year: 1971, decade: "70s", genre: "", difficulty: "", key: "", capo: "", tuning: "", notes: "", audio: "" },
-  { title: "Summer of '69", artist: "Bryan Adams", year: 1984, decade: "80s", genre: "", difficulty: "", key: "", capo: "", tuning: "", notes: "", audio: "" },
-  { title: "You Shook Me All Night Long", artist: "AC/DC", year: 1980, decade: "80s", genre: "", difficulty: "", key: "", capo: "", tuning: "", notes: "", audio: "" },
-  { title: "Sweet Home Alabama", artist: "Lynyrd Skynyrd", year: 1974, decade: "70s", genre: "", difficulty: "", key: "", capo: "", tuning: "", notes: "", audio: "" },
-  { title: "Free Fallin’", artist: "Tom Petty", year: 1989, decade: "80s", genre: "", difficulty: "", key: "", capo: "", tuning: "", notes: "", audio: "" },
-  { title: "Wanted Dead or Alive", artist: "Bon Jovi", year: 1986, decade: "80s", genre: "", difficulty: "", key: "", capo: "", tuning: "", notes: "", audio: "" },
-  { title: "Rock and Roll Ain't Noise Pollution", artist: "AC/DC", year: 1980, decade: "80s", genre: "", difficulty: "", key: "", capo: "", tuning: "", notes: "", audio: "" },
-  { title: "Sweet Caroline", artist: "Neil Diamond", year: 1969, decade: "60s", genre: "", difficulty: "", key: "", capo: "", tuning: "", notes: "", audio: "" },
-  { title: "Wonderwall", artist: "Oasis", year: 1995, decade: "90s", genre: "", difficulty: "", key: "", capo: "", tuning: "", notes: "", audio: "" },
-  { title: "Copperhead Road", artist: "Steve Earle", year: 1988, decade: "80s", genre: "", difficulty: "", key: "", capo: "", tuning: "", notes: "", audio: "" },
-  { title: "Brown Eyed Girl", artist: "Van Morrison", year: 1967, decade: "60s", genre: "", difficulty: "", key: "", capo: "", tuning: "", notes: "", audio: "" },
-  { title: "Have You Ever Seen the Rain?", artist: "Creedence Clearwater Revival", year: 1971, decade: "70s", genre: "", difficulty: "", key: "", capo: "", tuning: "", notes: "", audio: "" },
-  { title: "Bad Moon Rising", artist: "Creedence Clearwater Revival", year: 1969, decade: "60s", genre: "", difficulty: "", key: "", capo: "", tuning: "", notes: "", audio: "" },
-  { title: "Jack & Diane", artist: "John Cougar Mellencamp", year: 1982, decade: "80s", genre: "", difficulty: "", key: "", capo: "", tuning: "", notes: "", audio: "" },
-  { title: "Patience", artist: "Guns N’ Roses", year: 1988, decade: "80s", genre: "", difficulty: "", key: "", capo: "", tuning: "", notes: "", audio: "" },
-  { title: "Wish You Were Here", artist: "Pink Floyd", year: 1975, decade: "70s", genre: "", difficulty: "", key: "", capo: "", tuning: "", notes: "", audio: "" },
-  { title: "Knockin’ on Heaven’s Door", artist: "Bob Dylan", year: 1973, decade: "70s", genre: "", difficulty: "", key: "", capo: "", tuning: "", notes: "", audio: "" },
-  { title: "Old Time Rock and Roll", artist: "Bob Seger", year: 1978, decade: "70s", genre: "", difficulty: "", key: "", capo: "", tuning: "", notes: "", audio: "" },
-  { title: "The Joker", artist: "Steve Miller Band", year: 1973, decade: "70s", genre: "", difficulty: "", key: "", capo: "", tuning: "", notes: "", audio: "" },
-  { title: "Livin’ on a Prayer", artist: "Bon Jovi", year: 1986, decade: "80s", genre: "", difficulty: "", key: "", capo: "", tuning: "", notes: "", audio: "" },
-  { title: "Don’t Look Back in Anger", artist: "Oasis", year: 1996, decade: "90s", genre: "", difficulty: "", key: "", capo: "", tuning: "", notes: "", audio: "" },
-  { title: "Every Rose Has Its Thorn", artist: "Poison", year: 1988, decade: "80s", genre: "", difficulty: "", key: "", capo: "", tuning: "", notes: "", audio: "" },
-  { title: "Talk Dirty to Me", artist: "Poison", year: 1987, decade: "80s", genre: "", difficulty: "", key: "", capo: "", tuning: "", notes: "", audio: "" },
-  { title: "Twist and Shout", artist: "The Beatles", year: 1963, decade: "60s", genre: "", difficulty: "", key: "", capo: "", tuning: "", notes: "", audio: "" },
-  { title: "Mama", artist: "The Glorious Sons", year: 2013, decade: "2010s", genre: "", difficulty: "", key: "", capo: "", tuning: "", notes: "", audio: "" },
-  { title: "Peaceful Easy Feeling", artist: "Eagles", year: 1972, decade: "70s", genre: "", difficulty: "", key: "", capo: "", tuning: "", notes: "", audio: "" },
-  { title: "Zombie", artist: "The Cranberries", year: 1994, decade: "90s", genre: "", difficulty: "", key: "", capo: "", tuning: "", notes: "", audio: "" },
-  { title: "Heart and Soul", artist: "Huey Lewis and the News", year: 1983, decade: "80s", genre: "", difficulty: "", key: "", capo: "", tuning: "", notes: "", audio: "" },
-  { title: "Footloose", artist: "Kenny Loggins", year: 1984, decade: "80s", genre: "", difficulty: "", key: "", capo: "", tuning: "", notes: "", audio: "" },
-  { title: "New Girl Now", artist: "Honeymoon Suite", year: 1984, decade: "80s", genre: "", difficulty: "", key: "", capo: "", tuning: "", notes: "", audio: "" },
-  { title: "Sister Christian", artist: "Night Ranger", year: 1983, decade: "80s", genre: "", difficulty: "", key: "", capo: "", tuning: "", notes: "", audio: "" },
-  { title: "Two Steps Behind", artist: "Def Leppard", year: 1993, decade: "90s", genre: "", difficulty: "", key: "", capo: "", tuning: "", notes: "", audio: "" },
-  { title: "Going to California", artist: "Led Zeppelin", year: 1971, decade: "70s", genre: "", difficulty: "", key: "", capo: "", tuning: "", notes: "", audio: "" },
-  { title: "Sex and Candy", artist: "Marcy Playground", year: 1997, decade: "90s", genre: "", difficulty: "", key: "", capo: "", tuning: "", notes: "", audio: "" },
-  { title: "Some Might Say", artist: "Oasis", year: 1995, decade: "90s", genre: "", difficulty: "", key: "", capo: "", tuning: "", notes: "", audio: "" },
-  { title: "Signs", artist: "Tesla", year: 1990, decade: "90s", genre: "", difficulty: "", key: "", capo: "", tuning: "", notes: "", audio: "" },
-  { title: "Hell Ain't a Bad Place to Be", artist: "AC/DC", year: 1977, decade: "70s", genre: "", difficulty: "", key: "", capo: "", tuning: "", notes: "", audio: "" },
-  { title: "Wasted Years", artist: "Iron Maiden", year: 1986, decade: "80s", genre: "", difficulty: "", key: "", capo: "", tuning: "", notes: "", audio: "" },
-  { title: "Thinking of You", artist: "Harlequin", year: 1978, decade: "70s", genre: "", difficulty: "", key: "", capo: "", tuning: "", notes: "", audio: "" },
-  { title: "Here I Go Again", artist: "Whitesnake", year: 1982, decade: "80s", genre: "", difficulty: "", key: "", capo: "", tuning: "", notes: "", audio: "" },
-  { title: "Hair of the Dog", artist: "Nazareth", year: 1975, decade: "70s", genre: "", difficulty: "", key: "", capo: "", tuning: "", notes: "", audio: "" },
-  { title: "I Saw Her Standing There", artist: "The Beatles", year: 1963, decade: "60s", genre: "", difficulty: "", key: "", capo: "", tuning: "", notes: "", audio: "" },
-  { title: "Fly at Night", artist: "Chilliwack", year: 1977, decade: "70s", genre: "", difficulty: "", key: "", capo: "", tuning: "", notes: "", audio: "" },
-  { title: "Feel Like Makin’ Love", artist: "Bad Company", year: 1975, decade: "70s", genre: "", difficulty: "", key: "", capo: "", tuning: "", notes: "", audio: "" },
-  { title: "Free Bird", artist: "Lynyrd Skynyrd", year: 1973, decade: "70s", genre: "", difficulty: "", key: "", capo: "", tuning: "", notes: "", audio: "" },
-  { title: "Mony Mony", artist: "Billy Idol", year: 1981, decade: "80s", genre: "", difficulty: "", key: "", capo: "", tuning: "", notes: "", audio: "" },
-  { title: "Loving You Ain’t Easy", artist: "Michael Pagliaro", year: 1971, decade: "70s", genre: "", difficulty: "", key: "", capo: "", tuning: "", notes: "", audio: "" },
-  { title: "Take on Me", artist: "a-ha", year: 1985, decade: "80s", genre: "", difficulty: "", key: "", capo: "", tuning: "", notes: "", audio: "" },
-  { title: "Fat Bottomed Girls", artist: "Queen", year: 1978, decade: "70s", genre: "", difficulty: "", key: "", capo: "", tuning: "", notes: "", audio: "" },
-  { title: "Simple Man", artist: "Lynyrd Skynyrd", year: 1973, decade: "70s", genre: "", difficulty: "", key: "", capo: "", tuning: "", notes: "", audio: "" },
-  { title: "Sex on Fire", artist: "Kings of Leon", year: 2008, decade: "2000s", genre: "", difficulty: "", key: "", capo: "", tuning: "", notes: "", audio: "" },
-  { title: "You May Be Right", artist: "Billy Joel", year: 1980, decade: "80s", genre: "", difficulty: "", key: "", capo: "", tuning: "", notes: "", audio: "" },
-  { title: "We’re Here for a Good Time", artist: "Trooper", year: 1971, decade: "70s", genre: "", difficulty: "", key: "", capo: "", tuning: "", notes: "", audio: "" },
-  { title: "Authority Song", artist: "John Cougar Mellencamp", year: 1984, decade: "80s", genre: "", difficulty: "", key: "", capo: "", tuning: "", notes: "", audio: "" },
-  { title: "Tush", artist: "ZZ Top", year: 1975, decade: "70s", genre: "", difficulty: "", key: "", capo: "", tuning: "", notes: "", audio: "" },
-  { title: "Enter Sandman", artist: "Metallica", year: 1991, decade: "90s", genre: "", difficulty: "", key: "", capo: "", tuning: "", notes: "", audio: "" },
-  { title: "Smells Like Teen Spirit", artist: "Nirvana", year: 1991, decade: "90s", genre: "", difficulty: "", key: "", capo: "", tuning: "", notes: "", audio: "" },
-  { title: "Plush", artist: "Stone Temple Pilots", year: 1992, decade: "90s", genre: "", difficulty: "", key: "", capo: "", tuning: "", notes: "", audio: "" },
-  { title: "Jukebox Hero", artist: "Foreigner", year: 1981, decade: "80s", genre: "", difficulty: "", key: "", capo: "", tuning: "", notes: "", audio: "" },
-  { title: "I Want to Know What Love Is", artist: "Foreigner", year: 1984, decade: "80s", genre: "", difficulty: "", key: "", capo: "", tuning: "", notes: "", audio: "" },
-  { title: "I Just Died in Your Arms Tonight", artist: "Cutting Crew", year: 1986, decade: "80s", genre: "", difficulty: "", key: "", capo: "", tuning: "", notes: "", audio: "" },
-  { title: "Sweet Emotion", artist: "Aerosmith", year: 1975, decade: "70s", genre: "", difficulty: "", key: "", capo: "", tuning: "", notes: "", audio: "" },
-  { title: "Black Magic Woman", artist: "Santana", year: 1970, decade: "70s", genre: "", difficulty: "", key: "", capo: "", tuning: "", notes: "", audio: "" },
-  { title: "Harvest Moon", artist: "Neil Young", year: 1992, decade: "90s", genre: "", difficulty: "", key: "", capo: "", tuning: "", notes: "", audio: "" },
-  { title: "Angel Eyes", artist: "Jeff Healey", year: 1988, decade: "80s", genre: "", difficulty: "", key: "", capo: "", tuning: "", notes: "", audio: "" },
-  { title: "Sin City", artist: "AC/DC", year: 1978, decade: "70s", genre: "", difficulty: "", key: "", capo: "", tuning: "", notes: "", audio: "" },
-  { title: "Let There Be Rock", artist: "AC/DC", year: 1977, decade: "70s", genre: "", difficulty: "", key: "", capo: "", tuning: "", notes: "", audio: "" },
-  { title: "Whole Lotta Rosie", artist: "AC/DC", year: 1977, decade: "70s", genre: "", difficulty: "", key: "", capo: "", tuning: "", notes: "", audio: "" },
-  { title: "Dog Eat Dog", artist: "AC/DC", year: 1977, decade: "70s", genre: "", difficulty: "", key: "", capo: "", tuning: "", notes: "", audio: "" },
-  { title: "Shot Down in Flames", artist: "AC/DC", year: 1979, decade: "70s", genre: "", difficulty: "", key: "", capo: "", tuning: "", notes: "", audio: "" },
-  { title: "I Want You to Want Me", artist: "Cheap Trick", year: 1977, decade: "70s", genre: "", difficulty: "", key: "", capo: "", tuning: "", notes: "", audio: "" },
-  { title: "Tuesday’s Gone", artist: "Lynyrd Skynyrd", year: 1973, decade: "70s", genre: "", difficulty: "", key: "", capo: "", tuning: "", notes: "", audio: "" },
-  { title: "Strutter", artist: "KISS", year: 1974, decade: "70s", genre: "", difficulty: "", key: "", capo: "", tuning: "", notes: "", audio: "" },
-  { title: "My Own Worst Enemy", artist: "Lit", year: 1999, decade: "90s", genre: "", difficulty: "", key: "", capo: "", tuning: "", notes: "", audio: "" },
-  { title: "Baba O’Riley", artist: "The Who", year: 1971, decade: "70s", genre: "", difficulty: "", key: "", capo: "", tuning: "", notes: "", audio: "" },
-  { title: "I Believe in a Thing Called Love", artist: "The Darkness", year: 2003, decade: "2000s", genre: "", difficulty: "", key: "", capo: "", tuning: "", notes: "", audio: "" },
-  { title: "Shout It Out Loud", artist: "KISS", year: 1976, decade: "70s", genre: "", difficulty: "", key: "", capo: "", tuning: "", notes: "", audio: "" },
-  { title: "I Was Made for Lovin’ You", artist: "KISS", year: 1979, decade: "70s", genre: "", difficulty: "", key: "", capo: "", tuning: "", notes: "", audio: "" },
-  { title: "Hurts So Good", artist: "John Cougar Mellencamp", year: 1982, decade: "80s", genre: "", difficulty: "", key: "", capo: "", tuning: "", notes: "", audio: "" },
-  { title: "Lick It Up", artist: "KISS", year: 1983, decade: "80s", genre: "", difficulty: "", key: "", capo: "", tuning: "", notes: "", audio: "" },
-  { title: "Hysteria", artist: "Def Leppard", year: 1987, decade: "80s", genre: "", difficulty: "", key: "", capo: "", tuning: "", notes: "", audio: "" },
-  { title: "Rock and Roll Girls", artist: "John Fogerty", year: 1985, decade: "80s", genre: "", difficulty: "", key: "", capo: "", tuning: "", notes: "", audio: "" },
-  { title: "New York Groove", artist: "Ace Frehley", year: 1978, decade: "70s", genre: "", difficulty: "", key: "", capo: "", tuning: "", notes: "", audio: "" },
-  { title: "Dirty Deeds Done Dirt Cheap", artist: "AC/DC", year: 1976, decade: "70s", genre: "", difficulty: "", key: "", capo: "", tuning: "", notes: "", audio: "" },
-  { title: "You Could Have Been a Lady", artist: "April Wine", year: 1972, decade: "70s", genre: "", difficulty: "", key: "", capo: "", tuning: "", notes: "", audio: "" },
-  { title: "Making It Work", artist: "Doug and the Slugs", year: 1982, decade: "80s", genre: "", difficulty: "", key: "", capo: "", tuning: "", notes: "", audio: "" },
-  { title: "Slow Ride", artist: "Foghat", year: 1975, decade: "70s", genre: "", difficulty: "", key: "", capo: "", tuning: "", notes: "", audio: "" },
-  { title: "Cocaine", artist: "Eric Clapton", year: 1977, decade: "70s", genre: "", difficulty: "", key: "", capo: "", tuning: "", notes: "", audio: "" },
-  { title: "What I Like About You", artist: "The Romantics", year: 1980, decade: "80s", genre: "", difficulty: "", key: "", capo: "", tuning: "", notes: "", audio: "" },
-  { title: "High Voltage", artist: "AC/DC", year: 1975, decade: "70s", genre: "", difficulty: "", key: "", capo: "", tuning: "", notes: "", audio: "" },
-  { title: "Crazy Little Thing Called Love", artist: "Queen", year: 1979, decade: "70s", genre: "", difficulty: "", key: "", capo: "", tuning: "", notes: "", audio: "" },
-  { title: "Surrender", artist: "Cheap Trick", year: 1978, decade: "70s", genre: "", difficulty: "", key: "", capo: "", tuning: "", notes: "", audio: "" },
-  { title: "Ballroom Blitz", artist: "Sweet", year: 1973, decade: "70s", genre: "", difficulty: "", key: "", capo: "", tuning: "", notes: "", audio: "" },
-  { title: "Roxy Roller", artist: "Sweeney Todd", year: 1976, decade: "70s", genre: "", difficulty: "", key: "", capo: "", tuning: "", notes: "", audio: "" },
-  { title: "You Really Got Me", artist: "Van Halen", year: 1978, decade: "70s", genre: "", difficulty: "", key: "", capo: "", tuning: "", notes: "", audio: "" },
-  { title: "Ain't Talkin' 'Bout Love", artist: "Van Halen", year: 1978, decade: "70s", genre: "", difficulty: "", key: "", capo: "", tuning: "", notes: "", audio: "" },
-  { title: "Panama", artist: "Van Halen", year: 1984, decade: "80s", genre: "", difficulty: "", key: "", capo: "", tuning: "", notes: "", audio: "" },
-  { title: "Keep Your Hands to Yourself", artist: "Georgia Satellites", year: 1986, decade: "80s", genre: "", difficulty: "", key: "", capo: "", tuning: "", notes: "", audio: "" },
-  { title: "Run to You", artist: "Bryan Adams", year: 1984, decade: "80s", genre: "", difficulty: "", key: "", capo: "", tuning: "", notes: "", audio: "" },
-  { title: "Somebody", artist: "Bryan Adams", year: 1984, decade: "80s", genre: "", difficulty: "", key: "", capo: "", tuning: "", notes: "", audio: "" },
-  { title: "Blow at High Dough", artist: "The Tragically Hip", year: 1989, decade: "80s", genre: "", difficulty: "", key: "", capo: "", tuning: "", notes: "", audio: "" },
-  { title: "New Orleans Is Sinking", artist: "The Tragically Hip", year: 1989, decade: "80s", genre: "", difficulty: "", key: "", capo: "", tuning: "", notes: "", audio: "" },
-  { title: "She Ain't Pretty", artist: "The Northern Pikes", year: 1990, decade: "90s", genre: "", difficulty: "", key: "", capo: "", tuning: "", notes: "", audio: "" },
-  { title: "Cuts Like a Knife", artist: "Bryan Adams", year: 1983, decade: "80s", genre: "", difficulty: "", key: "", capo: "", tuning: "", notes: "", audio: "" },
-  { title: "Heaven", artist: "Bryan Adams", year: 1984, decade: "80s", genre: "", difficulty: "", key: "", capo: "", tuning: "", notes: "", audio: "" },
-  { title: "Call Me the Breeze", artist: "Lynyrd Skynyrd", year: 1974, decade: "70s", genre: "", difficulty: "", key: "", capo: "", tuning: "", notes: "", audio: "" },
-  { title: "Rebel Yell", artist: "Billy Idol", year: 1983, decade: "80s", genre: "", difficulty: "", key: "", capo: "", tuning: "", notes: "", audio: "" },
-  { title: "Rock and Roll All Nite", artist: "Kiss", year: 1975, decade: "70s", genre: "", difficulty: "", key: "", capo: "", tuning: "", notes: "", audio: "" }
+  { title: "Hold On Loosely", artist: "38 Special", year: 1981, vibe: "orange"},
+  { title: "Dancing Queen", artist: "ABBA", year: 1976, vibe: "yellow"},
+  { title: "Does Your Mother Know", artist: "ABBA", year: 1979, vibe: "yellow"},
+  { title: "Baby, Please Don't Go", artist: "AC/DC", year: 1975, vibe: "orange"},
+  { title: "Dirty Deeds Done Dirt Cheap", artist: "AC/DC", year: 1976, vibe: "orange"},
+  { title: "Dog Eat Dog", artist: "AC/DC", year: 1977, vibe: "orange"},
+  { title: "Hell Ain't a Bad Place to Be", artist: "AC/DC", year: 1977, vibe: "orange"},
+  { title: "High Voltage", artist: "AC/DC", year: 1975, vibe: "orange"},
+  { title: "Let There Be Rock", artist: "AC/DC", year: 1977, vibe: "orange"},
+  { title: "Rock and Roll Ain't Noise Pollution", artist: "AC/DC", year: 1980, vibe: "orange"},
+  { title: "Shot Down in Flames", artist: "AC/DC", year: 1979, vibe: "orange"},
+  { title: "Sin City", artist: "AC/DC", year: 1978, vibe: "orange"},
+  { title: "There's Gonna Be Some Rockin'", artist: "AC/DC", year: 1977, vibe: "orange"},
+  { title: "Whole Lotta Rosie", artist: "AC/DC", year: 1977, vibe: "orange"},
+  { title: "New York Groove", artist: "Ace Frehley", year: 1978, vibe: "orange"},
+  { title: "I Don't Want to Miss a Thing", artist: "Aerosmith", year: 1998, vibe: "orange"},
+  { title: "Sweet Emotion", artist: "Aerosmith", year: 1975, vibe: "orange"},
+  { title: "I Ran (So Far Away)", artist: "A Flock of Seagulls", year: 1982, vibe: "yellow"},
+  { title: "Take on Me", artist: "a-ha", year: 1985, vibe: "yellow"},
+  { title: "Sister Golden Hair", artist: "America", year: 1975, vibe: "blue"},
+  { title: "Enough Is Enough", artist: "April Wine", year: 1982, vibe: "orange"},
+  { title: "You Could Have Been a Lady", artist: "April Wine", year: 1972, vibe: "orange"},
+  { title: "Feel Like Makin' Love", artist: "Bad Company", year: 1975, vibe: "orange"},
+  { title: "Hey Jude", artist: "The Beatles", year: 1968, vibe: "blue"},
+  { title: "I Saw Her Standing There", artist: "The Beatles", year: 1963, vibe: "red"},
+  { title: "Mony Mony", artist: "Billy Idol", year: 1981, vibe: "yellow"},
+  { title: "You May Be Right", artist: "Billy Joel", year: 1980, vibe: "yellow"},
+  { title: "Lost Together", artist: "Blue Rodeo", year: 1992, vibe: "purple"},
+  { title: "Still the Same", artist: "Bob Seger", year: 1978, vibe: "green"},
+  { title: "Turn the Page", artist: "Bob Seger", year: 1973, vibe: "green"},
+  { title: "Bed of Roses", artist: "Bon Jovi", year: 1992, vibe: "purple"},
+  { title: "Wanted Dead or Alive", artist: "Bon Jovi", year: 1986, vibe: "red"},
+  { title: "Diana", artist: "Bryan Adams", year: 1985, vibe: "red"},
+  { title: "Everything I Do (I Do It for You)", artist: "Bryan Adams", year: 1991, vibe: "purple"},
+  { title: "Heaven", artist: "Bryan Adams", year: 1984, vibe: "purple"},
+  { title: "One Night Love Affair", artist: "Bryan Adams", year: 1984, vibe: "purple"},
+  { title: "Run to You", artist: "Bryan Adams", year: 1984, vibe: "red"},
+  { title: "Somebody", artist: "Bryan Adams", year: 1984, vibe: "red"},
+  { title: "Summer of '69", artist: "Bryan Adams", year: 1984, vibe: "yellow"},
+  { title: "Sorry", artist: "Buckcherry", year: 2005, vibe: "orange"},
+  { title: "Drive", artist: "The Cars", year: 1984, vibe: "purple"},
+  { title: "I Want You to Want Me", artist: "Cheap Trick", year: 1977, vibe: "orange"},
+  { title: "Surrender", artist: "Cheap Trick", year: 1978, vibe: "orange"},
+  { title: "Fly at Night", artist: "Chilliwack", year: 1977, vibe: "red"},
+  { title: "Should I Stay or Should I Go", artist: "The Clash", year: 1982, vibe: "red"},
+  { title: "Linger", artist: "The Cranberries", year: 1993, vibe: "purple"},
+  { title: "Zombie", artist: "The Cranberries", year: 1994, vibe: "blue"},
+  { title: "Have You Ever Seen the Rain?", artist: "Creedence Clearwater Revival", year: 1971, vibe: "green"},
+  { title: "Up Around the Bend", artist: "Creedence Clearwater Revival", year: 1970, vibe: "green"},
+  { title: "I Just Died in Your Arms Tonight", artist: "Cutting Crew", year: 1986, vibe: "blue"},
+  { title: "I Believe in a Thing Called Love", artist: "The Darkness", year: 2003, vibe: "orange"},
+  { title: "Smoke on the Water", artist: "Deep Purple", year: 1972, vibe: "orange"},
+  { title: "Hysteria", artist: "Def Leppard", year: 1987, vibe: "orange"},
+  { title: "Photograph", artist: "Def Leppard", year: 1983, vibe: "orange"},
+  { title: "Two Steps Behind", artist: "Def Leppard", year: 1993, vibe: "orange"},
+  { title: "The Boys of Summer", artist: "Don Henley", year: 1984, vibe: "blue"},
+  { title: "Making It Work", artist: "Doug and the Slugs", year: 1982, vibe: "red"},
+  { title: "Peaceful Easy Feeling", artist: "Eagles", year: 1972, vibe: "green"},
+  { title: "Take It Easy", artist: "Eagles", year: 1972, vibe: "green"},
+  { title: "Two Tickets to Paradise", artist: "Eddie Money", year: 1977, vibe: "red"},
+  { title: "Choosin' Texas", artist: "Ella Langley", year: 2025, vibe: "green"},
+  { title: "Cocaine", artist: "Eric Clapton", year: 1977, vibe: "blue"},
+  { title: "Wonderful Tonight", artist: "Eric Clapton", year: 1977, vibe: "purple"},
+  { title: "Don't Treat Me Bad", artist: "Firehouse", year: 1991, vibe: "orange"},
+  { title: "Slow Ride", artist: "Foghat", year: 1975, vibe: "orange"},
+  { title: "I Want to Know What Love Is", artist: "Foreigner", year: 1984, vibe: "purple"},
+  { title: "Jukebox Hero", artist: "Foreigner", year: 1981, vibe: "orange"},
+  { title: "December, 1963 (Oh, What a Night)", artist: "Frankie Valli", year: 1975, vibe: "yellow"},
+  { title: "My Sweet Lord", artist: "George Harrison", year: 1970, vibe: "blue"},
+  { title: "Keep Your Hands to Yourself", artist: "Georgia Satellites", year: 1986, vibe: "orange"},
+  { title: "Mama", artist: "The Glorious Sons", year: 2013, vibe: "red"},
+  { title: "Sawed Off Shotgun", artist: "The Glorious Sons", year: 2017, vibe: "orange"},
+  { title: "Iris", artist: "Goo Goo Dolls", year: 1998, vibe: "purple"},
+  { title: "Mighty Quinn", artist: "Gotthard", year: 1996, vibe: "orange"},
+  { title: "Patience", artist: "Guns N' Roses", year: 1988, vibe: "orange"},
+  { title: "Thinking of You", artist: "Harlequin", year: 1978, vibe: "red"},
+  { title: "Lips of an Angel", artist: "Hinder", year: 2005, vibe: "orange"},
+  { title: "The Air That I Breathe", artist: "The Hollies", year: 1974, vibe: "blue"},
+  { title: "New Girl Now", artist: "Honeymoon Suite", year: 1984, vibe: "red"},
+  { title: "Heart and Soul", artist: "Huey Lewis and the News", year: 1983, vibe: "red"},
+  { title: "Wasted Years", artist: "Iron Maiden", year: 1986, vibe: "orange"},
+  { title: "Angel Eyes", artist: "Jeff Healey", year: 1988, vibe: "orange"},
+  { title: "Centerfold", artist: "The J. Geils Band", year: 1981, vibe: "yellow"},
+  { title: "Authority Song", artist: "John Cougar", year: 1984, vibe: "red"},
+  { title: "Hurts So Good", artist: "John Cougar", year: 1982, vibe: "red"},
+  { title: "Jack & Diane", artist: "John Cougar", year: 1982, vibe: "green"},
+  { title: "Take Me Home, Country Roads", artist: "John Denver", year: 1971, vibe: "green"},
+  { title: "Rock and Roll Girls", artist: "John Fogerty", year: 1985, vibe: "green"},
+  { title: "Footloose", artist: "Kenny Loggins", year: 1984, vibe: "yellow"},
+  { title: "Sex on Fire", artist: "Kings of Leon", year: 2008, vibe: "orange"},
+  { title: "I Was Made for Lovin' You", artist: "KISS", year: 1979, vibe: "orange"},
+  { title: "Lick It Up", artist: "KISS", year: 1983, vibe: "orange"},
+  { title: "Shout It Out Loud", artist: "KISS", year: 1976, vibe: "orange"},
+  { title: "Strutter", artist: "KISS", year: 1974, vibe: "orange"},
+  { title: "There She Goes", artist: "The La's", year: 1988, vibe: "blue"},
+  { title: "Going to California", artist: "Led Zeppelin", year: 1971, vibe: "orange"},
+  { title: "My Own Worst Enemy", artist: "Lit", year: 1999, vibe: "red"},
+  { title: "Call Me the Breeze", artist: "Lynyrd Skynyrd", year: 1974, vibe: "green"},
+  { title: "Free Bird", artist: "Lynyrd Skynyrd", year: 1973, vibe: "green"},
+  { title: "Simple Man", artist: "Lynyrd Skynyrd", year: 1973, vibe: "green"},
+  { title: "Sweet Home Alabama", artist: "Lynyrd Skynyrd", year: 1974, vibe: "green"},
+  { title: "Tuesday's Gone", artist: "Lynyrd Skynyrd", year: 1973, vibe: "green"},
+  { title: "Sex and Candy", artist: "Marcy Playground", year: 1997, vibe: "red"},
+  { title: "Enter Sandman", artist: "Metallica", year: 1991, vibe: "orange"},
+  { title: "Whiskey in the Jar", artist: "Metallica", year: 1998, vibe: "orange"},
+  { title: "Lovin' You Ain't Easy", artist: "Michel Pagliaro", year: 1971, vibe: "red"},
+  { title: "Some Sing, Some Dance", artist: "Michel Pagliaro", year: 1972, vibe: "yellow"},
+  { title: "What the Hell I've Got", artist: "Michel Pagliaro", year: 1975, vibe: "red"},
+  { title: "To Be with You", artist: "Mr. Big", year: 1991, vibe: "purple"},
+  { title: "Wild World", artist: "Mr. Big", year: 1993, vibe: "purple"},
+  { title: "Don't Go Away Mad (Just Go Away)", artist: "Mötley Crüe", year: 1989, vibe: "orange"},
+  { title: "Home Sweet Home", artist: "Mötley Crüe", year: 1985, vibe: "orange"},
+  { title: "Hair of the Dog", artist: "Nazareth", year: 1975, vibe: "orange"},
+  { title: "This Flight Tonight", artist: "Nazareth", year: 1973, vibe: "orange"},
+  { title: "Sweet Caroline", artist: "Neil Diamond", year: 1969, vibe: "yellow"},
+  { title: "Harvest Moon", artist: "Neil Young", year: 1992, vibe: "green"},
+  { title: "Sister Christian", artist: "Night Ranger", year: 1983, vibe: "orange"},
+  { title: "Smells Like Teen Spirit", artist: "Nirvana", year: 1991, vibe: "orange"},
+  { title: "Girl with a Problem", artist: "The Northern Pikes", year: 1990, vibe: "red"},
+  { title: "She Ain't Pretty", artist: "The Northern Pikes", year: 1990, vibe: "red"},
+  { title: "Champagne Supernova", artist: "Oasis", year: 1995, vibe: "yellow"},
+  { title: "Don't Look Back in Anger", artist: "Oasis", year: 1996, vibe: "yellow"},
+  { title: "She's Electric", artist: "Oasis", year: 1995, vibe: "yellow"},
+  { title: "Some Might Say", artist: "Oasis", year: 1995, vibe: "yellow"},
+  { title: "Wonderwall", artist: "Oasis", year: 1995, vibe: "yellow"},
+  { title: "Goodbye to Romance", artist: "Ozzy Osbourne", year: 1980, vibe: "orange"},
+  { title: "Better Man", artist: "Pearl Jam", year: 1994, vibe: "purple"},
+  { title: "Last Kiss", artist: "Pearl Jam", year: 1999, vibe: "purple"},
+  { title: "Wish You Were Here", artist: "Pink Floyd", year: 1975, vibe: "purple"},
+  { title: "Every Rose Has Its Thorn", artist: "Poison", year: 1988, vibe: "orange"},
+  { title: "I Won't Forget You", artist: "Poison", year: 1986, vibe: "orange"},
+  { title: "Talk Dirty to Me", artist: "Poison", year: 1987, vibe: "orange"},
+  { title: "Crazy Little Thing Called Love", artist: "Queen", year: 1979, vibe: "yellow"},
+  { title: "Fat Bottomed Girls", artist: "Queen", year: 1978, vibe: "yellow"},
+  { title: "Radio Ga Ga", artist: "Queen", year: 1984, vibe: "yellow"},
+  { title: "Keep On Loving You", artist: "REO Speedwagon", year: 1980, vibe: "yellow"},
+  { title: "Take It on the Run", artist: "REO Speedwagon", year: 1980, vibe: "yellow"},
+  { title: "I Will", artist: "Rock & Hyde", year: 1987, vibe: "red"},
+  { title: "What I Like About You", artist: "The Romantics", year: 1980, vibe: "yellow"},
+  { title: "Joyride", artist: "Roxette", year: 1991, vibe: "yellow"},
+  { title: "Oh, Pretty Woman", artist: "Roy Orbison", year: 1964, vibe: "blue"},
+  { title: "Black Magic Woman", artist: "Santana", year: 1970, vibe: "blue"},
+  { title: "Closing Time", artist: "Semisonic", year: 1998, vibe: "purple"},
+  { title: "No One Needs to Know", artist: "Shania Twain", year: 1996, vibe: "green"},
+  { title: "You're Still the One", artist: "Shania Twain", year: 1997, vibe: "green"},
+  { title: "When I'm with You", artist: "Sheriff", year: 1983, vibe: "purple"},
+  { title: "Devil You", artist: "The Stampeders", year: 1971, vibe: "green"},
+  { title: "Ramona", artist: "The Stampeders", year: 1974, vibe: "green"},
+  { title: "The Joker", artist: "Steve Miller Band", year: 1973, vibe: "blue"},
+  { title: "Interstate Love Song", artist: "Stone Temple Pilots", year: 1994, vibe: "red"},
+  { title: "Plush", artist: "Stone Temple Pilots", year: 1992, vibe: "red"},
+  { title: "Roxy Roller", artist: "Sweeney Todd", year: 1976, vibe: "orange"},
+  { title: "Ballroom Blitz", artist: "Sweet", year: 1973, vibe: "orange"},
+  { title: "She's So High", artist: "Tal Bachman", year: 1999, vibe: "red"},
+  { title: "Signs", artist: "Tesla", year: 1990, vibe: "orange"},
+  { title: "Hold Me Now", artist: "Thompson Twins", year: 1983, vibe: "blue"},
+  { title: "Free Fallin'", artist: "Tom Petty", year: 1989, vibe: "blue"},
+  { title: "Courage", artist: "The Tragically Hip", year: 1992, vibe: "green"},
+  { title: "We're Here for a Good Time", artist: "Trooper", year: 1971, vibe: "green"},
+  { title: "Brown Eyed Girl", artist: "Van Morrison", year: 1967, vibe: "green"},
+  { title: "Here I Go Again", artist: "Whitesnake", year: 1982, vibe: "orange"},
+  { title: "Baba O'Riley", artist: "The Who", year: 1971, vibe: "blue"},
+  { title: "Tush", artist: "ZZ Top", year: 1975, vibe: "orange"}
 ];
 
 // Site settings - replace these placeholders when you're ready.
@@ -116,11 +170,11 @@ const config = {
   previewSeconds: 15
 };
 const $ = selector => document.querySelector(selector);
-const listEl = $("#song-list"), searchEl = $("#search"), decadeEl = $("#decade-filters");
+const listEl = $("#song-list"), searchEl = $("#search"), vibeEl = $("#vibe-filter");
 const artistEl = $("#artist-filter"), countEl = $("#track-count"), emptyEl = $("#empty-state");
+const vibeLabels = {red:"Big Hits & Crowd Favourites",blue:"Easy Listening",purple:"Ballads & Love Songs",orange:"Hard Rock & Guitar Anthems",green:"Country, Southern & Roots Rock",yellow:"Party, Dance & Upbeat"};
 
-let selectedDecade = "All", activeAudio = null, activeButton = null, stopTimer = null;
-const decades = ["All", "60s", "70s", "80s", "90s", "2000s", "2010s"];
+let selectedVibe = "All", activeAudio = null, activeButton = null, stopTimer = null;
 const countryArtists = ["John Denver", "Steve Earle", "Garth Brooks", "Johnny Cash", "Old Crow Medicine Show", "Chris Stapleton", "The Eagles", "Eagles", "The Band", "Neil Young", "Lynyrd Skynyrd", "Creedence Clearwater Revival", "Bob Seger", "Tom Petty", "Tom Petty and the Heartbreakers", "The Marshall Tucker Band", "The Allman Brothers Band", "The Rolling Stones", "The Tragically Hip", "Trooper", "The Guess Who", "The Doobie Brothers", "The Northern Pikes", "Georgia Satellites", "Steve Miller Band", "The Glorious Sons", "Michael Pagliaro", "April Wine", "Sweeney Todd", "The Romantics", "The Outfield"];
 function genreFor(song) {
   if (song.genre && song.genre.trim()) return song.genre;
@@ -134,14 +188,6 @@ function artistCompare(a,b) {
   if(as!==bs) return as ? 1 : -1;
   return aa.localeCompare(bb, undefined, {sensitivity:"base"}) || a.title.localeCompare(b.title,undefined,{sensitivity:"base"});
 }
-function renderDecades() {
-  decadeEl.replaceChildren();
-  decades.forEach(d => {
-    const b=document.createElement("button"); b.type="button"; b.className="chip"+(selectedDecade===d?" active":"");
-    b.textContent=d==="All"?"ALL DECADES":d.toUpperCase(); b.setAttribute("aria-pressed",String(selectedDecade===d));
-    b.addEventListener("click",()=>{playSfx("select-sfx");selectedDecade=d;renderDecades();renderSongs();}); decadeEl.appendChild(b);
-  });
-}
 function renderArtists() {
   const current=artistEl.value||"All";
   const artists=[...new Set(songs.map(s=>s.artist).filter(Boolean))].sort((a,b)=>{
@@ -154,18 +200,17 @@ function renderArtists() {
 
 function normalizeSearchText(value){return String(value||"").toLocaleLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"");}
 function filteredSongs(){const q=normalizeSearchText(searchEl.value);return songs.map((s,i)=>({...s,index:i,displayGenre:genreFor(s)}))
- .filter(s=>selectedDecade==="All"||s.decade===selectedDecade)
+ .filter(s=>selectedVibe==="All"||s.vibe===selectedVibe)
  .filter(s=>artistEl.value==="All"||s.artist===artistEl.value)
  .filter(s=>!q||normalizeSearchText(`${s.title} ${s.artist} ${s.displayGenre} ${s.decade} ${s.year||""}`).includes(q))
  .sort(artistCompare);}
 function renderSongs(){const visible=filteredSongs();countEl.textContent=`${songs.length} SONGS`;listEl.replaceChildren();emptyEl.hidden=visible.length>0;
- visible.forEach(song=>{const row=document.createElement("button");row.type="button";row.className="song-row";
-  const artist=document.createElement("span");artist.className="song-artist";artist.textContent=song.artist||"Artist not listed";
-  const songCell=document.createElement("span");songCell.className="song-cell";
+ visible.forEach(song=>{const row=document.createElement("button");row.type="button";row.className="song-row vibe-"+song.vibe;
   const title=document.createElement("span");title.className="song-title";title.textContent=song.title;
-  songCell.append(title);
-  const year=document.createElement("span");year.className="song-year";year.textContent=song.year||"-";
-  row.append(artist,songCell,year);row.setAttribute("aria-label",`Select ${song.title} by ${song.artist} for a request`);row.addEventListener("click",()=>{playSfx("notes-ripple-sfx");selectSongForRequest(song);const remembered=localStorage.getItem("grifflistRememberName.v1")==="yes";const nameInput=$("#requester-name");if(remembered&&nameInput?.value.trim()&&!$("#request-message")?.value.trim()&&!$("#priority-request")?.checked){window.setTimeout(()=>requestForm.requestSubmit(),120);}else if(nameInput){/* Keep the mobile keyboard closed; the form scrolls into view. */}});listEl.appendChild(row);
+  const artist=document.createElement("span");artist.className="song-artist";artist.textContent=song.artist;
+  const year=document.createElement("span");year.className="song-year";year.textContent=String(song.year);
+  const vibe=document.createElement("span");vibe.className="song-vibe vibe-dot-"+song.vibe;vibe.textContent=vibeLabels[song.vibe]||"Big Hits & Crowd Favourites";vibe.setAttribute("aria-label","Vibe: "+vibe.textContent);
+  row.append(title,artist,year,vibe);row.setAttribute("aria-label",`Select ${song.title} by ${song.artist} for a request`);row.addEventListener("click",()=>{playSfx("notes-ripple-sfx");selectSongForRequest(song);const remembered=localStorage.getItem("grifflistRememberName.v1")==="yes";const nameInput=$("#requester-name");if(remembered&&nameInput?.value.trim()&&!$("#request-message")?.value.trim()){window.setTimeout(()=>requestForm.requestSubmit(),120);}});listEl.appendChild(row);
  });}
 function stopPreview(){if(stopTimer){clearTimeout(stopTimer);stopTimer=null;}if(activeAudio){activeAudio.pause();activeAudio.currentTime=0;activeAudio=null;}if(activeButton){activeButton.classList.remove("playing");activeButton.textContent="▶";activeButton=null;}}
 function togglePreview(song,button){if(activeButton===button){stopPreview();return;}stopPreview();const audio=new Audio(song.audio);activeAudio=audio;activeButton=button;button.classList.add("playing");button.textContent="Ⅱ";audio.addEventListener("ended",stopPreview,{once:true});audio.addEventListener("error",()=>{stopPreview();alert("This preview couldn't be loaded. Check its path in script.js.");},{once:true});audio.play().then(()=>{stopTimer=setTimeout(stopPreview,Math.max(1,Number(config.previewSeconds)||15)*1000);}).catch(()=>{stopPreview();alert("Your browser couldn't play this preview.");});}
@@ -183,21 +228,10 @@ function selectSongForRequest(song){
  brieflyHighlightSection(section);
  // Deliberately do not focus the name field: mobile keyboards must remain closed.
 }
-searchEl.addEventListener("input",()=>{const reveal=document.querySelector("#song-reveal");if(reveal&&searchEl.value.trim())reveal.open=true;renderSongs();});searchEl.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();searchEl.blur();const reveal=document.querySelector("#song-reveal");if(reveal)reveal.open=true;renderSongs();document.querySelector("#song-list")?.scrollIntoView({behavior:"smooth",block:"start"});}});artistEl.addEventListener("change",()=>{const reveal=document.querySelector("#song-reveal");if(reveal&&artistEl.value!=="All")reveal.open=true;renderSongs();});document.addEventListener("keydown",e=>{if(e.key==="/"&&!['INPUT','TEXTAREA','SELECT'].includes(document.activeElement.tagName)){e.preventDefault();searchEl.focus();}});window.addEventListener("pagehide",stopPreview);
+searchEl.addEventListener("input",()=>{const reveal=document.querySelector("#song-reveal");if(reveal&&searchEl.value.trim())reveal.open=true;renderSongs();});searchEl.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();searchEl.blur();const reveal=document.querySelector("#song-reveal");if(reveal)reveal.open=true;renderSongs();document.querySelector("#song-list")?.scrollIntoView({behavior:"smooth",block:"start"});}});artistEl.addEventListener("change",()=>{const reveal=document.querySelector("#song-reveal");if(reveal&&artistEl.value!=="All")reveal.open=true;renderSongs();});
+vibeEl?.addEventListener("change",()=>{selectedVibe=vibeEl.value||"All";const reveal=document.querySelector("#song-reveal");if(reveal&&selectedVibe!=="All")reveal.open=true;renderSongs();});document.addEventListener("keydown",e=>{if(e.key==="/"&&!['INPUT','TEXTAREA','SELECT'].includes(document.activeElement.tagName)){e.preventDefault();searchEl.focus();}});window.addEventListener("pagehide",stopPreview);
 // Public visitors can submit requests; the database only permits public INSERTs.
 const requestForm=$("#request-form");
-const priorityToggle=$("#priority-request"), priorityPaymentWrap=$("#priority-payment-wrap");
-let priorityAlreadyTipped=false;
-function isPrioritySelected(){return Boolean(priorityToggle?.checked);}
-function setPrioritySelected(selected,{alreadyTipped=false}={}){
- if(!priorityToggle)return;
- priorityToggle.checked=Boolean(selected);
- priorityToggle.closest(".priority-option")?.classList.toggle("is-selected",Boolean(selected));
- priorityPaymentWrap.hidden=!selected;
- priorityAlreadyTipped=Boolean(selected&&alreadyTipped);
- if(!selected){const method=document.querySelector("#priority-payment-method");if(method)method.value="";}
-}
-priorityToggle.addEventListener("change",()=>setPrioritySelected(priorityToggle.checked));
 const requesterNameInput=$("#requester-name");
 try{const savedName=localStorage.getItem("grifflistRememberedName.v2");if(savedName&&requesterNameInput)requesterNameInput.value=savedName;}catch(e){}
 requesterNameInput?.addEventListener("change",()=>{try{const value=requesterNameInput.value.trim();if(value)localStorage.setItem("grifflistRememberedName.v2",value);}catch(e){}});
@@ -206,11 +240,29 @@ const requestStatusButton=$("#check-last-request"), requestStatusResult=$("#requ
 requestStatusButton?.addEventListener("click",async()=>{const token=localStorage.getItem("grifflistLastRequestToken.v1");if(!token){requestStatusResult.textContent="No recent request is saved on this device yet.";return;}if(!window.supabaseClient){requestStatusResult.textContent="Request status is temporarily unavailable.";return;}requestStatusButton.disabled=true;requestStatusResult.textContent="Checking…";try{const {data,error}=await window.supabaseClient.rpc("get_my_request_status",{p_tracking_token:token});if(error)throw error;const row=Array.isArray(data)?data[0]:data;if(!row){requestStatusResult.textContent="We couldn't find that request. It may have been archived or the status link expired.";}else{requestStatusResult.textContent=`${row.song_title}${row.artist_name?" - "+row.artist_name:""}: ${row.status||"Received"}.`;}}catch(e){requestStatusResult.textContent="Status lookup needs the included Supabase migration. Please try again later.";}finally{requestStatusButton.disabled=false;}});
 requestForm.addEventListener("submit",async e=>{
  e.preventDefault();const name=$("#requester-name").value.trim(),song=$("#request-song").value.trim(),artist=$("#request-artist").value.trim(),message=$("#request-message").value.trim(),status=$("#form-status"),submit=requestForm.querySelector('button[type="submit"]');
- status.textContent="";if(!name){status.textContent="Please enter your name.";$("#requester-name").focus();return;}if(!song){status.textContent="Please enter a song name.";$("#request-song").focus();return;}
- const client=window.supabaseClient; if(!client){status.textContent="Online requests are being set up. Please try again later.";return;}
- const priority=isPrioritySelected();const paymentMethod=$("#priority-payment-method").value;if(priority&&!paymentMethod){status.textContent="Choose how you’ll send your $5 CAD tip.";$("#priority-payment-method").focus();return;}const priorityMarker=priority?(priorityAlreadyTipped?"[PRIORITY TIP REPORTED - VERIFY PAYMENT]":"[PRIORITY TIP PENDING - VERIFY PAYMENT]"):"";const savedNote=[priority?`${priorityMarker} Method: ${paymentMethod}`:"",message].filter(Boolean).join("\n\n");const fingerprint=[name,song,artist,savedNote].map(v=>v.trim().toLowerCase()).join("|");const storageKey="grifflistLastRequest";let previous=null;try{previous=JSON.parse(sessionStorage.getItem(storageKey)||"null");}catch(e){}if(previous&&previous.fingerprint===fingerprint&&Date.now()-previous.time<5*60*1000){status.textContent="That same request was just sent. Please wait five minutes before sending it again.";return;}
- if(submit.disabled)return;submit.disabled=true;submit.textContent="SENDING REQUEST…";
- try{const trackingToken=(crypto.randomUUID?crypto.randomUUID():([1e7]+-1e3+-4e3+-8e3+-1e11).replace(/[018]/g,c=>(c^crypto.getRandomValues(new Uint8Array(1))[0]&15>>c/4).toString(16)));const {error}=await client.from("song_requests").insert({requester_name:name,song_title:song,artist_name:artist||null,note:savedNote||null,tracking_token:trackingToken});if(error)throw error;try{localStorage.setItem("grifflistLastRequestToken.v1",trackingToken);sessionStorage.setItem(storageKey,JSON.stringify({fingerprint,time:Date.now()}));}catch(e){}if(requestStatusResult)requestStatusResult.textContent="Your latest request is saved on this device. Use Check My Last Request to see its status.";status.textContent=priority?(priorityAlreadyTipped?"Priority request submitted. Your payment will be checked manually.":"Request saved! Complete your $5 CAD tip using the highlighted payment option below."):"Request sent! Thanks for helping choose the music.";playSfx("you-rock-sfx");const shouldGoPay=priority&&!priorityAlreadyTipped;const chosenMethod=paymentMethod;requestForm.reset();if(rememberNameCheckbox?.checked||localStorage.getItem("grifflistRememberName.v1")==="yes"){if(rememberNameCheckbox)rememberNameCheckbox.checked=true;if(requesterNameInput)requesterNameInput.value=localStorage.getItem("grifflistRememberedName.v1")||name;}setPrioritySelected(false);$("#request-hint").hidden=true;if(shouldGoPay){window.setTimeout(()=>focusPaymentMethod(chosenMethod),180);}priorityAlreadyTipped=false;}catch(err){console.error("Request submission failed",err);const code=String(err?.code||"");if(code==="42501"||/row-level security|permission denied/i.test(String(err?.message||""))){status.textContent="The request database is blocking public submissions. The Supabase song-request INSERT policy needs to be enabled.";}else if(code==="PGRST204"||/column .* does not exist|schema cache/i.test(String(err?.message||""))){status.textContent="The song-request database is missing a required column. Apply the included Grifflist database migrations in Supabase.";}else{status.textContent="Request could not be saved. Check your connection and the Supabase song_requests table/policies, then try again.";}}finally{submit.disabled=false;submit.textContent="SEND SONG REQUEST ↗";}
+ status.textContent="";if(!name||!song){status.textContent="Please enter your name and song.";return;}
+ const client=window.supabaseClient;if(!client){status.textContent="Online requests are temporarily unavailable. Please try again later.";return;}
+ const fingerprint=[name,song,artist,message].map(v=>v.trim().toLowerCase()).join("|");let previous=null;try{previous=JSON.parse(sessionStorage.getItem("grifflistLastRequest")||"null");}catch(e){}
+ if(previous&&previous.fingerprint===fingerprint&&Date.now()-previous.time<5*60*1000){status.textContent="That same request was just sent. Please wait five minutes before sending it again.";return;}
+ if(submit.disabled)return;submit.disabled=true;submit.textContent="SENDING…";
+ try{const trackingToken=crypto.randomUUID?crypto.randomUUID():String(Date.now())+"-"+Math.random().toString(36).slice(2);const {error}=await client.from("song_requests").insert({requester_name:name,song_title:song,artist_name:artist||null,note:message||null,tracking_token:trackingToken});if(error)throw error;
+ try{localStorage.setItem("grifflistLastRequestToken.v1",trackingToken);sessionStorage.setItem("grifflistLastRequest",JSON.stringify({fingerprint,time:Date.now()}));}catch(e){}
+ if(requestStatusResult)requestStatusResult.textContent="Your latest request is saved on this device. Use Check My Last Request to see its status.";
+ status.textContent="Request sent! Thanks for helping choose the music.";playSfx("you-rock-sfx");requestForm.reset();if(requesterNameInput)requesterNameInput.value=name;$("#request-hint").hidden=true;
+ }catch(err){console.error("Request submission failed",err);status.textContent="Request could not be saved. Check your connection and the Supabase song_requests table/policies, then try again.";}
+ finally{submit.disabled=false;submit.textContent="SEND SONG REQUEST ↗";}
+});
+const offListForm=$("#off-list-request-form");
+offListForm?.addEventListener("submit",async e=>{
+ e.preventDefault();const status=$("#off-list-status"),button=offListForm.querySelector('button[type="submit"]'),client=window.supabaseClient;
+ const name=$("#off-list-name").value.trim(),song=$("#off-list-song").value.trim(),artist=$("#off-list-artist").value.trim(),note=$("#off-list-note").value.trim();
+ if(!name||!song){status.textContent="Please enter your name and the song.";return;}
+ if(!client){status.textContent="Off-list requests are temporarily unavailable. Please try again later.";return;}
+ button.disabled=true;button.textContent="SENDING…";status.textContent="";
+ try{const trackingToken=crypto.randomUUID?crypto.randomUUID():String(Date.now())+"-"+Math.random().toString(36).slice(2);const {error}=await client.from("song_requests").insert({requester_name:name,song_title:song,artist_name:artist||null,note:["[OFF-LIST REQUEST]",note].filter(Boolean).join("\n\n"),tracking_token:trackingToken});if(error)throw error;
+ status.textContent="Off-list request sent! I’ll check whether I know it.";offListForm.reset();playSfx("you-rock-sfx");
+ }catch(err){console.error("Off-list request failed",err);status.textContent="Could not send that request. Please try again later.";}
+ finally{button.disabled=false;button.textContent="SEND OFF-LIST REQUEST ↗";}
 });
 const bookingCopy=$("#booking-copy"), bookingStatus=$("#booking-status");
 bookingCopy.addEventListener("click", async()=>{playSfx("highway-riser-sfx");try{await navigator.clipboard.writeText("griffenarsenaultmusic@hotmail.com");bookingStatus.textContent="Booking email copied.";}catch(e){bookingStatus.textContent="Email: griffenarsenaultmusic@hotmail.com - select and copy it.";}});
@@ -354,6 +406,7 @@ if(songReveal&&closeSongList){
  const syncCloseButton=()=>{
   window.clearTimeout(closeHideTimer);
   const shouldShow=Boolean(songReveal.open&&catalogIsInView());
+  document.body.classList.toggle("catalog-tools-active",shouldShow);
   if(shouldShow){
    closeSongList.hidden=false;
    if(songRequestTip)songRequestTip.hidden=false;
@@ -370,55 +423,7 @@ if(songReveal&&closeSongList){
  closeSongList.addEventListener("click",()=>{songReveal.open=false;songReveal.querySelector("summary").scrollIntoView({behavior:"smooth",block:"center"});});
  syncCloseButton();
 }
-renderDecades();renderArtists();renderSongs();
-
-// Rockometer and encore poll use the existing Supabase project. Apply grifflist-combined-reviewed-migration.sql to enable the database features.
-const rockMeterGoalLabel=document.querySelector("#rock-meter-goal-label");
-const rockMeterRaised=document.querySelector("#rock-meter-raised");
-const rockMeterGoal=document.querySelector("#rock-meter-goal");
-const rockMeterFill=document.querySelector("#rock-meter-fill");
-const rockMeterProgress=document.querySelector("#rock-meter-progress");
-const rockMeterCaption=document.querySelector("#rock-meter-caption");
-const rockMeterNeedle=document.querySelector("#rock-meter-needle");
-const rockMeterDial=document.querySelector("#rock-meter-dial");
-const meterZoneLabel=document.querySelector("#meter-zone-label");
-const encoreOptions=document.querySelector("#encore-options");
-const encoreStatus=document.querySelector("#encore-poll-status");
-const encoreTitle=document.querySelector("#encore-poll-title");
-const moneyCAD=value=>new Intl.NumberFormat("en-CA",{style:"currency",currency:"CAD",maximumFractionDigits:0}).format(Number(value)||0);
-async function loadRockMeter(){
- const client=window.supabaseClient;
- if(!client){rockMeterCaption.textContent="Rockometer is waiting for its Supabase connection.";return;}
- try{
-  const {data,error}=await client.from("rock_meter_settings").select("goal_label,goal_amount,raised_amount").eq("id",1).maybeSingle();
-  if(error)throw error;
-  if(!data)throw new Error("No Rockometer settings found. Apply grifflist-combined-reviewed-migration.sql in Supabase.");
-  const goal=Math.max(1,Number(data.goal_amount)||200),raised=Math.max(0,Number(data.raised_amount)||0),pct=Math.min(100,Math.round(raised/goal*100));
-  // Six supplied meter illustrations: nearest 20% increment of the configured goal.
-  const meterStep=Math.min(5,Math.round(pct/20));
-  const meterPosition=meterStep*20;
-  const dialState=meterStep>=4?"green":meterStep>=2?"yellow":"red";
-  const meterClass=dialState==="green"?"meter-green":dialState==="yellow"?"meter-yellow":"meter-red";
-  if(rockMeterDial){const image=`rock-meter-${meterPosition}.webp`;if(!rockMeterDial.src.endsWith("/"+image))rockMeterDial.src=image;rockMeterDial.alt=`Rockometer illustration at ${meterPosition}% of goal; current total is ${pct}%`;rockMeterDial.dataset.zone=dialState;rockMeterDial.dataset.step=String(meterStep);rockMeterDial.dataset.position=String(meterPosition);}
-  const navMeterIcon=document.querySelector("#nav-rock-meter-icon");if(navMeterIcon){const image=`rock-meter-${dialState}.webp`;if(!navMeterIcon.src.endsWith("/"+image))navMeterIcon.src=image;navMeterIcon.alt="";navMeterIcon.title=`Rockometer: ${pct}% of goal`;}
-  if(meterZoneLabel){const labels=["RED ZONE · LET’S GET STARTED","RED ZONE · BUILDING MOMENTUM","YELLOW ZONE · PICKING UP","YELLOW ZONE · HALF WAY THERE","GREEN ZONE · NEAR THE GOAL","GREEN ZONE · GOAL REACHED"];meterZoneLabel.textContent=labels[meterStep];meterZoneLabel.style.color=dialState==="green"?"#72ff9b":dialState==="yellow"?"#ffe36a":"#ff7777";}
-  rockMeterProgress.classList.remove("meter-red","meter-yellow","meter-green");rockMeterProgress.classList.add(meterClass);
-  rockMeterGoalLabel.textContent="";rockMeterGoalLabel.hidden=true;rockMeterRaised.textContent=moneyCAD(raised);rockMeterGoal.textContent=moneyCAD(goal);rockMeterFill.style.width=pct+"%";rockMeterProgress.setAttribute("aria-valuenow",String(pct));rockMeterProgress.setAttribute("aria-valuetext",`${pct}% of the ${moneyCAD(goal)} goal reached`);
-  rockMeterCaption.textContent="";rockMeterCaption.hidden=true;
- }catch(e){rockMeterCaption.textContent="";rockMeterCaption.hidden=true;console.error("Rockometer load failed:",e.message);}
-}
-async function loadEncorePoll(){
- const client=window.supabaseClient;if(!client)return;
- try{const {data,error}=await client.rpc("get_active_encore_poll");if(error)throw error;const poll=Array.isArray(data)?data[0]:data;if(!poll||!poll.active){encoreStatus.textContent="No active encore vote right now. Check back during a show!";encoreOptions.replaceChildren();return;}
- encoreTitle.textContent=poll.title||"VOTE FOR THE ENCORE";encoreStatus.textContent="";encoreOptions.replaceChildren();
- const choices=Array.isArray(poll.choices)?poll.choices:[];const total=choices.reduce((sum,c)=>sum+(Number(c.votes)||0),0);let voterKey="";try{voterKey=localStorage.getItem("grifflistEncoreVoter")||"";if(!voterKey){voterKey="v-"+crypto.randomUUID();localStorage.setItem("grifflistEncoreVoter",voterKey);}}catch(e){voterKey="v-"+Math.random().toString(36).slice(2);}
- let alreadyVoted=false;try{alreadyVoted=localStorage.getItem("grifflistEncoreVoted:"+poll.poll_id)==="yes";}catch(e){}
- choices.forEach(choice=>{const button=document.createElement("button");button.type="button";button.className="encore-option";button.disabled=alreadyVoted;const label=document.createElement("strong");label.textContent=choice.song_title+(choice.artist_name?" - "+choice.artist_name:"");const count=document.createElement("span");count.textContent=`${Number(choice.votes)||0} vote${Number(choice.votes)===1?"":"s"}`;button.append(label,count);button.addEventListener("click",async()=>{button.disabled=true;encoreStatus.textContent="Submitting your vote…";try{const result=await client.rpc("cast_encore_vote",{p_poll_id:poll.poll_id,p_choice_id:choice.choice_id,p_voter_key:voterKey});if(result.error)throw result.error;if(result.data===false)throw new Error("This browser has already voted in this poll, or the poll is no longer active.");try{localStorage.setItem("grifflistEncoreVoted:"+poll.poll_id,"yes");}catch(e){}encoreStatus.textContent="Vote counted! Thanks for helping choose the encore.";playSfx("you-rock-sfx");await loadEncorePoll();}catch(e){button.disabled=false;encoreStatus.textContent=e.message||"Could not submit your vote. Please try again.";}});encoreOptions.append(button);});
- if(alreadyVoted)encoreStatus.textContent=`Your vote is in. ${total} vote${total===1?"":"s"} so far.`;
- }catch(e){encoreStatus.textContent="Encore voting will be available after the database setup is complete.";console.info("Encore poll needs the combined Supabase migration.",e.message);}
-}
-loadRockMeter();loadEncorePoll();window.setInterval(()=>{if(!document.hidden){loadRockMeter();loadEncorePoll();}},8000);document.addEventListener("visibilitychange",()=>{if(!document.hidden){loadRockMeter();loadEncorePoll();}});
-
+renderArtists();renderSongs();
 
 /* Smart toolbar behavior: hide on downward scroll, reveal on upward scroll, always visible at page top. */
 (()=>{
