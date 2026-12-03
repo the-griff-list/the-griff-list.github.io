@@ -3642,3 +3642,17 @@ body.request-song-focus #request{scroll-margin-top:18px!important}
  border:2px solid rgba(255,174,91,.78)!important;
  box-shadow:inset 0 0 0 1px rgba(255,255,255,.12),0 0 0 1px rgba(255,174,91,.12)!important;
 }
+
+
+/* V72 — section-wide toolbar destination highlight, layered above all section artwork. */
+.section.section-highlight,.section.secret-highlight,section.section-highlight,section.secret-highlight{
+ position:relative!important;isolation:isolate!important;
+}
+.section.section-highlight::after,.section.secret-highlight::after,section.section-highlight::after,section.secret-highlight::after{
+ content:""!important;position:absolute!important;inset:0!important;z-index:99999!important;
+ display:block!important;pointer-events:none!important;border:2px solid rgba(255,174,91,.78)!important;
+ border-radius:inherit!important;background:rgba(255,142,61,.12)!important;
+ box-shadow:inset 0 0 0 1px rgba(255,255,255,.13),0 0 0 1px rgba(255,174,91,.12)!important;
+ opacity:1!important;animation:sectionDestinationFlash 1.45s ease-out forwards!important;
+}
+@keyframes sectionDestinationFlash{0%{opacity:1}72%{opacity:.82}100%{opacity:0}}
