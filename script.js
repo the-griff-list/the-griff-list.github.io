@@ -271,7 +271,7 @@ const splash=$("#splash");
 const titleAudio=$("#title-screen-audio"), menuAudio=$("#menu-screen-audio");
 const audioVolumes={
   "title-screen-audio":0.78,
-  "menu-screen-audio":0.48,
+  "menu-screen-audio":0.56,
   "cash-sfx":0.78,
   "highway-riser-sfx":0.78,
   "notes-ripple-sfx":0.78,
