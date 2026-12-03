@@ -6,6 +6,13 @@
 /* The Grifflist - bonus experiences. Lightweight, dependency-free enhancements. */
 (() => {
   'use strict';
+  // One-time global reset: clear each visitor's old Guitar Pick Panic personal best.
+  try {
+    if (localStorage.getItem('grifflistArcadeReset.v1') !== 'done') {
+      localStorage.removeItem('grifflistArcadeBest');
+      localStorage.setItem('grifflistArcadeReset.v1', 'done');
+    }
+  } catch (_) {}
   const $ = (s, root=document) => root.querySelector(s);
   const $$ = (s, root=document) => [...root.querySelectorAll(s)];
   const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -187,7 +194,7 @@
     $('#lost-cassette',overlay).addEventListener('click',()=>{content.innerHTML='<div class="cassette-flip"><div class="cassette-art large"><i></i><b></b></div><h3>SIDE B: THE LOST TRACK</h3><p class="secret-note">Original music is on the way. Stay tuned for new sounds from The Grifflist.</p></div>';content.scrollIntoView({behavior:reducedMotion()?'auto':'smooth',block:'start'});});
     $('#secret-message-open',overlay).addEventListener('click',()=>{content.innerHTML='<h3>YOU FOUND IT. 🤘</h3><p>Thanks for taking the time to explore The Grifflist. The best things in rock and roll are often hidden just offstage.</p><p class="secret-note">- Griff</p>';content.scrollIntoView({behavior:reducedMotion()?'auto':'smooth',block:'start'});});
     $('#high-score-open',overlay).addEventListener('click',()=>{
-      content.innerHTML='<div class="mini-arcade"><h3>GUITAR PICK PANIC</h3><p class="arcade-instructions">TAP THE PICKS — 15 SECONDS!</p><div class="arcade-score">Score: <strong id="arcade-score">0</strong> · Time: <strong id="arcade-time">15</strong></div><div id="arcade-board" class="arcade-board"><div id="arcade-countdown" class="arcade-countdown" aria-live="assertive" hidden></div><button type="button" class="arcade-pick" aria-label="Catch guitar pick"><img class="arcade-pick-art" src="arcade-pick-treynor.png" alt="" aria-hidden="true" draggable="false"></button></div><button type="button" class="button button-hot" id="arcade-start">START GAME</button><p id="arcade-status" role="status" aria-live="polite"></p><section class="arcade-leaderboard" aria-labelledby="arcade-leaderboard-title"><h4 id="arcade-leaderboard-title">HIGH SCORES</h4><ol id="arcade-leaderboard-list"><li>Loading scores…</li></ol></section></div>';
+      content.innerHTML='<div class="mini-arcade"><h3>GUITAR PICK PANIC</h3><p class="arcade-instructions">TAP THE PICKS ⚡ 15 SECONDS!</p><div class="arcade-score">Score: <strong id="arcade-score">0</strong> · Time: <strong id="arcade-time">15</strong></div><div id="arcade-board" class="arcade-board"><div id="arcade-countdown" class="arcade-countdown" aria-live="assertive" hidden></div><button type="button" class="arcade-pick" aria-label="Catch guitar pick"><img class="arcade-pick-art" src="arcade-pick-treynor.png" alt="" aria-hidden="true" draggable="false"></button></div><button type="button" class="button button-hot" id="arcade-start">START GAME</button><p id="arcade-status" role="status" aria-live="polite"></p><section class="arcade-leaderboard" aria-labelledby="arcade-leaderboard-title"><h4 id="arcade-leaderboard-title">HIGH SCORES</h4><ol id="arcade-leaderboard-list"><li>Loading scores…</li></ol></section></div>';
       const board=$('#arcade-board'),start=$('#arcade-start'),scoreEl=$('#arcade-score'),timeEl=$('#arcade-time'),status=$('#arcade-status'),leaderboard=$('#arcade-leaderboard-list');let score=0,time=15,timer=null;
       const loadLeaderboard=async()=>{
         const client=window.supabaseClient;
