@@ -21,7 +21,7 @@
 (()=>{
   const first=document.getElementById('cars-drive-loop');
   if(!first)return;
-  const TARGET_VOLUME=0.48, FADE_MS=2000;
+  const TARGET_VOLUME=0.56, FADE_MS=2000;
   // Use two synchronized players to crossfade the end into the beginning instead of
   // relying on the browser's hard loop boundary (which can produce an audible click/skip).
   const players=[first,new Audio(first.currentSrc||first.src)];
