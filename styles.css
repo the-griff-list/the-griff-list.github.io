@@ -3371,3 +3371,71 @@ body.theme-neon #off-list-heading span{color:#ff48cf!important;-webkit-text-fill
 @media(prefers-reduced-motion:reduce){
  #section-focus-overlay{transition:none!important}
 }
+
+
+/* V59 — flat section highlight, guaranteed orange off-list heading, and exact payment-button match. */
+#off-list-heading,
+#off-list-heading *,
+body.theme-day #off-list-heading,
+body.theme-day #off-list-heading *,
+body.theme-eighties #off-list-heading,
+body.theme-eighties #off-list-heading *,
+body.theme-neon #off-list-heading,
+body.theme-neon #off-list-heading *{
+  color:#ff642e!important;
+  -webkit-text-fill-color:#ff642e!important;
+  text-shadow:none!important;
+  filter:none!important;
+}
+#section-focus-overlay{
+  border:2px solid #ffad63!important;
+  border-radius:8px!important;
+  box-shadow:none!important;
+  outline:none!important;
+  transition:left .09s ease-out,top .09s ease-out,width .09s ease-out,height .09s ease-out!important;
+}
+.section.section-highlight{
+  outline:2px solid #ffad63!important;
+  outline-offset:3px!important;
+  box-shadow:none!important;
+  animation:none!important;
+}
+.section.section-highlight *{
+  animation:none!important;
+  filter:none!important;
+  text-shadow:none!important;
+}
+.payment-etransfer{
+  grid-template-columns:40px minmax(0,1fr) auto!important;
+  align-items:center!important;
+  gap:12px!important;
+  padding:12px 15px!important;
+}
+.payment-etransfer .payment-copy-status:empty{display:none!important}
+.payment-etransfer .payment-copy-button{
+  background:#21180f!important;
+  border:1px solid #765a39!important;
+  color:#ffe0a6!important;
+  box-shadow:none!important;
+  text-shadow:none!important;
+  font-family:inherit!important;
+  font-size:.75rem!important;
+  font-weight:800!important;
+  letter-spacing:normal!important;
+  text-transform:none!important;
+  min-height:34px!important;
+  padding:7px 11px!important;
+}
+.payment-etransfer .payment-copy-button:hover,
+.payment-etransfer .payment-copy-button:focus-visible{
+  background:#21180f!important;
+  border-color:#765a39!important;
+  filter:none!important;
+}
+@media(max-width:480px){
+  .payment-etransfer{grid-template-columns:34px minmax(0,1fr) auto!important;gap:9px!important;padding:10px!important}
+  .payment-etransfer .payment-copy-button{font-size:.7rem!important;padding:6px 8px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  #section-focus-overlay{transition:none!important}
+}
