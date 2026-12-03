@@ -170,11 +170,11 @@ const config = {
   previewSeconds: 15
 };
 const $ = selector => document.querySelector(selector);
-const listEl = $("#song-list"), searchEl = $("#search"), decadeEl = $("#decade-filters");
+const listEl = $("#song-list"), searchEl = $("#search"), vibeEl = $("#vibe-filter");
 const artistEl = $("#artist-filter"), countEl = $("#track-count"), emptyEl = $("#empty-state");
+const vibeLabels = {red:"Big Hits & Crowd Favourites",blue:"Easy Listening",purple:"Ballads & Love Songs",orange:"Hard Rock & Guitar Anthems",green:"Country, Southern & Roots Rock",yellow:"Party, Dance & Upbeat"};
 
-let selectedDecade = "All", activeAudio = null, activeButton = null, stopTimer = null;
-const decades = ["All", "60s", "70s", "80s", "90s", "2000s", "2010s"];
+let selectedVibe = "All", activeAudio = null, activeButton = null, stopTimer = null;
 const countryArtists = ["John Denver", "Steve Earle", "Garth Brooks", "Johnny Cash", "Old Crow Medicine Show", "Chris Stapleton", "The Eagles", "Eagles", "The Band", "Neil Young", "Lynyrd Skynyrd", "Creedence Clearwater Revival", "Bob Seger", "Tom Petty", "Tom Petty and the Heartbreakers", "The Marshall Tucker Band", "The Allman Brothers Band", "The Rolling Stones", "The Tragically Hip", "Trooper", "The Guess Who", "The Doobie Brothers", "The Northern Pikes", "Georgia Satellites", "Steve Miller Band", "The Glorious Sons", "Michael Pagliaro", "April Wine", "Sweeney Todd", "The Romantics", "The Outfield"];
 function genreFor(song) {
   if (song.genre && song.genre.trim()) return song.genre;
@@ -188,14 +188,6 @@ function artistCompare(a,b) {
   if(as!==bs) return as ? 1 : -1;
   return aa.localeCompare(bb, undefined, {sensitivity:"base"}) || a.title.localeCompare(b.title,undefined,{sensitivity:"base"});
 }
-function renderDecades() {
-  decadeEl.replaceChildren();
-  decades.forEach(d => {
-    const b=document.createElement("button"); b.type="button"; b.className="chip"+(selectedDecade===d?" active":"");
-    b.textContent=d==="All"?"ALL DECADES":d.toUpperCase(); b.setAttribute("aria-pressed",String(selectedDecade===d));
-    b.addEventListener("click",()=>{playSfx("select-sfx");selectedDecade=d;renderDecades();renderSongs();}); decadeEl.appendChild(b);
-  });
-}
 function renderArtists() {
   const current=artistEl.value||"All";
   const artists=[...new Set(songs.map(s=>s.artist).filter(Boolean))].sort((a,b)=>{
@@ -208,18 +200,16 @@ function renderArtists() {
 
 function normalizeSearchText(value){return String(value||"").toLocaleLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"");}
 function filteredSongs(){const q=normalizeSearchText(searchEl.value);return songs.map((s,i)=>({...s,index:i,displayGenre:genreFor(s)}))
- .filter(s=>selectedDecade==="All"||s.decade===selectedDecade)
+ .filter(s=>selectedVibe==="All"||s.vibe===selectedVibe)
  .filter(s=>artistEl.value==="All"||s.artist===artistEl.value)
  .filter(s=>!q||normalizeSearchText(`${s.title} ${s.artist} ${s.displayGenre} ${s.decade} ${s.year||""}`).includes(q))
  .sort(artistCompare);}
-function renderSongs(){const visible=filteredSongs();countEl.textContent=`${songs.length} SONGS`;listEl.replaceChildren();emptyEl.hidden=visible.length>0;
- visible.forEach(song=>{const row=document.createElement("button");row.type="button";row.className="song-row";
-  const artist=document.createElement("span");artist.className="song-artist";artist.textContent=song.artist||"Artist not listed";
-  const songCell=document.createElement("span");songCell.className="song-cell";
+function renderSongs(){const visible=filteredSongs();countEl.textContent=`${visible.length} / ${songs.length} SONGS`;listEl.replaceChildren();emptyEl.hidden=visible.length>0;
+ visible.forEach(song=>{const row=document.createElement("button");row.type="button";row.className="song-row vibe-"+song.vibe;
   const title=document.createElement("span");title.className="song-title";title.textContent=song.title;
-  songCell.append(title);
-  const year=document.createElement("span");year.className="song-year";year.textContent=song.year||"-";
-  row.append(artist,songCell,year);row.setAttribute("aria-label",`Select ${song.title} by ${song.artist} for a request`);row.addEventListener("click",()=>{playSfx("notes-ripple-sfx");selectSongForRequest(song);const remembered=localStorage.getItem("grifflistRememberName.v1")==="yes";const nameInput=$("#requester-name");if(remembered&&nameInput?.value.trim()&&!$("#request-message")?.value.trim()&&!$("#priority-request")?.checked){window.setTimeout(()=>requestForm.requestSubmit(),120);}else if(nameInput){/* Keep the mobile keyboard closed; the form scrolls into view. */}});listEl.appendChild(row);
+  const meta=document.createElement("span");meta.className="song-meta";meta.textContent=`${song.artist} · ${song.year}`;
+  const vibe=document.createElement("span");vibe.className="song-vibe";vibe.textContent=vibeLabels[song.vibe]||"Big Hits & Crowd Favourites";vibe.setAttribute("aria-label","Vibe: "+vibe.textContent);
+  row.append(title,meta,vibe);row.setAttribute("aria-label",`Select ${song.title} by ${song.artist} for a request`);row.addEventListener("click",()=>{playSfx("notes-ripple-sfx");selectSongForRequest(song);const remembered=localStorage.getItem("grifflistRememberName.v1")==="yes";const nameInput=$("#requester-name");if(remembered&&nameInput?.value.trim()&&!$("#request-message")?.value.trim()){window.setTimeout(()=>requestForm.requestSubmit(),120);}});listEl.appendChild(row);
  });}
 function stopPreview(){if(stopTimer){clearTimeout(stopTimer);stopTimer=null;}if(activeAudio){activeAudio.pause();activeAudio.currentTime=0;activeAudio=null;}if(activeButton){activeButton.classList.remove("playing");activeButton.textContent="▶";activeButton=null;}}
 function togglePreview(song,button){if(activeButton===button){stopPreview();return;}stopPreview();const audio=new Audio(song.audio);activeAudio=audio;activeButton=button;button.classList.add("playing");button.textContent="Ⅱ";audio.addEventListener("ended",stopPreview,{once:true});audio.addEventListener("error",()=>{stopPreview();alert("This preview couldn't be loaded. Check its path in script.js.");},{once:true});audio.play().then(()=>{stopTimer=setTimeout(stopPreview,Math.max(1,Number(config.previewSeconds)||15)*1000);}).catch(()=>{stopPreview();alert("Your browser couldn't play this preview.");});}
@@ -237,7 +227,8 @@ function selectSongForRequest(song){
  brieflyHighlightSection(section);
  // Deliberately do not focus the name field: mobile keyboards must remain closed.
 }
-searchEl.addEventListener("input",()=>{const reveal=document.querySelector("#song-reveal");if(reveal&&searchEl.value.trim())reveal.open=true;renderSongs();});searchEl.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();searchEl.blur();const reveal=document.querySelector("#song-reveal");if(reveal)reveal.open=true;renderSongs();document.querySelector("#song-list")?.scrollIntoView({behavior:"smooth",block:"start"});}});artistEl.addEventListener("change",()=>{const reveal=document.querySelector("#song-reveal");if(reveal&&artistEl.value!=="All")reveal.open=true;renderSongs();});document.addEventListener("keydown",e=>{if(e.key==="/"&&!['INPUT','TEXTAREA','SELECT'].includes(document.activeElement.tagName)){e.preventDefault();searchEl.focus();}});window.addEventListener("pagehide",stopPreview);
+searchEl.addEventListener("input",()=>{const reveal=document.querySelector("#song-reveal");if(reveal&&searchEl.value.trim())reveal.open=true;renderSongs();});searchEl.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();searchEl.blur();const reveal=document.querySelector("#song-reveal");if(reveal)reveal.open=true;renderSongs();document.querySelector("#song-list")?.scrollIntoView({behavior:"smooth",block:"start"});}});artistEl.addEventListener("change",()=>{const reveal=document.querySelector("#song-reveal");if(reveal&&artistEl.value!=="All")reveal.open=true;renderSongs();});
+vibeEl?.addEventListener("change",()=>{selectedVibe=vibeEl.value||"All";const reveal=document.querySelector("#song-reveal");if(reveal&&selectedVibe!=="All")reveal.open=true;renderSongs();});document.addEventListener("keydown",e=>{if(e.key==="/"&&!['INPUT','TEXTAREA','SELECT'].includes(document.activeElement.tagName)){e.preventDefault();searchEl.focus();}});window.addEventListener("pagehide",stopPreview);
 // Public visitors can submit requests; the database only permits public INSERTs.
 const requestForm=$("#request-form");
 const priorityToggle=$("#priority-request"), priorityPaymentWrap=$("#priority-payment-wrap");
@@ -424,7 +415,7 @@ if(songReveal&&closeSongList){
  closeSongList.addEventListener("click",()=>{songReveal.open=false;songReveal.querySelector("summary").scrollIntoView({behavior:"smooth",block:"center"});});
  syncCloseButton();
 }
-renderDecades();renderArtists();renderSongs();
+renderArtists();renderSongs();
 
 // Rockometer and encore poll use the existing Supabase project. Apply grifflist-combined-reviewed-migration.sql to enable the database features.
 const rockMeterGoalLabel=document.querySelector("#rock-meter-goal-label");
