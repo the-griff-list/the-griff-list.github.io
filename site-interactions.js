@@ -43,13 +43,23 @@
   }
   let savedTheme='night'; try{savedTheme=localStorage.getItem('grifflistTheme.v1')||'night';}catch(_){} applyTheme(savedTheme);
   // Stable anchor navigation: dismiss the title layer first, then scroll once layout is ready.
-  const highlightTarget=(el)=>{if(!el)return;el.classList.remove('section-highlight','secret-highlight');el.classList.add(el.id==='secret-menu-button'?'secret-highlight':'section-highlight');window.setTimeout(()=>el.classList.remove('section-highlight','secret-highlight'),2600);};
-  const scrollToAnchor=(id,updateHash=true)=>{const target=document.getElementById(id);if(!target)return;const splash=$('#splash');if(splash){splash.classList.add('dismissed');document.body.classList.remove('splash-open');}if(updateHash&&history.replaceState)history.replaceState(null,'','#'+encodeURIComponent(id));requestAnimationFrame(()=>requestAnimationFrame(()=>{const header=$('.site-header');const headerH=header?.getBoundingClientRect().height||0;const usableH=Math.max(220,window.innerHeight-headerH);const targetH=target.getBoundingClientRect().height;const top=target.getBoundingClientRect().top+window.scrollY-(headerH+(usableH-targetH)/2);window.scrollTo({top:Math.max(0,top),behavior:reducedMotion()?'auto':'smooth'});highlightTarget(target);}));};
+  const highlightTarget=(el)=>{if(!el)return;el.classList.remove('section-highlight','secret-highlight');void el.offsetWidth;el.classList.add(el.id==='secret-menu-button'?'secret-highlight':'section-highlight');window.setTimeout(()=>el.classList.remove('section-highlight','secret-highlight'),3200);};
+  let scrollFrame=0;
+  const smoothScrollTo=(top,duration=1120)=>{
+    const destination=Math.max(0,top);
+    if(reducedMotion()){window.scrollTo(0,destination);return;}
+    cancelAnimationFrame(scrollFrame);
+    const start=window.scrollY,change=destination-start,begin=performance.now();
+    const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+    const step=now=>{const progress=Math.min(1,(now-begin)/duration);window.scrollTo(0,start+change*ease(progress));if(progress<1)scrollFrame=requestAnimationFrame(step);};
+    scrollFrame=requestAnimationFrame(step);
+  };
+  const scrollToAnchor=(id,updateHash=true)=>{const target=document.getElementById(id);if(!target)return;const splash=$('#splash');if(splash){splash.classList.add('dismissed');document.body.classList.remove('splash-open');}if(updateHash&&history.replaceState)history.replaceState(null,'','#'+encodeURIComponent(id));requestAnimationFrame(()=>requestAnimationFrame(()=>{const header=$('.site-header');const headerH=header?.getBoundingClientRect().height||0;const usableH=Math.max(220,window.innerHeight-headerH);const targetH=target.getBoundingClientRect().height;const top=target.getBoundingClientRect().top+window.scrollY-(headerH+(usableH-targetH)/2);smoothScrollTo(top,1120);highlightTarget(target);}));};
   const highlightSecret=()=>scrollToAnchor('secret-menu-button',false);
   if(location.hash && location.hash!=='#top'){const id=decodeURIComponent(location.hash.slice(1));window.setTimeout(()=>scrollToAnchor(id,false),180);}
   document.addEventListener('click',e=>{const a=e.target.closest('.top-nav a[href*="#"]');if(!a)return;const u=new URL(a.href,location.href);if(u.pathname!==location.pathname)return;const id=decodeURIComponent(u.hash.slice(1));if(!id)return;e.preventDefault();scrollToAnchor(id,true);});
   // Rock-O-Meter is a shortcut to the donation options.
-  const meter=$('.rock-meter-card');if(meter){meter.setAttribute('role','link');meter.setAttribute('tabindex','0');meter.setAttribute('aria-label','Go to donation options');const goDonate=()=>{const target=$('#tip-options');if(!target)return;target.scrollIntoView({behavior:reducedMotion()?'auto':'smooth',block:'start'});highlightTarget(target);if(history.replaceState)history.replaceState(null,'','#tip-options');};meter.addEventListener('click',goDonate);meter.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();goDonate();}});}
+  const meter=$('.rock-meter-card');if(meter){meter.setAttribute('role','link');meter.setAttribute('tabindex','0');meter.setAttribute('aria-label','Go to donation options');const goDonate=()=>{const target=$('#tip-options');if(!target)return;smoothScrollTo(target.getBoundingClientRect().top+window.scrollY-24,1120);highlightTarget(target);if(history.replaceState)history.replaceState(null,'','#tip-options');};meter.addEventListener('click',goDonate);meter.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();goDonate();}});}
 
 
 
@@ -58,7 +68,7 @@
   // Keep the first word light and the remaining words orange for a recognizable hierarchy.
   if (!$('#inbox-panel')) {
     const headingNodes = $$('h1, h2, h3').filter(h =>
-      !h.closest('footer, nav, .top-nav, .gig-theme-controls, .admin-panel, #inbox-panel')
+      h.id !== 'off-list-heading' && !h.closest('footer, nav, .top-nav, .gig-theme-controls, .admin-panel, #inbox-panel')
     );
     headingNodes.forEach(h => {
       if (h.dataset.twoToneApplied === 'true') return;
@@ -89,17 +99,26 @@
       const title=$('#request-song'),artist=$('#request-artist'),hint=$('#request-hint');
       if(title)title.value=song.title; if(artist)artist.value=song.artist;
       if(hint){hint.hidden=false;hint.textContent=`Random song selected: ${song.title} - ${song.artist}. Add your name to request it.`;hint.classList.add('hint-pulse');}
-      $('#request')?.scrollIntoView({behavior:reducedMotion()?'auto':'smooth',block:'start'});
+      {const request=$('#request');if(request)smoothScrollTo(request.getBoundingClientRect().top+window.scrollY-18,1120);}
       play('notes-ripple-sfx');
     };
     randomButton?.addEventListener('click',selectRandomSong);
   }
 
+  // Song selection: glide to the request form after the selected song is populated.
+  document.addEventListener('click',e=>{
+    const row=e.target.closest('.song-row');
+    if(!row)return;
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{
+      const request=$('#request');
+      if(request){smoothScrollTo(request.getBoundingClientRect().top+window.scrollY-18,1120);highlightTarget(request);}
+    }));
+  });
   // Seasonal holiday styling is intentionally paused until the final design review.
 
   // Secret Stage: deliberately discreet amp button at the footer, no code required.
   if (footer) {
-    const secret=footer.querySelector('.secret-stage-trigger') || document.createElement('button');secret.type='button';secret.className='secret-stage-trigger';secret.setAttribute('aria-label','Open Game Menu');secret.title='Open the PS2-inspired Game Menu';secret.innerHTML='♬ <span>Game Menu</span>';if(!secret.isConnected)footer.insertBefore(secret,footer.querySelector('.footer-bottom-row'));
+    const secret=footer.querySelector('.secret-stage-trigger') || document.createElement('button');secret.type='button';secret.className='secret-stage-trigger';secret.setAttribute('aria-label','Open Game Menu');secret.title='Open the PS2-inspired Game Menu';secret.innerHTML='🎮 <span>Game Menu</span>';if(!secret.isConnected)footer.insertBefore(secret,footer.querySelector('.footer-bottom-row'));
     const overlay=document.createElement('div');overlay.className='secret-stage-overlay';overlay.id='secret-stage-overlay';overlay.hidden=true;
     overlay.innerHTML=`<div class="secret-stage-panel" role="dialog" aria-modal="true" aria-labelledby="secret-stage-title"><div class="secret-stage-heading-row"><h2 id="secret-stage-title">GAME MENU</h2><button type="button" class="secret-close" aria-label="Return to home screen" title="Home">⌂</button></div><div class="secret-stage-grid"><button type="button" class="secret-tile" id="high-score-open"><span class="arcade-icon" aria-hidden="true">★<br>HI-SCORE</span><strong>BACKSTAGE ARCADE</strong></button><button type="button" class="secret-tile" id="lost-cassette"><span class="cassette-art" aria-hidden="true"><i></i><b></b></span><strong>THE LOST CASSETTE</strong></button><button type="button" class="secret-tile" id="secret-message-open"><span class="secret-sparkle" aria-hidden="true">✦</span><strong>THE HIDDEN NOTE</strong></button></div><div id="secret-content" class="secret-content" aria-live="polite"></div></div>`;
     document.body.append(overlay);
