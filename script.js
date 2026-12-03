@@ -207,9 +207,10 @@ function filteredSongs(){const q=normalizeSearchText(searchEl.value);return song
 function renderSongs(){const visible=filteredSongs();countEl.textContent=`${visible.length} / ${songs.length} SONGS`;listEl.replaceChildren();emptyEl.hidden=visible.length>0;
  visible.forEach(song=>{const row=document.createElement("button");row.type="button";row.className="song-row vibe-"+song.vibe;
   const title=document.createElement("span");title.className="song-title";title.textContent=song.title;
-  const meta=document.createElement("span");meta.className="song-meta";meta.textContent=`${song.artist} · ${song.year}`;
-  const vibe=document.createElement("span");vibe.className="song-vibe";vibe.textContent=vibeLabels[song.vibe]||"Big Hits & Crowd Favourites";vibe.setAttribute("aria-label","Vibe: "+vibe.textContent);
-  row.append(title,meta,vibe);row.setAttribute("aria-label",`Select ${song.title} by ${song.artist} for a request`);row.addEventListener("click",()=>{playSfx("notes-ripple-sfx");selectSongForRequest(song);const remembered=localStorage.getItem("grifflistRememberName.v1")==="yes";const nameInput=$("#requester-name");if(remembered&&nameInput?.value.trim()&&!$("#request-message")?.value.trim()){window.setTimeout(()=>requestForm.requestSubmit(),120);}});listEl.appendChild(row);
+  const artist=document.createElement("span");artist.className="song-artist";artist.textContent=song.artist;
+  const year=document.createElement("span");year.className="song-year";year.textContent=String(song.year);
+  const vibe=document.createElement("span");vibe.className="song-vibe vibe-dot-"+song.vibe;vibe.textContent=vibeLabels[song.vibe]||"Big Hits & Crowd Favourites";vibe.setAttribute("aria-label","Vibe: "+vibe.textContent);
+  row.append(title,artist,year,vibe);row.setAttribute("aria-label",`Select ${song.title} by ${song.artist} for a request`);row.addEventListener("click",()=>{playSfx("notes-ripple-sfx");selectSongForRequest(song);const remembered=localStorage.getItem("grifflistRememberName.v1")==="yes";const nameInput=$("#requester-name");if(remembered&&nameInput?.value.trim()&&!$("#request-message")?.value.trim()){window.setTimeout(()=>requestForm.requestSubmit(),120);}});listEl.appendChild(row);
  });}
 function stopPreview(){if(stopTimer){clearTimeout(stopTimer);stopTimer=null;}if(activeAudio){activeAudio.pause();activeAudio.currentTime=0;activeAudio=null;}if(activeButton){activeButton.classList.remove("playing");activeButton.textContent="▶";activeButton=null;}}
 function togglePreview(song,button){if(activeButton===button){stopPreview();return;}stopPreview();const audio=new Audio(song.audio);activeAudio=audio;activeButton=button;button.classList.add("playing");button.textContent="Ⅱ";audio.addEventListener("ended",stopPreview,{once:true});audio.addEventListener("error",()=>{stopPreview();alert("This preview couldn't be loaded. Check its path in script.js.");},{once:true});audio.play().then(()=>{stopTimer=setTimeout(stopPreview,Math.max(1,Number(config.previewSeconds)||15)*1000);}).catch(()=>{stopPreview();alert("Your browser couldn't play this preview.");});}
@@ -231,18 +232,6 @@ searchEl.addEventListener("input",()=>{const reveal=document.querySelector("#son
 vibeEl?.addEventListener("change",()=>{selectedVibe=vibeEl.value||"All";const reveal=document.querySelector("#song-reveal");if(reveal&&selectedVibe!=="All")reveal.open=true;renderSongs();});document.addEventListener("keydown",e=>{if(e.key==="/"&&!['INPUT','TEXTAREA','SELECT'].includes(document.activeElement.tagName)){e.preventDefault();searchEl.focus();}});window.addEventListener("pagehide",stopPreview);
 // Public visitors can submit requests; the database only permits public INSERTs.
 const requestForm=$("#request-form");
-const priorityToggle=$("#priority-request"), priorityPaymentWrap=$("#priority-payment-wrap");
-let priorityAlreadyTipped=false;
-function isPrioritySelected(){return Boolean(priorityToggle?.checked);}
-function setPrioritySelected(selected,{alreadyTipped=false}={}){
- if(!priorityToggle)return;
- priorityToggle.checked=Boolean(selected);
- priorityToggle.closest(".priority-option")?.classList.toggle("is-selected",Boolean(selected));
- priorityPaymentWrap.hidden=!selected;
- priorityAlreadyTipped=Boolean(selected&&alreadyTipped);
- if(!selected){const method=document.querySelector("#priority-payment-method");if(method)method.value="";}
-}
-priorityToggle.addEventListener("change",()=>setPrioritySelected(priorityToggle.checked));
 const requesterNameInput=$("#requester-name");
 try{const savedName=localStorage.getItem("grifflistRememberedName.v2");if(savedName&&requesterNameInput)requesterNameInput.value=savedName;}catch(e){}
 requesterNameInput?.addEventListener("change",()=>{try{const value=requesterNameInput.value.trim();if(value)localStorage.setItem("grifflistRememberedName.v2",value);}catch(e){}});
@@ -251,11 +240,29 @@ const requestStatusButton=$("#check-last-request"), requestStatusResult=$("#requ
 requestStatusButton?.addEventListener("click",async()=>{const token=localStorage.getItem("grifflistLastRequestToken.v1");if(!token){requestStatusResult.textContent="No recent request is saved on this device yet.";return;}if(!window.supabaseClient){requestStatusResult.textContent="Request status is temporarily unavailable.";return;}requestStatusButton.disabled=true;requestStatusResult.textContent="Checking…";try{const {data,error}=await window.supabaseClient.rpc("get_my_request_status",{p_tracking_token:token});if(error)throw error;const row=Array.isArray(data)?data[0]:data;if(!row){requestStatusResult.textContent="We couldn't find that request. It may have been archived or the status link expired.";}else{requestStatusResult.textContent=`${row.song_title}${row.artist_name?" - "+row.artist_name:""}: ${row.status||"Received"}.`;}}catch(e){requestStatusResult.textContent="Status lookup needs the included Supabase migration. Please try again later.";}finally{requestStatusButton.disabled=false;}});
 requestForm.addEventListener("submit",async e=>{
  e.preventDefault();const name=$("#requester-name").value.trim(),song=$("#request-song").value.trim(),artist=$("#request-artist").value.trim(),message=$("#request-message").value.trim(),status=$("#form-status"),submit=requestForm.querySelector('button[type="submit"]');
- status.textContent="";if(!name){status.textContent="Please enter your name.";$("#requester-name").focus();return;}if(!song){status.textContent="Please enter a song name.";$("#request-song").focus();return;}
- const client=window.supabaseClient; if(!client){status.textContent="Online requests are being set up. Please try again later.";return;}
- const priority=isPrioritySelected();const paymentMethod=$("#priority-payment-method").value;if(priority&&!paymentMethod){status.textContent="Choose how you’ll send your $5 CAD tip.";$("#priority-payment-method").focus();return;}const priorityMarker=priority?(priorityAlreadyTipped?"[PRIORITY TIP REPORTED - VERIFY PAYMENT]":"[PRIORITY TIP PENDING - VERIFY PAYMENT]"):"";const savedNote=[priority?`${priorityMarker} Method: ${paymentMethod}`:"",message].filter(Boolean).join("\n\n");const fingerprint=[name,song,artist,savedNote].map(v=>v.trim().toLowerCase()).join("|");const storageKey="grifflistLastRequest";let previous=null;try{previous=JSON.parse(sessionStorage.getItem(storageKey)||"null");}catch(e){}if(previous&&previous.fingerprint===fingerprint&&Date.now()-previous.time<5*60*1000){status.textContent="That same request was just sent. Please wait five minutes before sending it again.";return;}
- if(submit.disabled)return;submit.disabled=true;submit.textContent="SENDING REQUEST…";
- try{const trackingToken=(crypto.randomUUID?crypto.randomUUID():([1e7]+-1e3+-4e3+-8e3+-1e11).replace(/[018]/g,c=>(c^crypto.getRandomValues(new Uint8Array(1))[0]&15>>c/4).toString(16)));const {error}=await client.from("song_requests").insert({requester_name:name,song_title:song,artist_name:artist||null,note:savedNote||null,tracking_token:trackingToken});if(error)throw error;try{localStorage.setItem("grifflistLastRequestToken.v1",trackingToken);sessionStorage.setItem(storageKey,JSON.stringify({fingerprint,time:Date.now()}));}catch(e){}if(requestStatusResult)requestStatusResult.textContent="Your latest request is saved on this device. Use Check My Last Request to see its status.";status.textContent=priority?(priorityAlreadyTipped?"Priority request submitted. Your payment will be checked manually.":"Request saved! Complete your $5 CAD tip using the highlighted payment option below."):"Request sent! Thanks for helping choose the music.";playSfx("you-rock-sfx");const shouldGoPay=priority&&!priorityAlreadyTipped;const chosenMethod=paymentMethod;requestForm.reset();if(rememberNameCheckbox?.checked||localStorage.getItem("grifflistRememberName.v1")==="yes"){if(rememberNameCheckbox)rememberNameCheckbox.checked=true;if(requesterNameInput)requesterNameInput.value=localStorage.getItem("grifflistRememberedName.v1")||name;}setPrioritySelected(false);$("#request-hint").hidden=true;if(shouldGoPay){window.setTimeout(()=>focusPaymentMethod(chosenMethod),180);}priorityAlreadyTipped=false;}catch(err){console.error("Request submission failed",err);const code=String(err?.code||"");if(code==="42501"||/row-level security|permission denied/i.test(String(err?.message||""))){status.textContent="The request database is blocking public submissions. The Supabase song-request INSERT policy needs to be enabled.";}else if(code==="PGRST204"||/column .* does not exist|schema cache/i.test(String(err?.message||""))){status.textContent="The song-request database is missing a required column. Apply the included Grifflist database migrations in Supabase.";}else{status.textContent="Request could not be saved. Check your connection and the Supabase song_requests table/policies, then try again.";}}finally{submit.disabled=false;submit.textContent="SEND SONG REQUEST ↗";}
+ status.textContent="";if(!name||!song){status.textContent="Please enter your name and song.";return;}
+ const client=window.supabaseClient;if(!client){status.textContent="Online requests are temporarily unavailable. Please try again later.";return;}
+ const fingerprint=[name,song,artist,message].map(v=>v.trim().toLowerCase()).join("|");let previous=null;try{previous=JSON.parse(sessionStorage.getItem("grifflistLastRequest")||"null");}catch(e){}
+ if(previous&&previous.fingerprint===fingerprint&&Date.now()-previous.time<5*60*1000){status.textContent="That same request was just sent. Please wait five minutes before sending it again.";return;}
+ if(submit.disabled)return;submit.disabled=true;submit.textContent="SENDING…";
+ try{const trackingToken=crypto.randomUUID?crypto.randomUUID():String(Date.now())+"-"+Math.random().toString(36).slice(2);const {error}=await client.from("song_requests").insert({requester_name:name,song_title:song,artist_name:artist||null,note:message||null,tracking_token:trackingToken});if(error)throw error;
+ try{localStorage.setItem("grifflistLastRequestToken.v1",trackingToken);sessionStorage.setItem("grifflistLastRequest",JSON.stringify({fingerprint,time:Date.now()}));}catch(e){}
+ if(requestStatusResult)requestStatusResult.textContent="Your latest request is saved on this device. Use Check My Last Request to see its status.";
+ status.textContent="Request sent! Thanks for helping choose the music.";playSfx("you-rock-sfx");requestForm.reset();if(requesterNameInput)requesterNameInput.value=name;$("#request-hint").hidden=true;
+ }catch(err){console.error("Request submission failed",err);status.textContent="Request could not be saved. Check your connection and the Supabase song_requests table/policies, then try again.";}
+ finally{submit.disabled=false;submit.textContent="SEND SONG REQUEST ↗";}
+});
+const offListForm=$("#off-list-request-form");
+offListForm?.addEventListener("submit",async e=>{
+ e.preventDefault();const status=$("#off-list-status"),button=offListForm.querySelector('button[type="submit"]'),client=window.supabaseClient;
+ const name=$("#off-list-name").value.trim(),song=$("#off-list-song").value.trim(),artist=$("#off-list-artist").value.trim(),note=$("#off-list-note").value.trim();
+ if(!name||!song){status.textContent="Please enter your name and the song.";return;}
+ if(!client){status.textContent="Off-list requests are temporarily unavailable. Please try again later.";return;}
+ button.disabled=true;button.textContent="SENDING…";status.textContent="";
+ try{const {error}=await client.from("song_requests").insert({requester_name:name,song_title:song,artist_name:artist||null,note:["[OFF-LIST REQUEST]",note].filter(Boolean).join("\\n\\n")});if(error)throw error;
+ status.textContent="Off-list request sent! I’ll check whether I know it.";offListForm.reset();playSfx("you-rock-sfx");
+ }catch(err){console.error("Off-list request failed",err);status.textContent="Could not send that request. Please try again later.";}
+ finally{button.disabled=false;button.textContent="SEND OFF-LIST REQUEST ↗";}
 });
 const bookingCopy=$("#booking-copy"), bookingStatus=$("#booking-status");
 bookingCopy.addEventListener("click", async()=>{playSfx("highway-riser-sfx");try{await navigator.clipboard.writeText("griffenarsenaultmusic@hotmail.com");bookingStatus.textContent="Booking email copied.";}catch(e){bookingStatus.textContent="Email: griffenarsenaultmusic@hotmail.com - select and copy it.";}});
@@ -416,54 +423,6 @@ if(songReveal&&closeSongList){
  syncCloseButton();
 }
 renderArtists();renderSongs();
-
-// Rockometer and encore poll use the existing Supabase project. Apply grifflist-combined-reviewed-migration.sql to enable the database features.
-const rockMeterGoalLabel=document.querySelector("#rock-meter-goal-label");
-const rockMeterRaised=document.querySelector("#rock-meter-raised");
-const rockMeterGoal=document.querySelector("#rock-meter-goal");
-const rockMeterFill=document.querySelector("#rock-meter-fill");
-const rockMeterProgress=document.querySelector("#rock-meter-progress");
-const rockMeterCaption=document.querySelector("#rock-meter-caption");
-const rockMeterNeedle=document.querySelector("#rock-meter-needle");
-const rockMeterDial=document.querySelector("#rock-meter-dial");
-const meterZoneLabel=document.querySelector("#meter-zone-label");
-const encoreOptions=document.querySelector("#encore-options");
-const encoreStatus=document.querySelector("#encore-poll-status");
-const encoreTitle=document.querySelector("#encore-poll-title");
-const moneyCAD=value=>new Intl.NumberFormat("en-CA",{style:"currency",currency:"CAD",maximumFractionDigits:0}).format(Number(value)||0);
-async function loadRockMeter(){
- const client=window.supabaseClient;
- if(!client){rockMeterCaption.textContent="Rockometer is waiting for its Supabase connection.";return;}
- try{
-  const {data,error}=await client.from("rock_meter_settings").select("goal_label,goal_amount,raised_amount").eq("id",1).maybeSingle();
-  if(error)throw error;
-  if(!data)throw new Error("No Rockometer settings found. Apply grifflist-combined-reviewed-migration.sql in Supabase.");
-  const goal=Math.max(1,Number(data.goal_amount)||200),raised=Math.max(0,Number(data.raised_amount)||0),pct=Math.min(100,Math.round(raised/goal*100));
-  // Six supplied meter illustrations: nearest 20% increment of the configured goal.
-  const meterStep=Math.min(5,Math.round(pct/20));
-  const meterPosition=meterStep*20;
-  const dialState=meterStep>=4?"green":meterStep>=2?"yellow":"red";
-  const meterClass=dialState==="green"?"meter-green":dialState==="yellow"?"meter-yellow":"meter-red";
-  if(rockMeterDial){const image=`rock-meter-${meterPosition}.webp`;if(!rockMeterDial.src.endsWith("/"+image))rockMeterDial.src=image;rockMeterDial.alt=`Rockometer illustration at ${meterPosition}% of goal; current total is ${pct}%`;rockMeterDial.dataset.zone=dialState;rockMeterDial.dataset.step=String(meterStep);rockMeterDial.dataset.position=String(meterPosition);}
-  const navMeterIcon=document.querySelector("#nav-rock-meter-icon");if(navMeterIcon){const image=`rock-meter-${dialState}.webp`;if(!navMeterIcon.src.endsWith("/"+image))navMeterIcon.src=image;navMeterIcon.alt="";navMeterIcon.title=`Rockometer: ${pct}% of goal`;}
-  if(meterZoneLabel){const labels=["RED ZONE · LET’S GET STARTED","RED ZONE · BUILDING MOMENTUM","YELLOW ZONE · PICKING UP","YELLOW ZONE · HALF WAY THERE","GREEN ZONE · NEAR THE GOAL","GREEN ZONE · GOAL REACHED"];meterZoneLabel.textContent=labels[meterStep];meterZoneLabel.style.color=dialState==="green"?"#72ff9b":dialState==="yellow"?"#ffe36a":"#ff7777";}
-  rockMeterProgress.classList.remove("meter-red","meter-yellow","meter-green");rockMeterProgress.classList.add(meterClass);
-  rockMeterGoalLabel.textContent="";rockMeterGoalLabel.hidden=true;rockMeterRaised.textContent=moneyCAD(raised);rockMeterGoal.textContent=moneyCAD(goal);rockMeterFill.style.width=pct+"%";rockMeterProgress.setAttribute("aria-valuenow",String(pct));rockMeterProgress.setAttribute("aria-valuetext",`${pct}% of the ${moneyCAD(goal)} goal reached`);
-  rockMeterCaption.textContent="";rockMeterCaption.hidden=true;
- }catch(e){rockMeterCaption.textContent="";rockMeterCaption.hidden=true;console.error("Rockometer load failed:",e.message);}
-}
-async function loadEncorePoll(){
- const client=window.supabaseClient;if(!client)return;
- try{const {data,error}=await client.rpc("get_active_encore_poll");if(error)throw error;const poll=Array.isArray(data)?data[0]:data;if(!poll||!poll.active){encoreStatus.textContent="No active encore vote right now. Check back during a show!";encoreOptions.replaceChildren();return;}
- encoreTitle.textContent=poll.title||"VOTE FOR THE ENCORE";encoreStatus.textContent="";encoreOptions.replaceChildren();
- const choices=Array.isArray(poll.choices)?poll.choices:[];const total=choices.reduce((sum,c)=>sum+(Number(c.votes)||0),0);let voterKey="";try{voterKey=localStorage.getItem("grifflistEncoreVoter")||"";if(!voterKey){voterKey="v-"+crypto.randomUUID();localStorage.setItem("grifflistEncoreVoter",voterKey);}}catch(e){voterKey="v-"+Math.random().toString(36).slice(2);}
- let alreadyVoted=false;try{alreadyVoted=localStorage.getItem("grifflistEncoreVoted:"+poll.poll_id)==="yes";}catch(e){}
- choices.forEach(choice=>{const button=document.createElement("button");button.type="button";button.className="encore-option";button.disabled=alreadyVoted;const label=document.createElement("strong");label.textContent=choice.song_title+(choice.artist_name?" - "+choice.artist_name:"");const count=document.createElement("span");count.textContent=`${Number(choice.votes)||0} vote${Number(choice.votes)===1?"":"s"}`;button.append(label,count);button.addEventListener("click",async()=>{button.disabled=true;encoreStatus.textContent="Submitting your vote…";try{const result=await client.rpc("cast_encore_vote",{p_poll_id:poll.poll_id,p_choice_id:choice.choice_id,p_voter_key:voterKey});if(result.error)throw result.error;if(result.data===false)throw new Error("This browser has already voted in this poll, or the poll is no longer active.");try{localStorage.setItem("grifflistEncoreVoted:"+poll.poll_id,"yes");}catch(e){}encoreStatus.textContent="Vote counted! Thanks for helping choose the encore.";playSfx("you-rock-sfx");await loadEncorePoll();}catch(e){button.disabled=false;encoreStatus.textContent=e.message||"Could not submit your vote. Please try again.";}});encoreOptions.append(button);});
- if(alreadyVoted)encoreStatus.textContent=`Your vote is in. ${total} vote${total===1?"":"s"} so far.`;
- }catch(e){encoreStatus.textContent="Encore voting will be available after the database setup is complete.";console.info("Encore poll needs the combined Supabase migration.",e.message);}
-}
-loadRockMeter();loadEncorePoll();window.setInterval(()=>{if(!document.hidden){loadRockMeter();loadEncorePoll();}},8000);document.addEventListener("visibilitychange",()=>{if(!document.hidden){loadRockMeter();loadEncorePoll();}});
-
 
 /* Smart toolbar behavior: hide on downward scroll, reveal on upward scroll, always visible at page top. */
 (()=>{
