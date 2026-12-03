@@ -2531,3 +2531,13 @@ body.theme-day .song-vibe.vibe-dot-orange{
   font-weight:900!important;
 }
 body.theme-day .song-vibe.vibe-dot-orange:before{background:#542000!important}
+
+
+/* V48: restore the song-request and close-list prompts while the catalogue is open. */
+#song-request-tip.is-visible,
+#close-song-list.is-visible{
+  opacity:1!important;
+  visibility:visible!important;
+  pointer-events:auto!important;
+  transform:translateY(0)!important;
+}
