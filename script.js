@@ -406,6 +406,7 @@ if(songReveal&&closeSongList){
  const syncCloseButton=()=>{
   window.clearTimeout(closeHideTimer);
   const shouldShow=Boolean(songReveal.open&&catalogIsInView());
+  document.body.classList.toggle("catalog-tools-active",shouldShow);
   if(shouldShow){
    closeSongList.hidden=false;
    if(songRequestTip)songRequestTip.hidden=false;
