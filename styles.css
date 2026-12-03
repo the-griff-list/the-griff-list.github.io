@@ -3456,3 +3456,37 @@ body.theme-neon #off-list-heading *{
   .site-header .top-nav{grid-template-rows:repeat(2,minmax(42px,auto))!important;gap:7px!important}
   .site-header .top-nav>a{min-height:42px!important;padding:6px 4px!important;line-height:1.04!important}
 }
+
+
+/* V61 — off-list title follows the active mode's shared header accent. */
+#off-list-heading,
+#off-list-heading span{
+  color:var(--hot)!important;
+  -webkit-text-fill-color:var(--hot)!important;
+  text-shadow:none!important;
+  filter:none!important;
+}
+body.theme-day #off-list-heading,
+body.theme-day #off-list-heading span{color:#c84b20!important;-webkit-text-fill-color:#c84b20!important}
+body.theme-eighties #off-list-heading,
+body.theme-eighties #off-list-heading span{color:#ff6dca!important;-webkit-text-fill-color:#ff6dca!important;text-shadow:none!important}
+body.theme-neon #off-list-heading,
+body.theme-neon #off-list-heading span{color:var(--hot)!important;-webkit-text-fill-color:var(--hot)!important}
+.payment-etransfer{padding:7px 12px!important;gap:8px!important;min-height:0!important}
+.payment-etransfer .payment-brand-mark{width:32px!important;height:32px!important}
+.payment-etransfer .payment-copy-button{min-height:30px!important;padding:5px 9px!important}
+.payment-etransfer .payment-copy-status{line-height:1!important}
+@media(max-width:480px){
+ .payment-etransfer{padding:6px 9px!important;gap:7px!important}
+ .payment-etransfer .payment-brand-mark{width:30px!important;height:30px!important}
+ .payment-etransfer .payment-copy-button{min-height:28px!important;padding:4px 7px!important}
+}
+#section-focus-overlay{display:none!important}
+.section.section-highlight{
+ outline:2px solid #ffad63!important;
+ outline-offset:0!important;
+ border-radius:8px!important;
+ box-shadow:none!important;
+ animation:none!important;
+}
+.section.section-highlight *{animation:none!important;filter:none!important;text-shadow:none!important}
