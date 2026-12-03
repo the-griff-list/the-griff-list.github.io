@@ -3490,3 +3490,15 @@ body.theme-neon #off-list-heading span{color:var(--hot)!important;-webkit-text-f
  animation:none!important;
 }
 .section.section-highlight *{animation:none!important;filter:none!important;text-shadow:none!important}
+
+
+/* V62 — remove persistent navigation highlights and tighten the tip-section gap. */
+.section.section-highlight,.section.secret-highlight{outline:none!important;box-shadow:none!important;animation:none!important}
+.site-header .top-nav>a:focus,.site-header .top-nav>a:focus-visible,.site-header .top-nav>a:active{outline:none!important;box-shadow:inset 0 1px rgba(255,255,255,.12),0 3px 0 rgba(75,26,53,.65),0 7px 16px rgba(0,0,0,.16)!important}
+.splash.dismissed{display:none!important}
+#off-list-request.off-list-section{padding-bottom:26px!important}
+#tip-options.tip-options-section{padding-top:26px!important}
+@media(max-width:700px){#off-list-request.off-list-section{padding-bottom:20px!important}#tip-options.tip-options-section{padding-top:20px!important}}
+#off-list-heading,#off-list-heading span{color:var(--hot)!important;-webkit-text-fill-color:var(--hot)!important;text-shadow:none!important}
+body.theme-day #off-list-heading,body.theme-day #off-list-heading span{color:#c84b20!important;-webkit-text-fill-color:#c84b20!important}
+body.theme-eighties #off-list-heading,body.theme-eighties #off-list-heading span{color:#ff9a32!important;-webkit-text-fill-color:#ff9a32!important;text-shadow:none!important}
