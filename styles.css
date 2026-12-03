@@ -3619,3 +3619,26 @@ body.request-song-focus #request{scroll-margin-top:18px!important}
  line-height:1!important;box-sizing:border-box!important;flex:0 1 900px!important;
 }
 @media(max-width:760px){.site-header .taxi-return-home{width:100%!important;height:42px!important;min-height:42px!important;max-height:42px!important;margin:7px 0 0!important}}
+
+
+/* V71 — visible press overlay on every toolbar action, above its label and emoji. */
+.site-header .top-nav>a{
+ position:relative!important;isolation:isolate!important;overflow:hidden!important;
+ background:linear-gradient(110deg,#ff642e 0%,#ff2f70 100%)!important;
+}
+.site-header .top-nav>a::after{
+ content:""!important;position:absolute!important;inset:0!important;z-index:99!important;
+ border-radius:inherit!important;pointer-events:none!important;opacity:0!important;
+ background:rgba(255,226,184,.28)!important;
+ border:2px solid rgba(255,220,168,.82)!important;
+ box-shadow:inset 0 0 0 1px rgba(255,255,255,.24)!important;
+ transition:opacity .08s ease!important;
+}
+.site-header .top-nav>a.toolbar-press-highlight::after{opacity:1!important}
+.site-header .top-nav>a:active::after{opacity:1!important}
+#request.request-focus-highlight{position:relative!important;isolation:isolate!important}
+#request.request-focus-highlight::after{
+ z-index:9999!important;background:rgba(255,142,61,.12)!important;
+ border:2px solid rgba(255,174,91,.78)!important;
+ box-shadow:inset 0 0 0 1px rgba(255,255,255,.12),0 0 0 1px rgba(255,174,91,.12)!important;
+}
