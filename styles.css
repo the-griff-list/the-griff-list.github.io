@@ -2541,3 +2541,18 @@ body.theme-day .song-vibe.vibe-dot-orange:before{background:#542000!important}
   pointer-events:auto!important;
   transform:translateY(0)!important;
 }
+
+
+/* V49: make Party, Dance & Upbeat pop in Eighties Mode. */
+body.theme-eighties .song-vibe.vibe-dot-yellow{
+  color:#241600!important;
+  background:#ffe600!important;
+  border:1px solid #fff36a!important;
+  font-weight:900!important;
+  box-shadow:0 0 8px #ffe60088,0 0 16px #ffcf0080!important;
+  filter:none!important;
+}
+body.theme-eighties .song-vibe.vibe-dot-yellow:before{
+  background:#241600!important;
+  box-shadow:0 0 5px #241600!important;
+}
