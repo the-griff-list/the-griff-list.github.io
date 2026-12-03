@@ -2655,3 +2655,52 @@ body.theme-day #contact h2,
 body.theme-day .contact-section > div > h2 {
   color:#c84b20 !important;
 }
+
+
+/* V44 mobile navigation: keep the six primary links in site order, 3 × 2. */
+@media(max-width:760px){
+  .site-header{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+  .site-header .header-logo-link{flex:0 0 auto}
+  .top-nav{
+    position:relative!important;
+    width:100%!important;
+    display:grid!important;
+    grid-template-columns:repeat(3,minmax(0,1fr))!important;
+    grid-template-rows:repeat(2,minmax(58px,auto))!important;
+    gap:8px!important;
+    align-items:stretch!important;
+  }
+  .top-nav a{
+    display:flex!important;
+    align-items:center!important;
+    justify-content:center!important;
+    min-width:0!important;
+    min-height:58px!important;
+    padding:9px 5px!important;
+    text-align:center!important;
+    white-space:normal!important;
+    line-height:1.12!important;
+    font-size:clamp(.62rem,2.55vw,.78rem)!important;
+    overflow-wrap:anywhere;
+  }
+  .top-nav a .nav-emoji{margin-left:3px}
+  .top-nav a[href="explore.html"]{position:static!important;left:auto!important;transform:none!important;grid-column:auto!important;justify-self:stretch!important}
+}
+/* Off-list request: readable two-line heading and a single-column mobile form. */
+.off-list-card h3 span{display:block}
+.off-list-card>div{min-width:0}
+@media(max-width:700px){
+  .off-list-card{grid-template-columns:minmax(0,1fr)!important;gap:18px!important}
+  .off-list-card h3{font-size:clamp(1.65rem,7.1vw,2.25rem)!important;line-height:1.02!important}
+  .off-list-form,.off-list-form label,.off-list-form input,.off-list-form textarea{min-width:0;max-width:100%}
+  .off-list-form input,.off-list-form textarea{width:100%!important}
+}
+/* Day mode: match Booking Contact exactly to the Sober Drive heading accent. */
+body.theme-day #contact h2,
+body.theme-day #contact .section-heading h2,
+body.theme-day #contact .section-heading h2 *,
+body.theme-day .contact-section h2,
+body.theme-day .contact-section h2 *{
+  color:#c84b20!important;
+  text-shadow:none!important;
+}
