@@ -2556,3 +2556,6 @@ body.theme-eighties .song-vibe.vibe-dot-yellow:before{
   background:#241600!important;
   box-shadow:0 0 5px #241600!important;
 }
+
+/* V52: center the Lost Cassette announcement beneath the cassette artwork. */
+.cassette-flip .secret-note{text-align:center;max-width:34rem;margin:0 auto;}
