@@ -3242,3 +3242,35 @@ body.theme-day #off-list-heading span{
 @media(max-width:760px){
  .site-header .top-nav{grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-auto-flow:row!important}
 }
+
+
+/* V56 — final toolbar order, adaptive CTA, KARI card and scroll polish. */
+.site-header .top-nav{
+ display:grid!important;
+ grid-template-columns:repeat(3,minmax(0,1fr))!important;
+ grid-auto-flow:row!important;
+}
+.site-header .top-nav>a{transition:transform .58s cubic-bezier(.22,1,.36,1),background .3s ease,border-color .3s ease,box-shadow .3s ease!important}
+.site-header{transition:transform .62s cubic-bezier(.22,1,.36,1),opacity .5s ease!important}
+@media(prefers-reduced-motion:reduce){.site-header,.site-header .top-nav>a{transition:none!important}}
+/* Copy Email uses the same theme accent as the site's Send a Tip action buttons. */
+.payment-method-banner .payment-copy-button{
+ background:var(--hot)!important;
+ color:#fff!important;
+ border:1px solid var(--hot)!important;
+ border-radius:4px!important;
+ font-family:inherit!important;
+ font-size:.75rem!important;
+ font-weight:900!important;
+ line-height:1.2!important;
+ letter-spacing:.035em!important;
+ text-transform:uppercase!important;
+ text-shadow:0 1px 2px rgba(0,0,0,.25)!important;
+ box-shadow:0 3px 0 color-mix(in srgb,var(--hot) 55%,#000)!important;
+}
+.payment-method-banner .payment-copy-button:hover,
+.payment-method-banner .payment-copy-button:focus-visible{filter:brightness(1.12)!important;background:var(--hot)!important}
+#off-list-heading,#off-list-heading span{color:var(--hot)!important;-webkit-text-fill-color:var(--hot)!important}
+.kari-feature h2{display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:9px!important;text-align:left!important}
+.kari-feature h2 .kari-car{order:-1!important;display:inline-block!important}
+.kari-feature-copy>p:not(.kari-eyebrow){max-width:34rem!important}
