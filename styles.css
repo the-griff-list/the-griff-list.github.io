@@ -2648,3 +2648,10 @@ body.theme-eighties #song-reveal .song-year {
 body.theme-eighties #song-reveal .song-vibe {
   filter:saturate(1.45) brightness(1.12);
 }
+
+
+/* Day mode: Booking Contact header uses the exact Sober Drive heading color. */
+body.theme-day #contact h2,
+body.theme-day .contact-section > div > h2 {
+  color:#c84b20 !important;
+}
