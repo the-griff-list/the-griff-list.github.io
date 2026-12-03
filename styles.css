@@ -2491,3 +2491,8 @@ body.theme-day .rock-meter-card,body.theme-day .rock-meter-art-wrap{border-color
  .catalog-title h2{font-size:1.65rem}
  .track-counter{max-width:43%;font-size:.6rem;padding:5px}
 }
+
+
+/* V44: place off-list requests after the catalogue and match its orange heading. */
+#off-list-heading{display:grid;gap:2px;color:var(--hot)}
+#off-list-heading span{display:block;color:inherit}
