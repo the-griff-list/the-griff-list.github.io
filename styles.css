@@ -3439,3 +3439,20 @@ body.theme-neon #off-list-heading *{
 @media(prefers-reduced-motion:reduce){
   #section-focus-overlay{transition:none!important}
 }
+
+
+/* V60 — compact toolbar buttons consistently across every page and screen size. */
+.site-header .top-nav{
+  grid-template-rows:repeat(2,minmax(42px,auto))!important;
+  gap:8px!important;
+}
+.site-header .top-nav>a{
+  min-height:42px!important;
+  padding:6px 7px!important;
+  gap:5px!important;
+  line-height:1.04!important;
+}
+@media(max-width:760px){
+  .site-header .top-nav{grid-template-rows:repeat(2,minmax(42px,auto))!important;gap:7px!important}
+  .site-header .top-nav>a{min-height:42px!important;padding:6px 4px!important;line-height:1.04!important}
+}
