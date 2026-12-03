@@ -2976,3 +2976,56 @@ main{width:100%;max-width:var(--max);margin-inline:auto!important;min-width:0}
   .taxi-page .taxi-card{align-items:flex-start!important}
   .taxi-page .taxi-card .taxi-card-details{width:100%!important;margin-right:0!important}
 }
+
+
+/* V50 — make Interac copy action visually identical to the other payment CTAs. */
+.payment-method-banner .payment-copy-button{
+  -webkit-appearance:none!important;
+  appearance:none!important;
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  min-height:34px!important;
+  padding:7px 11px!important;
+  border:1px solid #765a39!important;
+  border-radius:6px!important;
+  background:#21180f!important;
+  color:#ffe0a6!important;
+  font-family:inherit!important;
+  font-size:.75rem!important;
+  font-weight:800!important;
+  line-height:1.2!important;
+  letter-spacing:normal!important;
+  text-decoration:none!important;
+  text-shadow:none!important;
+  white-space:nowrap!important;
+  cursor:pointer!important;
+}
+.payment-method-banner .payment-copy-button:hover,
+.payment-method-banner .payment-copy-button:focus-visible{
+  background:#382515!important;
+  border-color:var(--gold)!important;
+}
+@media(max-width:480px){
+ .payment-method-banner .payment-copy-button{
+   min-height:32px!important;
+   padding:6px 8px!important;
+   font-size:.7rem!important;
+ }
+}
+/* Tighten the handoff from off-list request to the tip section. */
+#catalog{padding-bottom:0!important;margin-bottom:0!important}
+#off-list-request.off-list-section{padding-bottom:0!important;margin-bottom:0!important}
+#tip-options.tip-options-section{padding-top:20px!important;margin-top:0!important}
+#tip-options.tip-options-section .section-heading{margin-top:0!important}
+/* Keep the Day Mode Booking Contact heading identical to the Sober Drive orange. */
+body.theme-day #contact h2,
+body.theme-day #contact h2 span,
+body.theme-day .contact-section > div > h2,
+body.theme-day .contact-section > div > h2 span{
+  color:#c84b20!important;
+  -webkit-text-fill-color:#c84b20!important;
+  text-shadow:none!important;
+}
+/* Taxi return action sits one normal toolbar gap below the six navigation buttons. */
+.site-header .taxi-return-home{margin:0 auto!important}
