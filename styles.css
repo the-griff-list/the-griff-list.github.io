@@ -2521,3 +2521,13 @@ body.theme-day .song-vibe.vibe-dot-yellow{
   font-weight:900!important;
 }
 body.theme-day .song-vibe.vibe-dot-yellow:before{background:#4b3500!important}
+
+
+/* V47: strengthen the Hard Rock & Guitar Anthems tag in Day Mode. */
+body.theme-day .song-vibe.vibe-dot-orange{
+  color:#542000!important;
+  background:#ffb15c!important;
+  border:1px solid #df7620!important;
+  font-weight:900!important;
+}
+body.theme-day .song-vibe.vibe-dot-orange:before{background:#542000!important}
