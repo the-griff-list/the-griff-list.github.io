@@ -46,38 +46,21 @@
   let focusOverlayTimer=0;
   let focusOverlayTarget=null;
   let focusOverlay=null;
-  const updateFocusOverlay=()=>{
-    if(!focusOverlay||!focusOverlayTarget?.isConnected)return;
-    const r=focusOverlayTarget.getBoundingClientRect();
-    focusOverlay.style.left=Math.max(0,r.left-5)+'px';
-    focusOverlay.style.top=Math.max(0,r.top-5)+'px';
-    focusOverlay.style.width=Math.max(0,Math.min(window.innerWidth-r.left+5,r.width+10))+'px';
-    focusOverlay.style.height=Math.max(0,Math.min(window.innerHeight-r.top+5,r.height+10))+'px';
-  };
   const clearSectionHighlight=()=>{
     if(focusOverlayTimer)window.clearTimeout(focusOverlayTimer);
     focusOverlayTimer=0;
     if(focusOverlayTarget)focusOverlayTarget.classList.remove('section-highlight','secret-highlight');
     focusOverlay?.remove();focusOverlay=null;focusOverlayTarget=null;
-    window.removeEventListener('scroll',updateFocusOverlay);
-    window.removeEventListener('resize',updateFocusOverlay);
   };
   const highlightTarget=(el)=>{
     if(!el)return;
-    el.classList.remove('section-highlight','secret-highlight');
-    void el.offsetWidth;
-    el.classList.add(el.id==='secret-menu-button'?'secret-highlight':'section-highlight');
+    clearSectionHighlight();
     focusOverlayTarget=el;
-    if(!focusOverlay){focusOverlay=document.createElement('div');focusOverlay.id='section-focus-overlay';focusOverlay.setAttribute('aria-hidden','true');document.body.append(focusOverlay);}
-    updateFocusOverlay();
-    window.addEventListener('scroll',updateFocusOverlay,{passive:true});
-    window.addEventListener('resize',updateFocusOverlay,{passive:true});
-    window.clearTimeout(focusOverlayTimer);
+    el.classList.add(el.id==='secret-menu-button'?'secret-highlight':'section-highlight');
     focusOverlayTimer=window.setTimeout(()=>{
       el.classList.remove('section-highlight','secret-highlight');
-      focusOverlay?.remove();focusOverlay=null;focusOverlayTarget=null;
-      window.removeEventListener('scroll',updateFocusOverlay);
-      window.removeEventListener('resize',updateFocusOverlay);
+      focusOverlayTarget=null;
+      focusOverlayTimer=0;
     },3200);
   };
   let scrollFrame=0;
@@ -90,7 +73,7 @@
     const step=now=>{const progress=Math.min(1,(now-begin)/duration);window.scrollTo(0,start+change*ease(progress));if(progress<1)scrollFrame=requestAnimationFrame(step);};
     scrollFrame=requestAnimationFrame(step);
   };
-  const scrollToAnchor=(id,updateHash=true)=>{const target=document.getElementById(id);if(!target)return;const splash=$('#splash');if(splash){splash.classList.add('dismissed');document.body.classList.remove('splash-open');}if(updateHash&&history.replaceState)history.replaceState(null,'','#'+encodeURIComponent(id));requestAnimationFrame(()=>requestAnimationFrame(()=>{const header=$('.site-header');const headerH=header?.getBoundingClientRect().height||0;const targetRect=target.getBoundingClientRect();const targetH=targetRect.height;const availableH=Math.max(220,window.innerHeight-headerH);const top=targetH>availableH?targetRect.top+window.scrollY-headerH-14:targetRect.top+window.scrollY-(headerH+(availableH-targetH)/2);smoothScrollTo(top,900);highlightTarget(target);}));};
+  const scrollToAnchor=(id,updateHash=true)=>{const target=document.getElementById(id);if(!target)return;const splash=$('#splash');if(splash){splash.classList.add('dismissed');document.body.classList.remove('splash-open');}if(updateHash&&history.replaceState)history.replaceState(null,'','#'+encodeURIComponent(id));requestAnimationFrame(()=>requestAnimationFrame(()=>{const header=$('.site-header');const headerH=header?.getBoundingClientRect().height||0;const top=target.getBoundingClientRect().top+window.scrollY-headerH; smoothScrollTo(top,650);highlightTarget(target);}));};
   const highlightSecret=()=>scrollToAnchor('secret-menu-button',false);
   if(location.hash && location.hash!=='#top'){const id=decodeURIComponent(location.hash.slice(1));window.setTimeout(()=>scrollToAnchor(id,false),180);}
   document.addEventListener('click',e=>{const a=e.target.closest('.top-nav a[href*="#"]');if(!a)return;const u=new URL(a.href,location.href);if(u.pathname!==location.pathname)return;const id=decodeURIComponent(u.hash.slice(1));if(!id)return;e.preventDefault();scrollToAnchor(id,true);});
