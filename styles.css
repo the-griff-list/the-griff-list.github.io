@@ -2559,3 +2559,48 @@ body.theme-eighties .song-vibe.vibe-dot-yellow:before{
 
 /* V52: center the Lost Cassette announcement beneath the cassette artwork. */
 .cassette-flip .secret-note{text-align:center;max-width:34rem;margin:0 auto;}
+
+
+/* Draft refinement: consistent six-action toolbar and clearer off-list request panel. */
+.top-nav {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  width:min(100%,900px);
+  max-width:900px;
+  gap:7px;
+}
+.top-nav a {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  min-width:0;
+  min-height:46px;
+  padding:9px 7px;
+  text-align:center;
+  line-height:1.2;
+}
+.off-list-section {
+  margin-top:20px;
+}
+.off-list-card h3 span {
+  display:block;
+  white-space:nowrap;
+}
+body.theme-night .off-list-form .button-hot {
+  background:linear-gradient(110deg,#ff7a31,#ff3f70);
+  border:1px solid #ff7a50;
+  color:#fff;
+  box-shadow:0 4px 0 #7c2a36;
+}
+@media(max-width:440px) {
+  .top-nav {
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:6px;
+  }
+  .top-nav a {
+    min-height:48px;
+    padding:8px 4px;
+    font-size:.76rem;
+  }
+}
