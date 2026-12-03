@@ -3519,3 +3519,33 @@ body.theme-night #off-list-heading,body.theme-night #off-list-heading span{color
 }
 .payment-etransfer .payment-copy-button:hover,
 .payment-etransfer .payment-copy-button:focus-visible{background:#21180f!important;border-color:#765a39!important;filter:none!important}
+
+
+/* V66 — Interac Copy Email uses the exact shared payment-action button palette in every mode. */
+.payment-etransfer .payment-copy-button,
+.payment-etransfer .payment-copy-button:hover,
+.payment-etransfer .payment-copy-button:focus,
+.payment-etransfer .payment-copy-button:focus-visible,
+.payment-etransfer .payment-copy-button:active{
+  background:#3a3a3a!important;
+  background-image:none!important;
+  color:#fff!important;
+  border:1px solid #666!important;
+  box-shadow:none!important;
+  text-shadow:none!important;
+  filter:none!important;
+}
+body.theme-day .payment-etransfer .payment-copy-button,
+body.theme-day .payment-etransfer .payment-copy-button:hover,
+body.theme-day .payment-etransfer .payment-copy-button:focus-visible,
+body.theme-eighties .payment-etransfer .payment-copy-button,
+body.theme-eighties .payment-etransfer .payment-copy-button:hover,
+body.theme-eighties .payment-etransfer .payment-copy-button:focus-visible,
+body.theme-night .payment-etransfer .payment-copy-button,
+body.theme-night .payment-etransfer .payment-copy-button:hover,
+body.theme-night .payment-etransfer .payment-copy-button:focus-visible{
+  background:#3a3a3a!important;
+  background-image:none!important;
+  color:#fff!important;
+  border-color:#666!important;
+}
