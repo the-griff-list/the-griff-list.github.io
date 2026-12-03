@@ -293,3 +293,31 @@
   catalogObserver.observe(catalog);
   meterObserver.observe(meter);
 })();
+
+
+/* V45 — copy the Interac destination reliably; do not assume a bank-app deep link. */
+(() => {
+  const button=document.getElementById('copy-etransfer-email');
+  const email=document.getElementById('etransfer-email');
+  const status=document.getElementById('etransfer-copy-status');
+  if(!button||!email||!status)return;
+  const value=(email.textContent||'').trim();
+  const fallbackCopy=()=>{
+    const field=document.createElement('textarea');
+    field.value=value;field.setAttribute('readonly','');
+    field.style.position='fixed';field.style.opacity='0';field.style.pointerEvents='none';
+    document.body.appendChild(field);field.select();
+    let ok=false;try{ok=document.execCommand('copy')}catch(_){}
+    field.remove();return ok;
+  };
+  button.addEventListener('click',async()=>{
+    let copied=false;
+    try{
+      if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(value);copied=true;}
+      else copied=fallbackCopy();
+    }catch(_){copied=fallbackCopy();}
+    status.textContent=copied?'Email copied':'Could not copy — press and hold the email to copy it.';
+    button.textContent=copied?'Email copied':'Copy email';
+    if(copied)button.setAttribute('aria-label','Email copied to clipboard');
+  });
+})();
