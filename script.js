@@ -259,7 +259,7 @@ offListForm?.addEventListener("submit",async e=>{
  if(!name||!song){status.textContent="Please enter your name and the song.";return;}
  if(!client){status.textContent="Off-list requests are temporarily unavailable. Please try again later.";return;}
  button.disabled=true;button.textContent="SENDING…";status.textContent="";
- try{const {error}=await client.from("song_requests").insert({requester_name:name,song_title:song,artist_name:artist||null,note:["[OFF-LIST REQUEST]",note].filter(Boolean).join("\n\n")});if(error)throw error;
+ try{const trackingToken=crypto.randomUUID?crypto.randomUUID():String(Date.now())+"-"+Math.random().toString(36).slice(2);const {error}=await client.from("song_requests").insert({requester_name:name,song_title:song,artist_name:artist||null,note:["[OFF-LIST REQUEST]",note].filter(Boolean).join("\n\n"),tracking_token:trackingToken});if(error)throw error;
  status.textContent="Off-list request sent! I’ll check whether I know it.";offListForm.reset();playSfx("you-rock-sfx");
  }catch(err){console.error("Off-list request failed",err);status.textContent="Could not send that request. Please try again later.";}
  finally{button.disabled=false;button.textContent="SEND OFF-LIST REQUEST ↗";}
