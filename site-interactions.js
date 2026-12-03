@@ -54,18 +54,10 @@
   };
   const highlightTarget=()=>{};
   let scrollFrame=0;
-  const smoothScrollTo=(top,duration=1120)=>{
-    const destination=Math.max(0,top);
-    if(reducedMotion()){window.scrollTo(0,destination);return;}
-    cancelAnimationFrame(scrollFrame);
-    const start=window.scrollY,change=destination-start,begin=performance.now();
-    const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
-    const step=now=>{const progress=Math.min(1,(now-begin)/duration);window.scrollTo(0,start+change*ease(progress));if(progress<1)scrollFrame=requestAnimationFrame(step);};
-    scrollFrame=requestAnimationFrame(step);
-  };
-  const scrollToAnchor=(id,updateHash=true)=>{const target=document.getElementById(id);if(!target)return;const splash=$('#splash');if(splash){splash.classList.add('dismissed');document.body.classList.remove('splash-open');}if(updateHash&&history.replaceState)history.replaceState(null,'','#'+encodeURIComponent(id));requestAnimationFrame(()=>requestAnimationFrame(()=>{const header=$('.site-header');const headerH=header?.getBoundingClientRect().height||0;const rect=target.getBoundingClientRect();const viewportSpace=Math.max(220,window.innerHeight-headerH);const top=id==='request'?rect.top+window.scrollY-headerH:rect.top+window.scrollY-headerH-(viewportSpace-Math.min(rect.height,viewportSpace))/2;smoothScrollTo(top,420);}));};
+  const smoothScrollTo=(top,duration=1120)=>{const destination=Math.max(0,top);cancelAnimationFrame(scrollFrame);if(reducedMotion()){window.scrollTo(0,destination);return;}const start=window.scrollY,change=destination-start,begin=performance.now();const step=now=>{const progress=Math.min(1,(now-begin)/duration);const eased=1-Math.pow(1-progress,3);window.scrollTo(0,start+change*eased);if(progress<1)scrollFrame=requestAnimationFrame(step);};scrollFrame=requestAnimationFrame(step);};
+  const scrollToAnchor=(id,updateHash=true)=>{const target=document.getElementById(id);if(!target)return;const requestFocus=id==='request';document.body.classList.toggle('request-song-focus',requestFocus);const splash=$('#splash');if(splash){splash.classList.add('dismissed');document.body.classList.remove('splash-open');}if(updateHash&&history.replaceState)history.replaceState(null,'','#'+encodeURIComponent(id));cancelAnimationFrame(scrollFrame);requestAnimationFrame(()=>{const rect=target.getBoundingClientRect();const header=$('.site-header');const headerH=requestFocus?0:(header?.getBoundingClientRect().height||0);const viewportSpace=Math.max(220,window.innerHeight-headerH);const top=requestFocus?rect.top+window.scrollY:rect.top+window.scrollY-headerH-(viewportSpace-Math.min(rect.height,viewportSpace))/2;smoothScrollTo(top,requestFocus?240:300);});};
   const highlightSecret=()=>scrollToAnchor('secret-menu-button',false);
-  if(location.hash && location.hash!=='#top'){const id=decodeURIComponent(location.hash.slice(1));window.setTimeout(()=>scrollToAnchor(id,false),180);}
+  if(location.hash && location.hash!=='#top'){const id=decodeURIComponent(location.hash.slice(1));if(id==='request'){document.body.classList.add('request-song-focus');const splash=$('#splash');if(splash){splash.classList.add('dismissed');document.body.classList.remove('splash-open');}}requestAnimationFrame(()=>scrollToAnchor(id,false));}
   document.addEventListener('click',e=>{const a=e.target.closest('.top-nav a[href*="#"]');if(!a)return;const u=new URL(a.href,location.href);const samePath=u.pathname===location.pathname;const homePath=pageIsHome&&/\/(?:index\.html)?$/.test(u.pathname)&&/\/(?:index\.html)?$/.test(location.pathname);if(!samePath&&!homePath)return;const id=decodeURIComponent(u.hash.slice(1));if(!id)return;e.preventDefault();scrollToAnchor(id,true);});
   // Rock-O-Meter is a shortcut to the donation options.
   const meter=$('.rock-meter-card');if(meter){meter.setAttribute('role','link');meter.setAttribute('tabindex','0');meter.setAttribute('aria-label','Go to donation options');const goDonate=()=>{const target=$('#tip-options');if(!target)return;smoothScrollTo(target.getBoundingClientRect().top+window.scrollY-24,420);if(history.replaceState)history.replaceState(null,'','#tip-options');};meter.addEventListener('click',goDonate);meter.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();goDonate();}});}
