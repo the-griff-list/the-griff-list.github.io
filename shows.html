@@ -21,23 +21,26 @@
 .show-single .show-card h2{font-size:clamp(2rem,7vw,3.4rem);line-height:.98;margin:4px 0 2px}
 .show-single .show-actions{margin-top:6px}
 .show-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
-.show-card-compact{display:flex;flex-direction:column;gap:0;padding:0;background:var(--panel);border:1px solid var(--line);border-radius:3px;overflow:hidden}
-.show-card-compact .show-card-top{display:flex;align-items:center;gap:12px;padding:10px 13px}
-.show-card-compact .show-venue-logo{width:48px;height:48px;object-fit:contain;flex:0 0 48px;margin:0}
-.show-card-compact .show-top-info{display:flex;flex-direction:column;gap:5px;min-width:0}
-.show-card-compact .show-date{font-size:.78rem;line-height:1.2;color:var(--gold);font-weight:800;margin:0}
-.show-card-compact .show-top-location{font-size:.78rem;line-height:1.2;color:var(--muted);font-weight:600;margin:0}
-.show-card-compact .show-card-bottom{display:flex;justify-content:center;padding:8px 13px;border-top:1px solid var(--line)}
-.show-card-compact .show-actions{display:flex;justify-content:center;gap:8px;margin:0}
-.show-card-compact .show-actions .button{min-width:92px;min-height:31px;padding:6px 12px;font-size:.66rem;letter-spacing:.035em;white-space:nowrap;box-shadow:none}
-.show-card-compact .button-hot{background:var(--hot);border:1px solid var(--hot)}
-.show-card-compact .button-quiet{background:transparent;border-color:var(--line)}
-@media(max-width:430px){.show-card-compact .show-card-top{padding:9px 10px;gap:10px}.show-card-compact .show-venue-logo{width:42px;height:42px;flex-basis:42px}.show-card-compact .show-top-info{gap:4px}.show-card-compact .show-date,.show-card-compact .show-top-location{font-size:.7rem}.show-card-compact .show-card-bottom{padding:7px 10px}}
+.show-card-compact{display:flex;flex-direction:column;gap:0;padding:0;background:#151515;border:2px solid #555;border-radius:8px;overflow:hidden}
+.show-card-compact .show-card-top{display:flex;align-items:center;gap:16px;padding:16px}
+.show-card-compact .show-venue-logo{width:68px;height:68px;object-fit:contain;flex:0 0 68px;margin:0}
+.show-card-compact .show-top-info{display:flex;flex-direction:column;gap:12px;min-width:0}
+.show-card-compact .show-info-row{display:flex;flex-direction:column;gap:3px;min-width:0}
+.show-card-compact .show-info-label{font-size:.72rem;line-height:1.1;letter-spacing:.12em;text-transform:uppercase;color:#d0d0d0;font-weight:800;margin:0}
+.show-card-compact .show-date{font-size:1.08rem;line-height:1.3;color:#ffd16b;font-weight:900;margin:0}
+.show-card-compact .show-top-location{font-size:1.02rem;line-height:1.3;color:#fff;font-weight:700;margin:0;overflow-wrap:anywhere}
+.show-card-compact .show-card-bottom{display:flex;justify-content:center;padding:12px 16px;border-top:2px solid #555;background:#101010}
+.show-card-compact .show-actions{display:flex;justify-content:center;gap:12px;margin:0;width:100%}
+.show-card-compact .show-actions .button{flex:1;max-width:220px;min-width:0;min-height:50px;padding:12px 16px;font-size:.9rem;font-weight:900;letter-spacing:.025em;white-space:nowrap;box-shadow:none;border-radius:6px}
+.show-card-compact .button-hot{background:#ff642e;border:2px solid #ff642e;color:#fff}
+.show-card-compact .button-quiet{background:#242424;border:2px solid #aaa;color:#fff}
+.shows-back{font-size:1rem;font-weight:700}
+@media(max-width:430px){.show-card-compact .show-card-top{padding:14px 12px;gap:12px}.show-card-compact .show-venue-logo{width:58px;height:58px;flex-basis:58px}.show-card-compact .show-top-info{gap:10px}.show-card-compact .show-date{font-size:1rem}.show-card-compact .show-top-location{font-size:.95rem}.show-card-compact .show-info-label{font-size:.68rem}.show-card-compact .show-card-bottom{padding:11px 12px}.show-card-compact .show-actions{gap:10px}.show-card-compact .show-actions .button{min-height:50px;font-size:.82rem;padding:10px 8px}}
 @media(min-width:720px){.shows-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
 
 </style></head>
 <body><header class="site-header"><a class="header-logo-link" href="index.html"><img class="header-logo" src="grifflist-logo.webp" alt="The Griff List"></a><nav class="top-nav"><a href="index.html#catalog"><span class="nav-label">Song<br>Catalog</span><span class="nav-emoji">🎸</span></a><a href="index.html#tip-options"><span class="nav-label">Send a<br>Tip</span><span class="nav-emoji">🫶</span></a><a href="index.html#contact"><span class="nav-label">Booking<br>Contact</span><span class="nav-emoji">📞</span></a></nav></header>
-<main class="shows-wrap"><section class="shows-hero"><p class="eyebrow">THE GRIFF LIST · LIVE MUSIC</p><h1>Catch the <span>Next Show</span></h1><p>Live music, big songs and a good night out with Griffen Arsenault.</p></section><p><a class="shows-back" href="index.html">← Back to The Griff List</a></p><section id="show-feature" class="show-single" hidden></section><section id="shows-list" class="shows-list" aria-live="polite"></section><p id="shows-status" class="show-empty" role="status">Loading upcoming shows…</p></main>
+<main class="shows-wrap"><section class="shows-hero"><p class="eyebrow">THE GRIFF LIST · LIVE MUSIC</p><h1><span>Upcoming</span> Shows</h1><p>See where and when Griffen is playing next.</p></section><p><a class="shows-back" href="index.html">← Back to The Griff List</a></p><section id="show-feature" class="show-single" hidden></section><section id="shows-list" class="shows-list" aria-live="polite"></section><p id="shows-status" class="show-empty" role="status">Loading upcoming shows…</p></main>
 <footer class="site-footer"><p>THE GRIFF LIST · LIVE MUSIC WITH GRIFFEN ARSENAULT</p></footer>
 <script>
 /* Vercel previews are live test environments: bypass and unregister the offline PWA cache. */
