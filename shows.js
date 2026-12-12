@@ -7,19 +7,22 @@ const compactDate=(date,time)=>{const d=new Date(date+'T12:00:00');return d.toLo
 function el(tag,cls,txt){const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n;}
 function card(s,single=false){
  const article=el('article',single?'show-card':'show-card show-card-compact');
+ const isHunters=(s.venue_name||'').toLowerCase().includes('hunter');
+ const venueAddress=isHunters?'135 Kent St.':'';
  if(!single){
-  if((s.venue_name||'').toLowerCase().includes('hunter')){
-   const logo=el('img','show-venue-logo');logo.src='assets/venues/hunters-ale-house.png';logo.alt="Hunter's Ale House";logo.loading='lazy';article.append(logo);
-  }
-  article.append(el('h2','',s.event_title||'Live Music with Griffen Arsenault'),el('p','show-venue','📍 '+s.venue_name));
+  const top=el('div','show-card-top');
+  if(isHunters){const logo=el('img','show-venue-logo');logo.src='assets/venues/hunters-ale-house.png';logo.alt="Hunter's Ale House";logo.loading='lazy';top.append(logo);}
+  top.append(el('h2','',s.event_title||'Live Music with Griffen Arsenault'));
+  const venue=el('div','show-card-venue');venue.append(el('span','show-venue','📍 '+s.venue_name));
+  if(venueAddress)venue.append(el('span','show-address','| '+venueAddress));
   const bottom=el('div','show-card-bottom');bottom.append(el('p','show-date','▦ '+compactDate(s.event_date,s.start_time)));
   const actions=el('div','show-actions');
   const share=el('button','button button-hot','SHARE');share.type='button';
   share.addEventListener('click',async()=>{const url=location.origin+location.pathname+'?id='+encodeURIComponent(s.id);const text='🎸 Live music with Griffen Arsenault at '+s.venue_name+' on '+dateText(s.event_date,s.start_time)+'. '+url;if(navigator.share){try{await navigator.share({title:s.event_title,text,url});}catch(e){}}else{try{await navigator.clipboard.writeText(text);share.textContent='COPIED';}catch(e){share.textContent='COPY FAILED';}}});
-  const more=el('a','button button-quiet','DETAILS');more.href='shows.html?id='+encodeURIComponent(s.id);actions.append(share,more);bottom.append(actions);article.append(bottom);return article;
+  const more=el('a','button button-quiet','DETAILS');more.href='shows.html?id='+encodeURIComponent(s.id);actions.append(share,more);bottom.append(actions);article.append(top,venue,bottom);return article;
  }
- if((s.venue_name||'').toLowerCase().includes('hunter')){const logo=el('img','show-venue-logo');logo.src='assets/venues/hunters-ale-house.png';logo.alt="Hunter's Ale House";logo.loading='lazy';article.append(logo);}
- article.append(el('p','show-date','📅 '+dateText(s.event_date,s.start_time)),el('h2','',s.event_title||'Live Music with Griffen Arsenault'),el('p','show-venue','📍 '+s.venue_name),el('p','show-detail',s.city||'Charlottetown, PEI'));
+ if(isHunters){const logo=el('img','show-venue-logo');logo.src='assets/venues/hunters-ale-house.png';logo.alt="Hunter's Ale House";logo.loading='lazy';article.append(logo);}
+ article.append(el('p','show-date','📅 '+dateText(s.event_date,s.start_time)),el('h2','',s.event_title||'Live Music with Griffen Arsenault'),el('p','show-venue','📍 '+s.venue_name),el('p','show-detail',(venueAddress?venueAddress+' · ':'')+(s.city||'Charlottetown, PEI')));
  if(s.admission)article.append(el('p','show-detail','🎟️ '+s.admission));if(s.details)article.append(el('p','show-detail',s.details));
  const actions=el('div','show-actions');const share=el('button','button button-hot','SHARE THIS SHOW ↗');share.type='button';
  share.addEventListener('click',async()=>{const url=location.origin+location.pathname+'?id='+encodeURIComponent(s.id);const text='🎸 Live music with Griffen Arsenault at '+s.venue_name+' on '+dateText(s.event_date,s.start_time)+'. '+url;if(navigator.share){try{await navigator.share({title:s.event_title,text,url});}catch(e){}}else{try{await navigator.clipboard.writeText(text);share.textContent='LINK COPIED';}catch(e){share.textContent='COPY UNAVAILABLE';}}});
