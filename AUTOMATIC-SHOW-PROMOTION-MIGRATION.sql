@@ -37,4 +37,24 @@ create policy "Griff List admin manages shows"
 grant select on public.grifflist_shows to anon, authenticated;
 grant insert, update, delete on public.grifflist_shows to authenticated;
 
+-- Seed the user's next confirmed performance. The NOT EXISTS guard makes this safe
+-- to re-run without creating duplicate event rows.
+insert into public.grifflist_shows
+  (venue_name, event_date, start_time, city, event_title, details, admission, status)
+select
+  'Hunter''s Ale House',
+  date '2026-12-17',
+  time '22:00',
+  'Charlottetown, PEI',
+  'Live Music with Griffen Arsenault',
+  'Live music with Griffen Arsenault. Come out for a night of rock favourites and song requests.',
+  '',
+  'published'
+where not exists (
+  select 1 from public.grifflist_shows
+  where lower(venue_name) = lower('Hunter''s Ale House')
+    and event_date = date '2026-12-17'
+    and start_time = time '22:00'
+);
+
 commit;
