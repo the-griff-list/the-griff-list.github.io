@@ -19,11 +19,12 @@ function card(s,single=false){
   const info=el('div','show-top-info');
   const dateRow=el('div','show-info-row');
   dateRow.append(el('span','show-info-label','DATE & TIME'),el('span','show-date',dateLabel));
-  const locationRow=el('div','show-info-row');
-  locationRow.append(el('span','show-info-label','LOCATION'),el('span','show-top-location',s.venue_name));
-  if(venueAddress)locationRow.append(el('span','show-address',venueAddress));
-  info.append(dateRow,locationRow);
-  top.append(info);
+  const locationRow=el('div','show-location-row');
+  const locationText=el('span','show-top-location',s.venue_name+(venueAddress?' · '+venueAddress:''));
+  locationText.title=s.venue_name+(venueAddress?' · '+venueAddress:'');
+  locationRow.append(el('span','show-info-label','📍 LOCATION'),locationText);
+  info.append(dateRow);
+  top.append(info,locationRow);
   const bottom=el('div','show-card-bottom');
   const actions=el('div','show-actions');
   const share=el('button','button button-hot','SHARE SHOW');share.type='button';
