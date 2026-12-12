@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#080808">
+<title>Show Promotion — The Griff List</title>
+<link rel="stylesheet" href="styles.css?v=grifflist-v72">
+<style>
+.promo-wrap{width:min(100%,1080px);margin:auto;padding:22px 16px 56px}.promo-head{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid var(--line);padding-bottom:16px}.promo-head img{width:min(170px,42vw)}.promo-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(280px,.9fr);gap:18px;margin-top:22px}.promo-panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:clamp(16px,3vw,24px);min-width:0}.promo-panel h1,.promo-panel h2{font:900 clamp(1.8rem,5vw,2.8rem)/1 'Barlow Condensed',Impact,sans-serif;text-transform:uppercase;margin:0 0 14px}.promo-panel h1 span,.promo-panel h2 span{color:var(--hot)}.promo-form label{display:block;font-size:.83rem;font-weight:700;margin:12px 0;color:var(--muted)}.promo-form input,.promo-form textarea{display:block;width:100%;margin-top:5px}.promo-two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.promo-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.promo-status{min-height:1.4em;color:var(--gold);font-size:.85rem}.promo-list-item{padding:12px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:10px;align-items:center}.promo-list-item strong{display:block}.promo-list-item small{color:var(--muted)}.promo-preview{width:100%;aspect-ratio:4/5;background:#111;border:1px solid var(--line);border-radius:8px;display:block}.promo-output{margin-top:16px}.promo-output textarea{width:100%;min-height:130px}.promo-hidden{display:none!important}@media(max-width:760px){.promo-grid{grid-template-columns:1fr}.promo-two{grid-template-columns:1fr 1fr}}@media(max-width:430px){.promo-two{grid-template-columns:1fr}}
+</style>
+</head>
+<body class="admin-page">
+<main class="promo-wrap">
+<header class="promo-head"><a href="index.html"><img src="grifflist-logo.webp" alt="The Griff List"></a><div><a href="admin.html">← Admin dashboard</a> · <a href="shows.html">Public shows ↗</a></div></header>
+<section id="promo-login" class="promo-panel" style="max-width:520px;margin:28px auto">
+<p class="eyebrow">PRIVATE SHOW TOOL</p><h1>Automatic <span>Show Promotion</span></h1>
+<p>Sign in with your existing Griff List admin account to create and publish a show.</p>
+<form id="promo-login-form" class="promo-form">
+<label>Email<input id="promo-email" type="email" autocomplete="username" required></label>
+<label>Password<input id="promo-password" type="password" autocomplete="current-password" required></label>
+<button class="button button-hot" type="submit">SIGN IN</button><p id="promo-login-status" class="promo-status" role="status"></p>
+</form></section>
+<div id="promo-app" class="promo-hidden">
+<div class="promo-grid">
+<section class="promo-panel">
+<p class="eyebrow">CREATE ONCE · PROMOTE EVERYWHERE</p><h1>Show <span>Details</span></h1>
+<form id="show-form" class="promo-form">
+<input id="show-id" type="hidden">
+<label>Venue name<input id="venue-name" maxlength="120" required placeholder="e.g. Hunter's Ale House"></label>
+<div class="promo-two">
+<label>Show date<input id="event-date" type="date" required></label>
+<label>Start time<input id="start-time" type="time"></label>
+</div>
+<label>City / location<input id="show-city" maxlength="120" value="Charlottetown, PEI" required></label>
+<label>Event headline<input id="event-title" maxlength="140" value="Live Music with Griffen Arsenault" required></label>
+<label>Admission / cover (optional)<input id="admission" maxlength="160" placeholder="e.g. Free admission"></label>
+<label>Extra details (optional)<textarea id="details" rows="3" maxlength="1000" placeholder="Come out for a night of live rock, requests and good times."></textarea></label>
+<label><input id="publish-show" type="checkbox" style="display:inline;width:auto;margin-right:7px"> Publish this show immediately</label>
+<div class="promo-actions"><button class="button button-hot" type="submit">SAVE SHOW & GENERATE PROMO</button><button class="button button-quiet" id="new-show" type="button">NEW SHOW</button></div>
+<p id="show-status" class="promo-status" role="status" aria-live="polite"></p>
+</form>
+</section>
+<section class="promo-panel">
+<p class="eyebrow">YOUR PROMOTIONAL ASSETS</p><h2>Poster <span>Preview</span></h2>
+<canvas id="show-poster" class="promo-preview" width="1080" height="1350" aria-label="Generated show poster preview"></canvas>
+<div class="promo-actions"><button class="button button-hot" id="download-poster" type="button">DOWNLOAD POSTER PNG</button><button class="button button-quiet" id="copy-show-link" type="button">COPY SHOW LINK</button></div>
+<div class="promo-output"><label for="social-caption">Social media caption</label><textarea id="social-caption" readonly placeholder="Save a show to generate your caption."></textarea><div class="promo-actions"><button class="button button-quiet" id="copy-caption" type="button">COPY CAPTION</button><button class="button button-quiet" id="share-show" type="button">SHARE SHOW ↗</button></div></div>
+</section>
+</div>
+<section class="promo-panel" style="margin-top:18px"><div class="promo-toolbar" style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap"><div><p class="eyebrow">SAVED EVENTS</p><h2>Manage <span>Shows</span></h2></div><button class="button button-quiet" id="refresh-shows" type="button">↻ REFRESH</button></div><div id="saved-shows"></div><p id="saved-shows-status" class="promo-status" role="status"></p></section>
+</div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+<script src="show-promotion-admin.js"></script>
+</body></html>

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080808"><meta name="description" content="Upcoming live music performances with Griffen Arsenault. Find the next show from The Griff List."><meta property="og:title" content="Upcoming Shows — The Griff List"><meta property="og:description" content="Find the next live music show with Griffen Arsenault."><meta property="og:type" content="website"><meta property="og:url" content="https://the-griff-list.github.io/shows.html"><meta name="twitter:card" content="summary_large_image"><title>Upcoming Shows — The Griff List</title><link rel="stylesheet" href="styles.css?v=grifflist-v72"><style>
+.shows-wrap{width:min(100%,900px);margin:auto;padding:28px 16px 48px}
+.shows-hero{padding:0 0 18px;margin-bottom:10px;border:0;border-bottom:1px solid var(--line);background:none}
+.shows-hero .eyebrow{font-size:.68rem;letter-spacing:.17em;margin:0 0 6px}
+.shows-hero h1{font:900 clamp(2.4rem,8vw,4rem)/.92 'Barlow Condensed',Impact,sans-serif;text-transform:uppercase;letter-spacing:-.025em;margin:0}
+.shows-hero h1 span{color:var(--hot)}
+.shows-hero p:last-child{font-size:.9rem;color:var(--muted);margin:8px 0 0}
+.shows-back-wrap{margin:22px 0 0;text-align:left}.shows-back{display:inline-block;margin:0;color:var(--gold);font-size:.82rem}
+.shows-list{display:grid;grid-template-columns:1fr;gap:10px;margin:0}
+.show-card{padding:16px;border:1px solid var(--line);border-radius:4px;background:var(--panel);display:flex;flex-direction:column;gap:7px}
+.show-card h2{font:900 1.8rem/1 'Barlow Condensed',Impact,sans-serif;text-transform:uppercase;margin:0}
+.show-date{font-weight:800;color:var(--gold);font-size:.96rem;line-height:1.25;margin:0}
+.show-venue{font-size:1.05rem;font-weight:800;margin:0}
+.show-detail{color:var(--muted);white-space:pre-wrap;margin:0;line-height:1.4}
+.show-empty{text-align:center;padding:26px 16px;color:var(--muted)}
+.show-single{max-width:720px;margin:24px auto}
+.show-single .show-card{padding:18px;background:linear-gradient(145deg,#24120e,#111 60%);gap:8px}
+.show-venue-logo{display:block;width:auto;max-width:150px;max-height:112px;object-fit:contain;margin:0 auto 4px}
+.show-single .show-card h2{font-size:clamp(2rem,7vw,3.4rem);line-height:.98;margin:4px 0 2px}
+.show-single .show-actions{margin-top:6px}
+.show-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.show-card-compact{display:flex;flex-direction:column;gap:0;padding:0;background:#151515;border:2px solid #555;border-radius:8px;overflow:hidden}
+.show-card-compact .show-card-top{display:flex;align-items:center;gap:18px;padding:18px 20px;flex-wrap:wrap}
+.show-card-compact .show-venue-logo{width:104px;height:104px;object-fit:contain;flex:0 0 104px;margin:0}
+.show-card-compact .show-top-info{display:flex;flex-direction:column;gap:14px;min-width:0;flex:1}
+.show-card-compact .show-info-row{display:flex;flex-direction:column;gap:5px;min-width:0}
+.show-card-compact .show-info-label{font-size:.76rem;line-height:1.1;letter-spacing:.13em;text-transform:uppercase;color:#d8d8d8;font-weight:900;margin:0}
+.show-card-compact .show-date{font-size:1.16rem;line-height:1.25;color:#ffd16b;font-weight:900;margin:0}
+.show-card-compact .show-location-row{display:block;flex:0 0 100%;width:100%;min-width:0;margin-top:2px;overflow:hidden}
+.show-card-compact .show-top-location{display:block;width:100%;font-size:.9rem;line-height:1.3;color:#fff;font-weight:800;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.025em}
+.show-card-compact .show-address{font-size:inherit;line-height:inherit;color:inherit;font-weight:inherit;margin:0;white-space:nowrap}
+.show-card-compact .show-card-bottom{display:flex;justify-content:center;padding:12px 16px;border-top:2px solid #555;background:#101010}
+.show-card-compact .show-actions{display:flex;justify-content:center;gap:12px;margin:0;width:100%}
+.show-card-compact .show-actions .button{flex:1;max-width:220px;min-width:0;min-height:50px;padding:12px 16px;font-size:.9rem;font-weight:900;letter-spacing:.025em;white-space:nowrap;box-shadow:none;border-radius:6px}
+.show-card-compact .button-hot{background:#ff642e;border:2px solid #ff642e;color:#fff}
+.show-card-compact .button-quiet{background:#242424;border:2px solid #aaa;color:#fff}
+.shows-back{font-size:1rem;font-weight:700}
+@media(max-width:430px){.show-card-compact .show-card-top{padding:16px 12px;gap:12px}.show-card-compact .show-venue-logo{width:84px;height:84px;flex-basis:84px}.show-card-compact .show-top-info{gap:11px}.show-card-compact .show-date{font-size:1rem}.show-card-compact .show-top-location{font-size:clamp(.78rem,3.5vw,.9rem);letter-spacing:-.04em}.show-card-compact .show-address{font-size:inherit}.show-card-compact .show-info-label{font-size:.68rem}.show-card-compact .show-card-bottom{padding:11px 12px}.show-card-compact .show-actions{gap:10px}.show-card-compact .show-actions .button{min-height:50px;font-size:.82rem;padding:10px 8px}}
+@media(min-width:720px){.shows-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
+
+</style></head>
+<body><header class="site-header"><a class="header-logo-link" href="index.html"><img class="header-logo" src="grifflist-logo.webp" alt="The Griff List"></a><nav class="top-nav"><a href="index.html#catalog"><span class="nav-label">Song<br>Catalog</span><span class="nav-emoji">🎸</span></a><a href="index.html#tip-options"><span class="nav-label">Send a<br>Tip</span><span class="nav-emoji">🫶</span></a><a href="index.html#contact"><span class="nav-label">Booking<br>Contact</span><span class="nav-emoji">📞</span></a></nav></header>
+<main class="shows-wrap"><section class="shows-hero"><h1><span>Upcoming</span> Shows</h1></section><section id="show-feature" class="show-single" hidden></section><section id="shows-list" class="shows-list" aria-live="polite"></section><p id="shows-status" class="show-empty" role="status">Loading upcoming shows…</p><p class="shows-back-wrap"><a class="shows-back" href="index.html#home">← Back to The Griff List</a></p></main>
+<footer class="site-footer"><p>THE GRIFF LIST · LIVE MUSIC WITH GRIFFEN ARSENAULT</p></footer>
+<script>
+/* Vercel previews are live test environments: bypass and unregister the offline PWA cache. */
+if (location.hostname.endsWith('.vercel.app') && 'serviceWorker' in navigator) {
+  navigator.serviceWorker.getRegistrations().then(regs => regs.forEach(reg => reg.unregister()));
+  if ('caches' in window) caches.keys().then(keys => keys.forEach(key => caches.delete(key)));
+}
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js?v=show-promo-v3"></script>
+<script src="shows.js?v=show-promo-v3"></script></body></html>
