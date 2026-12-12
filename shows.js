@@ -17,13 +17,17 @@ function card(s,single=false){
   const top=el('div','show-card-top');
   if(isHunters){const logo=el('img','show-venue-logo');logo.src='assets/venues/hunters-ale-house.png';logo.alt="Hunter's Ale House logo";logo.loading='lazy';top.append(logo);}
   const info=el('div','show-top-info');
-  info.append(el('span','show-date','📅 '+dateLabel),el('span','show-top-location','📍 '+s.venue_name+(venueAddress?' | '+venueAddress:'')));
+  const dateRow=el('div','show-info-row');
+  dateRow.append(el('span','show-info-label','DATE & TIME'),el('span','show-date',dateLabel));
+  const locationRow=el('div','show-info-row');
+  locationRow.append(el('span','show-info-label','LOCATION'),el('span','show-top-location',s.venue_name+(venueAddress?' · '+venueAddress:'')));
+  info.append(dateRow,locationRow);
   top.append(info);
   const bottom=el('div','show-card-bottom');
   const actions=el('div','show-actions');
-  const share=el('button','button button-hot','SHARE');share.type='button';
+  const share=el('button','button button-hot','SHARE SHOW');share.type='button';
   share.addEventListener('click',async()=>{const url=location.origin+location.pathname+'?id='+encodeURIComponent(s.id);const text='🎸 Live music with Griffen Arsenault at '+s.venue_name+' on '+dateText(s.event_date,s.start_time)+'. '+url;if(navigator.share){try{await navigator.share({title:'LIVE MUSIC WITH GRIFFEN',text,url});}catch(e){}}else{try{await navigator.clipboard.writeText(text);share.textContent='COPIED';}catch(e){share.textContent='COPY FAILED';}}});
-  const more=el('a','button button-quiet','DETAILS');more.href='shows.html?id='+encodeURIComponent(s.id);actions.append(share,more);
+  const more=el('a','button button-quiet','VIEW DETAILS');more.href='shows.html?id='+encodeURIComponent(s.id);actions.append(share,more);
   bottom.append(actions);article.append(top,bottom);return article;
  }
  if(isHunters){const logo=el('img','show-venue-logo');logo.src='assets/venues/hunters-ale-house.png';logo.alt="Hunter's Ale House logo";logo.loading='lazy';article.append(logo);}
