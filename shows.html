@@ -22,21 +22,23 @@
 .show-single .show-actions{margin-top:6px}
 .show-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
 .show-card-compact{display:flex;flex-direction:column;gap:0;padding:0;background:#151515;border:2px solid #555;border-radius:8px;overflow:hidden}
-.show-card-compact .show-card-top{display:flex;align-items:center;gap:18px;padding:18px 20px}
+.show-card-compact .show-card-top{display:flex;align-items:center;gap:18px;padding:18px 20px;flex-wrap:wrap}
 .show-card-compact .show-venue-logo{width:104px;height:104px;object-fit:contain;flex:0 0 104px;margin:0}
 .show-card-compact .show-top-info{display:flex;flex-direction:column;gap:14px;min-width:0;flex:1}
 .show-card-compact .show-info-row{display:flex;flex-direction:column;gap:5px;min-width:0}
 .show-card-compact .show-info-label{font-size:.76rem;line-height:1.1;letter-spacing:.13em;text-transform:uppercase;color:#d8d8d8;font-weight:900;margin:0}
 .show-card-compact .show-date{font-size:1.16rem;line-height:1.25;color:#ffd16b;font-weight:900;margin:0}
-.show-card-compact .show-top-location{font-size:1.08rem;line-height:1.28;color:#fff;font-weight:800;margin:0;overflow-wrap:normal}
-.show-card-compact .show-address{font-size:.96rem;line-height:1.25;color:#dedede;font-weight:600;margin:2px 0 0}
+.show-card-compact .show-location-row{display:flex;align-items:center;gap:8px;flex:0 0 100%;min-width:0;margin-top:2px}
+.show-card-compact .show-location-row .show-info-label{flex:0 0 auto}
+.show-card-compact .show-top-location{font-size:.94rem;line-height:1.25;color:#fff;font-weight:800;margin:0;white-space:nowrap;letter-spacing:-.015em}
+.show-card-compact .show-address{font-size:inherit;line-height:inherit;color:inherit;font-weight:inherit;margin:0;white-space:nowrap}
 .show-card-compact .show-card-bottom{display:flex;justify-content:center;padding:12px 16px;border-top:2px solid #555;background:#101010}
 .show-card-compact .show-actions{display:flex;justify-content:center;gap:12px;margin:0;width:100%}
 .show-card-compact .show-actions .button{flex:1;max-width:220px;min-width:0;min-height:50px;padding:12px 16px;font-size:.9rem;font-weight:900;letter-spacing:.025em;white-space:nowrap;box-shadow:none;border-radius:6px}
 .show-card-compact .button-hot{background:#ff642e;border:2px solid #ff642e;color:#fff}
 .show-card-compact .button-quiet{background:#242424;border:2px solid #aaa;color:#fff}
 .shows-back{font-size:1rem;font-weight:700}
-@media(max-width:430px){.show-card-compact .show-card-top{padding:16px 12px;gap:12px}.show-card-compact .show-venue-logo{width:84px;height:84px;flex-basis:84px}.show-card-compact .show-top-info{gap:11px}.show-card-compact .show-date{font-size:1rem}.show-card-compact .show-top-location{font-size:.96rem}.show-card-compact .show-address{font-size:.88rem}.show-card-compact .show-info-label{font-size:.68rem}.show-card-compact .show-card-bottom{padding:11px 12px}.show-card-compact .show-actions{gap:10px}.show-card-compact .show-actions .button{min-height:50px;font-size:.82rem;padding:10px 8px}}
+@media(max-width:430px){.show-card-compact .show-card-top{padding:16px 12px;gap:12px}.show-card-compact .show-venue-logo{width:84px;height:84px;flex-basis:84px}.show-card-compact .show-top-info{gap:11px}.show-card-compact .show-date{font-size:1rem}.show-card-compact .show-location-row{gap:6px}.show-card-compact .show-location-row .show-info-label{font-size:.62rem;letter-spacing:.06em}.show-card-compact .show-top-location{font-size:clamp(.76rem,3.3vw,.88rem);letter-spacing:-.035em}.show-card-compact .show-address{font-size:inherit}.show-card-compact .show-info-label{font-size:.68rem}.show-card-compact .show-card-bottom{padding:11px 12px}.show-card-compact .show-actions{gap:10px}.show-card-compact .show-actions .button{min-height:50px;font-size:.82rem;padding:10px 8px}}
 @media(min-width:720px){.shows-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
 
 </style></head>
