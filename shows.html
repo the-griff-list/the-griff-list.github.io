@@ -1,37 +1,39 @@
 <!doctype html>
 <html lang="en">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080808"><meta name="description" content="Upcoming live music performances with Griffen Arsenault. Find the next show from The Griff List."><meta property="og:title" content="Upcoming Shows — The Griff List"><meta property="og:description" content="Find the next live music show with Griffen Arsenault."><meta property="og:type" content="website"><meta property="og:url" content="https://the-griff-list.github.io/shows.html"><meta name="twitter:card" content="summary_large_image"><title>Upcoming Shows — The Griff List</title><link rel="stylesheet" href="styles.css?v=grifflist-v72"><style>
-.shows-wrap{width:min(100%,900px);margin:auto;padding:18px 14px 44px}
-.shows-hero{text-align:left;padding:18px 20px;background:linear-gradient(115deg,#24110e,#0b0a0b 72%);border:1px solid #493027;border-radius:12px}
-.shows-hero .eyebrow{font-size:.68rem;letter-spacing:.2em;margin:0 0 8px;color:#d4a477}
-.shows-hero h1{font:900 clamp(2.2rem,8vw,3.6rem)/.9 'Barlow Condensed',Impact,sans-serif;text-transform:uppercase;margin:0}
+.shows-wrap{width:min(100%,900px);margin:auto;padding:18px 16px 42px}
+.shows-hero{text-align:left;padding:0 0 18px;background:none;border:0;border-bottom:1px solid var(--line);border-radius:0}
+.shows-hero .eyebrow{font-size:.68rem;letter-spacing:.16em;margin:0 0 5px}
+.shows-hero h1{font:900 clamp(2.2rem,8vw,3.6rem)/.9 'Barlow Condensed',Impact,sans-serif;text-transform:uppercase;letter-spacing:-.025em;margin:0}
 .shows-hero h1 span{color:var(--hot)}
-.shows-hero p:last-child{color:#c7b9af;font-size:.95rem;margin:9px 0 0;max-width:34rem}
-.shows-back{display:inline-block;margin:12px 0 4px;color:var(--gold);font-size:.9rem}
-.shows-list{display:grid;grid-template-columns:1fr;gap:9px;margin-top:12px}
-.show-card{padding:16px;border:1px solid var(--line);border-radius:9px;background:var(--panel);display:flex;flex-direction:column;gap:6px}
+.shows-hero p:last-child{font-size:.9rem;color:var(--muted);margin:7px 0 0}
+.shows-back{display:inline-block;margin:12px 0;color:var(--gold);font-size:.82rem}
+.shows-list{display:grid;grid-template-columns:1fr;gap:0;margin-top:6px;border-top:1px solid var(--line)}
+.show-card{padding:16px;border:1px solid var(--line);border-radius:5px;background:var(--panel);display:flex;flex-direction:column;gap:6px}
 .show-card h2{font:900 1.8rem/1 'Barlow Condensed',Impact,sans-serif;text-transform:uppercase;margin:0}
 .show-date{font-weight:800;color:var(--gold);font-size:.96rem;line-height:1.25;margin:0}
 .show-venue{font-size:1.05rem;font-weight:800;margin:0}
 .show-detail{color:var(--muted);white-space:pre-wrap;margin:0;line-height:1.4}
-.show-empty{text-align:center;padding:30px 16px;color:var(--muted)}
+.show-empty{text-align:center;padding:26px 16px;color:var(--muted)}
 .show-single{max-width:720px;margin:24px auto}
 .show-single .show-card{padding:18px;background:linear-gradient(145deg,#24120e,#111 60%);gap:8px}
 .show-venue-logo{display:block;width:auto;max-width:150px;max-height:112px;object-fit:contain;margin:0 auto 4px}
 .show-single .show-card h2{font-size:clamp(2rem,7vw,3.4rem);line-height:.98;margin:4px 0 2px}
 .show-single .show-actions{margin-top:6px}
 .show-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
-.show-card-compact{display:grid;grid-template-columns:68px minmax(0,1fr);grid-template-areas:"logo date" "logo title" "logo venue" "logo city" "actions actions";align-items:center;column-gap:12px;row-gap:3px;padding:12px 14px;background:linear-gradient(110deg,#1b1718,#111);border:1px solid #403238;border-radius:10px}
-.show-card-compact .show-venue-logo{grid-area:logo;width:64px;height:64px;object-fit:contain;margin:0}
-.show-card-compact .show-date{grid-area:date;font-size:.78rem;letter-spacing:.035em;line-height:1.2;text-transform:uppercase}
-.show-card-compact h2{grid-area:title;font-size:1.28rem;line-height:1.02;letter-spacing:.01em}
-.show-card-compact .show-venue{grid-area:venue;font-size:.9rem;line-height:1.2}
-.show-card-compact .show-detail{grid-area:city;font-size:.76rem;line-height:1.15}
+.show-card-compact{display:grid;grid-template-columns:48px minmax(0,1fr) auto;grid-template-areas:"logo date date" "logo title title" "logo venue actions" "logo city actions";align-items:center;column-gap:12px;row-gap:2px;padding:12px 4px;background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0}
+.show-card-compact .show-venue-logo{grid-area:logo;width:44px;height:44px;object-fit:contain;margin:0}
+.show-card-compact .show-date{grid-area:date;font-size:.7rem;line-height:1.2;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
+.show-card-compact h2{grid-area:title;font:800 1.05rem/1.15 Inter,system-ui,sans-serif;letter-spacing:0;text-transform:none}
+.show-card-compact .show-venue{grid-area:venue;font-size:.78rem;line-height:1.2;font-weight:600;color:#d8d0c9}
+.show-card-compact .show-detail{grid-area:city;font-size:.72rem;line-height:1.2}
 .show-card-compact .show-detail:nth-of-type(n+2){display:none}
-.show-card-compact .show-actions{grid-area:actions;display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:7px 0 0}
-.show-card-compact .show-actions .button{min-height:36px;padding:7px 9px;font-size:.72rem;letter-spacing:.045em;text-align:center;justify-content:center}
-.show-card-compact:not(:has(.show-venue-logo)){grid-template-areas:"date date" "title title" "venue venue" "city city" "actions actions"}
-@media(min-width:700px){.shows-list{grid-template-columns:repeat(2,minmax(0,1fr))}.show-card-compact{min-height:142px}}
+.show-card-compact .show-actions{grid-area:actions;display:flex;flex-direction:column;gap:4px;margin:0;align-items:stretch}
+.show-card-compact .show-actions .button{min-height:30px;padding:5px 8px;font-size:.62rem;letter-spacing:.04em;white-space:nowrap;box-shadow:none}
+.show-card-compact .button-hot{background:var(--hot);border:0}
+.show-card-compact .button-quiet{background:transparent;border-color:var(--line)}
+.show-card-compact:not(:has(.show-venue-logo)){grid-template-areas:"date date date" "title title title" "venue venue actions" "city city actions"}
+@media(min-width:720px){.shows-list{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px}.show-card-compact{border-top:1px solid var(--line);border-bottom:0}}
 
 
 </style></head>
