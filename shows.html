@@ -7,7 +7,7 @@
 .shows-hero h1{font:900 clamp(2.4rem,8vw,4rem)/.92 'Barlow Condensed',Impact,sans-serif;text-transform:uppercase;letter-spacing:-.025em;margin:0}
 .shows-hero h1 span{color:var(--hot)}
 .shows-hero p:last-child{font-size:.9rem;color:var(--muted);margin:8px 0 0}
-.shows-back{display:inline-block;margin:8px 0 14px;color:var(--gold);font-size:.82rem}
+.shows-back-wrap{margin:22px 0 0;text-align:left}.shows-back{display:inline-block;margin:0;color:var(--gold);font-size:.82rem}
 .shows-list{display:grid;grid-template-columns:1fr;gap:10px;margin:0}
 .show-card{padding:16px;border:1px solid var(--line);border-radius:4px;background:var(--panel);display:flex;flex-direction:column;gap:7px}
 .show-card h2{font:900 1.8rem/1 'Barlow Condensed',Impact,sans-serif;text-transform:uppercase;margin:0}
@@ -42,7 +42,7 @@
 
 </style></head>
 <body><header class="site-header"><a class="header-logo-link" href="index.html"><img class="header-logo" src="grifflist-logo.webp" alt="The Griff List"></a><nav class="top-nav"><a href="index.html#catalog"><span class="nav-label">Song<br>Catalog</span><span class="nav-emoji">🎸</span></a><a href="index.html#tip-options"><span class="nav-label">Send a<br>Tip</span><span class="nav-emoji">🫶</span></a><a href="index.html#contact"><span class="nav-label">Booking<br>Contact</span><span class="nav-emoji">📞</span></a></nav></header>
-<main class="shows-wrap"><section class="shows-hero"><p class="eyebrow">THE GRIFF LIST · LIVE MUSIC</p><h1><span>Upcoming</span> Shows</h1><p>See where and when Griffen is playing next.</p></section><p><a class="shows-back" href="index.html">← Back to The Griff List</a></p><section id="show-feature" class="show-single" hidden></section><section id="shows-list" class="shows-list" aria-live="polite"></section><p id="shows-status" class="show-empty" role="status">Loading upcoming shows…</p></main>
+<main class="shows-wrap"><section class="shows-hero"><h1><span>Upcoming</span> Shows</h1></section><section id="show-feature" class="show-single" hidden></section><section id="shows-list" class="shows-list" aria-live="polite"></section><p id="shows-status" class="show-empty" role="status">Loading upcoming shows…</p><p class="shows-back-wrap"><a class="shows-back" href="index.html#home">← Back to The Griff List</a></p></main>
 <footer class="site-footer"><p>THE GRIFF LIST · LIVE MUSIC WITH GRIFFEN ARSENAULT</p></footer>
 <script>
 /* Vercel previews are live test environments: bypass and unregister the offline PWA cache. */
