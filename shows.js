@@ -22,7 +22,8 @@ function card(s,single=false){
   const locationRow=el('div','show-location-row');
   const locationText=el('span','show-top-location',s.venue_name+(venueAddress?' · '+venueAddress:''));
   locationText.title=s.venue_name+(venueAddress?' · '+venueAddress:'');
-  locationRow.append(el('span','show-info-label','📍 LOCATION'),locationText);
+  locationText.textContent='📍 '+locationText.textContent;
+  locationRow.append(locationText);
   info.append(dateRow);
   top.append(info,locationRow);
   const bottom=el('div','show-card-bottom');
