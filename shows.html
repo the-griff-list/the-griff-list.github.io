@@ -6,4 +6,13 @@
 <body><header class="site-header"><a class="header-logo-link" href="index.html"><img class="header-logo" src="grifflist-logo.webp" alt="The Griff List"></a><nav class="top-nav"><a href="index.html#catalog"><span class="nav-label">Song<br>Catalog</span><span class="nav-emoji">🎸</span></a><a href="index.html#tip-options"><span class="nav-label">Send a<br>Tip</span><span class="nav-emoji">🫶</span></a><a href="index.html#contact"><span class="nav-label">Booking<br>Contact</span><span class="nav-emoji">📞</span></a></nav></header>
 <main class="shows-wrap"><section class="shows-hero"><p class="eyebrow">THE GRIFF LIST · LIVE MUSIC</p><h1>Catch the <span>Next Show</span></h1><p>Live music, big songs and a good night out with Griffen Arsenault.</p></section><p><a class="shows-back" href="index.html">← Back to The Griff List</a></p><section id="show-feature" class="show-single" hidden></section><section id="shows-list" class="shows-list" aria-live="polite"></section><p id="shows-status" class="show-empty" role="status">Loading upcoming shows…</p></main>
 <footer class="site-footer"><p>THE GRIFF LIST · LIVE MUSIC WITH GRIFFEN ARSENAULT</p></footer>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase-config.js"></script><script src="shows.js"></script></body></html>
+<script>
+/* Vercel previews are live test environments: bypass and unregister the offline PWA cache. */
+if (location.hostname.endsWith('.vercel.app') && 'serviceWorker' in navigator) {
+  navigator.serviceWorker.getRegistrations().then(regs => regs.forEach(reg => reg.unregister()));
+  if ('caches' in window) caches.keys().then(keys => keys.forEach(key => caches.delete(key)));
+}
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js?v=show-promo-v3"></script>
+<script src="shows.js?v=show-promo-v3"></script></body></html>
