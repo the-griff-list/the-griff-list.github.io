@@ -15,17 +15,16 @@ function card(s,single=false){
   const d=new Date(s.event_date+'T12:00:00');
   const dateLabel=d.toLocaleDateString('en-GB',{weekday:'short'}).toUpperCase()+', '+ordinal(d.getDate())+' '+d.toLocaleDateString('en-GB',{month:'short'}).toUpperCase()+' • '+(s.start_time?(()=>{const [h,m]=s.start_time.slice(0,5).split(':').map(Number);return (h%12||12)+':'+String(m).padStart(2,'0')+(h<12?'AM':'PM')})():'');
   const top=el('div','show-card-top');
-  top.append(el('p','show-date','📅 '+dateLabel));
-  const venueLine=el('p','show-top-location','📍 '+s.venue_name+(venueAddress?' | '+venueAddress:''));
-  top.append(venueLine);
-  const main=el('div','show-card-main');
-  if(isHunters){const logo=el('img','show-venue-logo');logo.src='assets/venues/hunters-ale-house.png';logo.alt="Hunter's Ale House logo";logo.loading='lazy';main.append(logo);}
-  main.append(el('h2','show-event-title','LIVE MUSIC WITH GRIFFEN'));
+  if(isHunters){const logo=el('img','show-venue-logo');logo.src='assets/venues/hunters-ale-house.png';logo.alt="Hunter's Ale House logo";logo.loading='lazy';top.append(logo);}
+  const info=el('div','show-top-info');
+  info.append(el('span','show-date','📅 '+dateLabel),el('span','show-top-location','📍 '+s.venue_name+(venueAddress?' | '+venueAddress:'')));
+  top.append(info);
+  const bottom=el('div','show-card-bottom');
   const actions=el('div','show-actions');
   const share=el('button','button button-hot','SHARE');share.type='button';
   share.addEventListener('click',async()=>{const url=location.origin+location.pathname+'?id='+encodeURIComponent(s.id);const text='🎸 Live music with Griffen Arsenault at '+s.venue_name+' on '+dateText(s.event_date,s.start_time)+'. '+url;if(navigator.share){try{await navigator.share({title:'LIVE MUSIC WITH GRIFFEN',text,url});}catch(e){}}else{try{await navigator.clipboard.writeText(text);share.textContent='COPIED';}catch(e){share.textContent='COPY FAILED';}}});
   const more=el('a','button button-quiet','DETAILS');more.href='shows.html?id='+encodeURIComponent(s.id);actions.append(share,more);
-  main.append(actions);article.append(top,main);return article;
+  bottom.append(actions);article.append(top,bottom);return article;
  }
  if(isHunters){const logo=el('img','show-venue-logo');logo.src='assets/venues/hunters-ale-house.png';logo.alt="Hunter's Ale House logo";logo.loading='lazy';article.append(logo);}
  article.append(el('p','show-date','📅 '+dateText(s.event_date,s.start_time)),el('h2','','LIVE MUSIC WITH GRIFFEN'),el('p','show-venue','📍 '+s.venue_name),el('p','show-detail',(venueAddress?venueAddress+' · ':'')+(s.city||'Charlottetown, PEI')));
