@@ -20,7 +20,8 @@ function card(s,single=false){
   const dateRow=el('div','show-info-row');
   dateRow.append(el('span','show-info-label','DATE & TIME'),el('span','show-date',dateLabel));
   const locationRow=el('div','show-info-row');
-  locationRow.append(el('span','show-info-label','LOCATION'),el('span','show-top-location',s.venue_name+(venueAddress?' · '+venueAddress:'')));
+  locationRow.append(el('span','show-info-label','LOCATION'),el('span','show-top-location',s.venue_name));
+  if(venueAddress)locationRow.append(el('span','show-address',venueAddress));
   info.append(dateRow,locationRow);
   top.append(info);
   const bottom=el('div','show-card-bottom');
